@@ -1,0 +1,681 @@
+{
+ "datum": "21 december 2026",
+ "koop": {
+  "Cabernet Sauvignon": {
+   "Aldi": [
+    {
+     "n": "Cabernet Sauvignon IGP Pays d'Oc",
+     "p": "3,99",
+     "u": "https://www.aldi.be/product/cabernet-sauvignon-igp-pays-doc-3012722.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Alpaca Cabernet Sauvignon (Chili)",
+     "p": "3,99",
+     "u": "https://www.colruyt.be/nl/producten/24778"
+    },
+    {
+     "n": "Casa Mayor Cabernet Sauvignon (Chili)",
+     "p": "5,95",
+     "u": "https://www.colruyt.be/nl/producten/17200"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Casillero del Diablo Cabernet Sauvignon",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Chili/Cabernet-Sauvignon/p/S2014081900220970013"
+    },
+    {
+     "n": "Beringer Cabernet Sauvignon",
+     "p": "7,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Verenigde-Staten/Cabernet-Sauvignon/p/S2019061300260920000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Los Vascos Cabernet Sauvignon (Chili)",
+     "p": "12,70",
+     "u": "https://stokerijdemoor.be/los-vascos-cabernet-sauvignon/"
+    },
+    {
+     "n": "Enate Tinto Cabernet Sauvignon Merlot (blend)",
+     "p": "10,60",
+     "u": "https://stokerijdemoor.be/enate-tinto-cabernet-sauvignon-merlot/"
+    }
+   ]
+  },
+  "Merlot": {
+   "Aldi": [
+    {
+     "n": "Merlot Coteaux de Béziers 'Cap Sud'",
+     "p": "3,99",
+     "u": "https://www.aldi.be/product/merlot-coteaux-de-beziers-igp-cap-sud-5314.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Viña Tarapacá Merlot (Chili)",
+     "p": "4,99",
+     "u": "https://www.colruyt.be/nl/producten/17211"
+    },
+    {
+     "n": "Duc de Lerme Merlot Pays d'Oc",
+     "p": "3,99",
+     "u": "https://www.colruyt.be/nl/producten/32301"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Casillero del Diablo Merlot",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Chili/Merlot/p/S2015021200216340014"
+    },
+    {
+     "n": "Mezzacorona Merlot",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Merlot/p/S2022060900630880000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Paladin Drago Rosso Merlot (Veneto)",
+     "p": "12,00",
+     "u": "https://stokerijdemoor.be/paladin-drago-rosso-merlot/"
+    },
+    {
+     "n": "Château de Roques Lussac-Saint-Émilion",
+     "p": "12,00",
+     "u": "https://stokerijdemoor.be/chateau-de-roques-lussac/"
+    }
+   ]
+  },
+  "Pinot Noir": {
+   "Aldi": [
+    {
+     "n": "Pinot noir d'Alsace",
+     "p": "6,99",
+     "u": "https://www.aldi.be/product/pinot-noir-dalsace-2691.html"
+    },
+    {
+     "n": "Pinot noir Pays d'Oc",
+     "p": "4,99",
+     "u": "https://www.aldi.be/product/pinot-noir-pays-doc-igp-3008061.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Victor Preiss Pinot Noir (Elzas)",
+     "p": "6,59",
+     "u": "https://www.colruyt.be/nl/producten/17701"
+    },
+    {
+     "n": "A. Bichot Hautes-Côtes de Beaune",
+     "p": "13,65",
+     "u": "https://www.colruyt.be/nl/producten/17156"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Casillero del Diablo Pinot Noir",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Chili/Pinot-Noir/p/S2014051300237450013"
+    },
+    {
+     "n": "Domaines Schlumberger Pinot Noir (Elzas)",
+     "p": "13,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Elzas/Pinot-Noir/p/S2025082100889100000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Santa Carolina Pinot Noir Reserva (Chili)",
+     "p": "9,40",
+     "u": "https://stokerijdemoor.be/santa-carolina-pinot-noir-reserva/"
+    },
+    {
+     "n": "Joseph Drouhin Bourgogne Pinot Noir",
+     "p": "17,00",
+     "u": "https://stokerijdemoor.be/joseph-drouhin-bourgogne-pinot-noir/"
+    }
+   ]
+  },
+  "Syrah / Shiraz": {
+   "Aldi": [
+    {
+     "n": "Central Valley Syrah Reserva (Chili)",
+     "p": "5,99",
+     "u": "https://www.aldi.be/product/central-valley-syrah-reserva-3015962.html"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Lindeman's Bin 50 Shiraz (Australië)",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Australie/Bin-50-Shiraz/p/S2015031000214500014"
+    },
+    {
+     "n": "Gérard Bertrand Solar 6 Syrah Bio",
+     "p": "8,49",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Languedoc-Rousillon/Cevennes-Syrah-Bio/p/S2022011200512100000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Berton The Black Shiraz (Australië)",
+     "p": "11,40",
+     "u": "https://stokerijdemoor.be/berton-the-black-shiraz/"
+    },
+    {
+     "n": "Delas Côtes-du-Rhône Rouge (blend)",
+     "p": "11,60",
+     "u": "https://stokerijdemoor.be/delas-cotes-du-rhone-rouge/"
+    }
+   ]
+  },
+  "Grenache / Garnacha": {
+   "Aldi": [
+    {
+     "n": "AOC Côtes du Rhône (blend, vooral grenache)",
+     "p": "2,99",
+     "u": "https://www.aldi.be/product/aoc-cotes-du-rhone-1113.html"
+    },
+    {
+     "n": "Châteauneuf-du-Pape 'Cellier des Princes' (blend)",
+     "p": "17,99",
+     "u": "https://www.aldi.be/product/chateauneuf-du-pape-aop-cellier-des-princes-4974.html"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Titos Garnacha (Spanje)",
+     "p": "9,70",
+     "u": "https://stokerijdemoor.be/titos-garnacha/"
+    },
+    {
+     "n": "LePlan-Vermeersch GT-Grenache",
+     "p": "16,50",
+     "u": "https://stokerijdemoor.be/leplan-vermeersch-gt-grenache/"
+    }
+   ]
+  },
+  "Tempranillo": {
+   "Aldi": [
+    {
+     "n": "Rioja Crianza 'Rivallana'",
+     "p": "4,99",
+     "u": "https://www.aldi.be/product/rioja-doc-crianza-rivallana-6379.html"
+    },
+    {
+     "n": "Rioja Gran Reserva 'Epulum'",
+     "p": "7,99",
+     "u": "https://www.aldi.be/product/rioja-gran-reserva-epulum-2810.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Rioja Torrealdea Crianza",
+     "p": "4,99",
+     "u": "https://www.colruyt.be/nl/producten/17146"
+    },
+    {
+     "n": "El Coto Crianza Rioja",
+     "p": "5,79",
+     "u": "https://www.colruyt.be/nl/producten/17720"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Viña Pomal Crianza Rioja",
+     "p": "7,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Spanje/Crianza-Rioja/p/S2020100500467260000"
+    },
+    {
+     "n": "Beronia Rioja Crianza",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Spanje/Rioja-Crianza/p/S2022050300625540000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Alceo Tempranillo",
+     "p": "8,40",
+     "u": "https://stokerijdemoor.be/alceo-tempranillo/"
+    },
+    {
+     "n": "Bodegas D. Mateos Letargo Tempranillo",
+     "p": "8,90",
+     "u": "https://stokerijdemoor.be/bodegas-d-mateos-letargo-tempranillo/"
+    }
+   ]
+  },
+  "Sangiovese": {
+   "Aldi": [
+    {
+     "n": "Chianti Riserva DOCG",
+     "p": "6,99",
+     "u": "https://www.aldi.be/product/chianti-riserva-docg-3012010.html"
+    },
+    {
+     "n": "Brunello di Montalcino DOCG",
+     "p": "17,99",
+     "u": "https://www.aldi.be/product/brunello-di-montalcino-docg-5081.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Chianti DOCG Sensi",
+     "p": "5,99",
+     "u": "https://www.colruyt.be/nl/producten/17037"
+    },
+    {
+     "n": "Chianti DOCG Riserva",
+     "p": "6,49",
+     "u": "https://www.colruyt.be/nl/producten/11751"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Cecchi Chianti",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Chianti/p/S2022052700008910096"
+    },
+    {
+     "n": "Cecchi Chianti Classico",
+     "p": "11,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Chianti-Classico/p/S2022052700547250096"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Luiano Chianti Classico",
+     "p": "16,20",
+     "u": "https://stokerijdemoor.be/nero-luiano-chianti-classico/"
+    },
+    {
+     "n": "Castello di Monsanto Toscana Rosso",
+     "p": "17,30",
+     "u": "https://stokerijdemoor.be/castello-di-monsanto-toscana-rosso/"
+    }
+   ]
+  },
+  "Malbec": {
+   "Colruyt": [
+    {
+     "n": "Argento Malbec (Argentinië)",
+     "p": "6,29",
+     "u": "https://www.colruyt.be/nl/producten/17257"
+    },
+    {
+     "n": "Michel Torino Malbec Reserva",
+     "p": "6,79",
+     "u": "https://www.colruyt.be/nl/producten/17406"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Santa Julia Malbec (Argentinië)",
+     "p": "6,49",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Argentinie/Malbec/p/S2020010200339280000"
+    },
+    {
+     "n": "Trivento Reserve Malbec",
+     "p": "7,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Argentinie/Reserve-Malbec/p/S2015032300220630014"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Piedra Negra Malbec Reserva (Argentinië)",
+     "p": "14,40",
+     "u": "https://stokerijdemoor.be/piedra-negra-malbec-reserva/"
+    },
+    {
+     "n": "Terrazas de los Andes Malbec",
+     "p": "20,20",
+     "u": "https://stokerijdemoor.be/terrazas-de-los-andes-malbec/"
+    }
+   ]
+  },
+  "Chardonnay": {
+   "Aldi": [
+    {
+     "n": "Chardonnay Reserve Bernal Estates (Californië, hout)",
+     "p": "9,99",
+     "u": "https://www.aldi.be/product/chardonnay-reserve-bernal-estates-californie-6920.html"
+    },
+    {
+     "n": "Chardonnay Bourgogne AOP",
+     "p": "9,99",
+     "u": "https://www.aldi.be/product/chardonnay-bourgogne-aop-3012014.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Les Seringas Chablis",
+     "p": "10,99",
+     "u": "https://www.colruyt.be/nl/producten/16467"
+    },
+    {
+     "n": "Hardys Nottage Hill Chardonnay",
+     "p": "5,95",
+     "u": "https://www.colruyt.be/nl/producten/6864"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Lindeman's Bin 65 Chardonnay",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Australie/Bin-65-Chardonnay/p/S2014011506235590013"
+    },
+    {
+     "n": "Chevalier Petit Chablis 2023",
+     "p": "13,49",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Bourgogne/Petit-Chablis-2023/p/S2024052800770670000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Santa Carolina Chardonnay Reserva (Chili)",
+     "p": "8,90",
+     "u": "https://stokerijdemoor.be/santa-carolina-chardonnay-reserva/"
+    },
+    {
+     "n": "Enate Chardonnay 234 (Spanje)",
+     "p": "13,50",
+     "u": "https://stokerijdemoor.be/enate-chardonnay-234/"
+    }
+   ]
+  },
+  "Sauvignon Blanc": {
+   "Aldi": [
+    {
+     "n": "Pouilly Fumé",
+     "p": "13,99",
+     "u": "https://www.aldi.be/product/pouilly-fume-1142.html"
+    },
+    {
+     "n": "Sauvignon blanc",
+     "p": "3,49",
+     "u": "https://www.aldi.be/product/sauvignon-blanc-1151.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Jean Voisier Pouilly Fumé",
+     "p": "11,99",
+     "u": "https://www.colruyt.be/nl/producten/17028"
+    },
+    {
+     "n": "Viña Tarapacá Sauvignon (Chili)",
+     "p": "4,99",
+     "u": "https://www.colruyt.be/nl/producten/17206"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Delhaize Pouilly Fumé",
+     "p": "15,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Loire/Pouilly-Fume/p/S2023022200683850000"
+    },
+    {
+     "n": "Brancott Sauvignon Blanc (Nieuw-Zeeland)",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Australie/Sauvignon-Blanc/p/S2022102000658420000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Les Riaux Pouilly Fumé",
+     "p": "18,10",
+     "u": "https://stokerijdemoor.be/les-riaux-pouilly-fume/"
+    },
+    {
+     "n": "Les Deux Tours Sauvignon Blanc",
+     "p": "14,20",
+     "u": "https://stokerijdemoor.be/les-deux-tours-sauvignon-blanc/"
+    }
+   ]
+  },
+  "Riesling": {
+   "Aldi": [
+    {
+     "n": "Riesling Grand Cru Alsace",
+     "p": "9,99",
+     "u": "https://www.aldi.be/product/riesling-grand-cru-alsace-2807.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Victor Preiss Riesling (Elzas)",
+     "p": "5,99",
+     "u": "https://www.colruyt.be/nl/producten/17654"
+    },
+    {
+     "n": "Hans Baer Riesling (Duitsland)",
+     "p": "5,99",
+     "u": "https://www.colruyt.be/nl/producten/24621"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Braun Riesling 2022 (Duitsland)",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Duitsland/Riesling-2022/p/S2023050400699740000"
+    },
+    {
+     "n": "Domaines Schlumberger Riesling (Elzas)",
+     "p": "10,49",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Elzas/Riesling/p/S2025082100889210000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Hugel Classic Riesling (Elzas)",
+     "p": "17,00",
+     "u": "https://stokerijdemoor.be/hugel-classic-riesling/"
+    },
+    {
+     "n": "Den Nachtegael Dorothea Riesling (België)",
+     "p": "20,00",
+     "u": "https://stokerijdemoor.be/den-nachtegael-dorothea-riesling/"
+    }
+   ]
+  },
+  "Pinot Grigio / Gris": {
+   "Aldi": [
+    {
+     "n": "Pinot Grigio Terre Siciliane",
+     "p": "6,99",
+     "u": "https://www.aldi.be/product/pinot-grigio-terre-siciliane-igp-3015445.html"
+    },
+    {
+     "n": "Pinot gris",
+     "p": "4,79",
+     "u": "https://www.aldi.be/product/pinot-gris-1138.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "La Calenzana Pinot Grigio delle Venezie",
+     "p": "4,49",
+     "u": "https://www.colruyt.be/nl/producten/24332"
+    },
+    {
+     "n": "Pinot Gris Alsace",
+     "p": "5,99",
+     "u": "https://www.colruyt.be/nl/producten/40988"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Ambo Pinot Grigio Friuli",
+     "p": "5,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Grigio-Friuli-Pinot-Grigio/p/S2022011900598150000"
+    },
+    {
+     "n": "Mezzacorona Pinot Grigio",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Pinot-Grigio/p/S2022010500245830000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Santa Margherita Pinot Grigio",
+     "p": "12,90",
+     "u": "https://stokerijdemoor.be/santa-margherita-pinot-grigio/"
+    },
+    {
+     "n": "Ferro 13 The Lady",
+     "p": "11,00",
+     "u": "https://stokerijdemoor.be/ferro-13-the-lady/"
+    }
+   ]
+  },
+  "Chenin Blanc": {
+   "Aldi": [
+    {
+     "n": "Chenin Blanc (flesje 25 cl)",
+     "p": "1,89",
+     "u": "https://www.aldi.be/product/chenin-blanc-7936.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Château de Valmer Vouvray",
+     "p": "7,25",
+     "u": "https://www.colruyt.be/nl/producten/17108"
+    },
+    {
+     "n": "Rendez-vous Chenin Val de Loire",
+     "p": "6,95",
+     "u": "https://www.colruyt.be/nl/producten/26012"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Bosch Pavillon Chenin (Zuid-Afrika)",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Zuid-Afrika/Chenin/p/S2015061800374520000"
+    },
+    {
+     "n": "Stellenbosch Chenin",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Zuid-Afrika/Chenin/p/S2018110600129020000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Kleine Kaap Chenin Blanc (Zuid-Afrika)",
+     "p": "6,25",
+     "u": "https://stokerijdemoor.be/kleine-kaap-chenin-blanc/"
+    },
+    {
+     "n": "Rijk's Touch Chenin Blanc",
+     "p": "13,30",
+     "u": "https://stokerijdemoor.be/rijks-touch-chenin-blanc/"
+    }
+   ]
+  },
+  "Gewürztraminer": {
+   "Colruyt": [
+    {
+     "n": "Victor Preiss Gewurztraminer (Elzas)",
+     "p": "6,29",
+     "u": "https://www.colruyt.be/nl/producten/17658"
+    },
+    {
+     "n": "Arthur Metz Gewurztraminer",
+     "p": "8,49",
+     "u": "https://www.colruyt.be/nl/producten/16776"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Cave d'Ingersheim Gewurztraminer",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Elzas/Gewurztraminer-Wit/p/S2023060500705190000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Hugel Gewürztraminer (37,5 cl)",
+     "p": "8,90",
+     "u": "https://stokerijdemoor.be/hugel-gewurztraminer/"
+    },
+    {
+     "n": "Torres Viña Esmeralda (blend)",
+     "p": "11,50",
+     "u": "https://stokerijdemoor.be/torres-vina-esmeralda/"
+    }
+   ]
+  },
+  "Viognier": {
+   "Colruyt": [
+    {
+     "n": "Amstramgram Viognier Pays d'Oc",
+     "p": "6,49",
+     "u": "https://www.colruyt.be/nl/producten/19818"
+    },
+    {
+     "n": "Bicicleta Viognier (Chili)",
+     "p": "5,99",
+     "u": "https://www.colruyt.be/nl/producten/39493"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Laroche Viognier Pays d'Oc 2023",
+     "p": "7,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Languedoc-Roussillon/Pays-d-Oc-Viognier-2023/p/S2024031400758250000"
+    },
+    {
+     "n": "Casillero del Diablo Viognier",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Chili/Viognier/p/S2015011500226810014"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Gérard Bertrand Viognier",
+     "p": "11,80",
+     "u": "https://stokerijdemoor.be/gerard-bertrand-viognier/"
+    },
+    {
+     "n": "Berton The White Viognier",
+     "p": "11,40",
+     "u": "https://stokerijdemoor.be/berton-the-white-viognier/"
+    }
+   ]
+  },
+  "Albariño": {
+   "Colruyt": [
+    {
+     "n": "Lolo Albariño Rías Baixas",
+     "p": "7,99",
+     "u": "https://www.colruyt.be/nl/producten/10901"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Altos de José Ignacio Albariño (Uruguay)",
+     "p": "9,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Andere/Albarino/p/S2021060900554490000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Azulejo Albariño",
+     "p": "13,50",
+     "u": "https://stokerijdemoor.be/azulejo-albarino/"
+    },
+    {
+     "n": "Quinta da Calçada Alvarinho (Portugal)",
+     "p": "12,40",
+     "u": "https://stokerijdemoor.be/quinta-da-calcada-alvarinho/"
+    }
+   ]
+  }
+ }
+}
