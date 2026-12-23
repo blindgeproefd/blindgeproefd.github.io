@@ -1,5 +1,5 @@
 {
- "datum": "21 december 2026",
+ "datum": "23 december 2026",
  "koop": {
   "Cabernet Sauvignon": {
    "Aldi": [
@@ -183,7 +183,7 @@
     },
     {
      "n": "Châteauneuf-du-Pape 'Cellier des Princes' (blend)",
-     "p": "17,99",
+     "p": "16,99",
      "u": "https://www.aldi.be/product/chateauneuf-du-pape-aop-cellier-des-princes-4974.html"
     }
    ],
@@ -560,9 +560,9 @@
      "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Zuid-Afrika/Chenin/p/S2015061800374520000"
     },
     {
-     "n": "Stellenbosch Chenin",
-     "p": "8,99",
-     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Zuid-Afrika/Chenin/p/S2018110600129020000"
+     "n": "Delhaize Vouvray",
+     "p": "7,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Loire/Vouvray/p/S2022072800642370000"
     }
    ],
    "De Moor": [
@@ -659,9 +659,14 @@
    ],
    "Delhaize": [
     {
-     "n": "Altos de José Ignacio Albariño (Uruguay)",
-     "p": "9,99",
-     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Andere/Albarino/p/S2021060900554490000"
+     "n": "Codorníu Albariño Costers del Segre Bio",
+     "p": "7,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Spanje/Costers-del-Segre-Albarino-Bio-Wit/p/S2023110900252810000"
+    },
+    {
+     "n": "João Portugal Ramos Vinho Verde Alvarinho",
+     "p": "10,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Portugal/Vinho-Verde-Alvarinho/p/S2022022800437430098"
     }
    ],
    "De Moor": [
@@ -677,18 +682,315 @@
     }
    ]
   },
-  "Monastrell": {},
-  "Mencía": {},
-  "Verdejo": {},
+  "Monastrell": {
+   "De Moor": [
+    {
+     "n": "Murviedro Sericis Monastrell (Valencia)",
+     "p": "10,50",
+     "u": "https://stokerijdemoor.be/murviedro-sericis-monastrell/"
+    }
+   ]
+  },
+  "Mencía": {
+   "De Moor": [
+    {
+     "n": "Pétalos (Bierzo)",
+     "p": "22,10",
+     "u": "https://stokerijdemoor.be/petalos/"
+    }
+   ]
+  },
+  "Verdejo": {
+   "Delhaize": [
+    {
+     "n": "Marqués de Riscal Rueda Verdejo",
+     "p": "9,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Spanje/Rueda-Verdejo/p/S2022113000598300096"
+    },
+    {
+     "n": "Torres Celeste Rueda Verdejo",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Spanje/Celeste-Rueda-Verdejo/p/S2023022700686000000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Montecillo Verdejo (Rueda)",
+     "p": "12,00",
+     "u": "https://stokerijdemoor.be/montecillo-verdejo/"
+    },
+    {
+     "n": "El Gordo del Circo (Rueda Verdejo)",
+     "p": "19,60",
+     "u": "https://stokerijdemoor.be/el-gordo-del-circo/"
+    }
+   ]
+  },
   "Godello": {},
-  "Primitivo": {},
-  "Montepulciano": {},
-  "Vermentino": {},
-  "Garganega": {},
-  "Gamay": {},
-  "Cabernet Franc": {},
-  "Melon (Muscadet)": {},
-  "Picpoul": {},
+  "Primitivo": {
+   "Aldi": [
+    {
+     "n": "Primitivo Puglia IGT",
+     "p": "2,99",
+     "u": "https://www.aldi.be/product/primitivo-puglia-igt-3012720.html"
+    },
+    {
+     "n": "Bio Primitivo Puglia IGT",
+     "p": "6,99",
+     "u": "https://www.aldi.be/product/bio-primitivo-puglia-igt-3015441.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Fantini Primitivo Puglia",
+     "p": "5,99",
+     "u": "https://www.colruyt.be/nl/producten/12044"
+    },
+    {
+     "n": "Primitivo di Manduria Palemarino",
+     "p": "6,99",
+     "u": "https://www.colruyt.be/nl/producten/12258"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Torrae del Sale Primitivo Puglia Bio",
+     "p": "5,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Puglia-Primitivo-Bio/p/S2022030900496150096"
+    },
+    {
+     "n": "Rocca dei Mori Primitivo",
+     "p": "9,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Primitivo/p/S2023030300687280000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Feudi Salentini Primitivo del Salento",
+     "p": "11,20",
+     "u": "https://stokerijdemoor.be/feudi-salentini-primitivo-del-salento/"
+    }
+   ]
+  },
+  "Montepulciano": {
+   "Colruyt": [
+    {
+     "n": "Fantini Montepulciano d'Abruzzo",
+     "p": "5,99",
+     "u": "https://www.colruyt.be/nl/producten/17186"
+    },
+    {
+     "n": "Montepulciano d'Abruzzo",
+     "p": "2,99",
+     "u": "https://www.colruyt.be/nl/producten/5642"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Torrae del Sale Montepulciano d'Abruzzo Bio",
+     "p": "5,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Montepulciano-d-Abruzzo-Bio/p/S2022021800607180000"
+    },
+    {
+     "n": "Circum Montepulciano d'Abruzzo",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Montepulciano-d-Abruzzo/p/S2022062900635680000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Zaccagnini Montepulciano d'Abruzzo",
+     "p": "11,80",
+     "u": "https://stokerijdemoor.be/zaccagnini-montepulciano-dabruzzo/"
+    }
+   ]
+  },
+  "Vermentino": {
+   "Colruyt": [
+    {
+     "n": "Campo al Moro Vermentino",
+     "p": "6,59",
+     "u": "https://www.colruyt.be/nl/producten/12060"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Palmalias Vermentino",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Vermentino/p/S2024012500746890000"
+    },
+    {
+     "n": "Santa Cristina Toscana Vermentino",
+     "p": "9,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Toscana-Vermentino/p/S2024061700774460000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Mancini Vermentino di Gallura",
+     "p": "12,40",
+     "u": "https://stokerijdemoor.be/mancini-vermentino-di-gallura/"
+    },
+    {
+     "n": "Miraval Vermentino (Provence)",
+     "p": "22,20",
+     "u": "https://stokerijdemoor.be/miraval-vermentino/"
+    }
+   ]
+  },
+  "Garganega": {
+   "Aldi": [
+    {
+     "n": "Soave DOC",
+     "p": "2,99",
+     "u": "https://www.aldi.be/product/soave-doc-3012721.html"
+    }
+   ],
+   "Colruyt": [
+    {
+     "n": "Le Cenge Garganega IGT Veneto",
+     "p": "3,89",
+     "u": "https://www.colruyt.be/nl/producten/42290"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Pagus Bisano Soave",
+     "p": "4,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Soave/p/S2023022700502370094"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Santa Maria Lepiga Soave Bianco",
+     "p": "13,40",
+     "u": "https://stokerijdemoor.be/santa-maria-lepiga-soave-bianco/"
+    }
+   ]
+  },
+  "Gamay": {
+   "Colruyt": [
+    {
+     "n": "Jean Loron Les Repentis Beaujolais-Villages",
+     "p": "6,59",
+     "u": "https://www.colruyt.be/nl/producten/38890"
+    },
+    {
+     "n": "Saint-Amour",
+     "p": "10,79",
+     "u": "https://www.colruyt.be/nl/producten/17326"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Delhaize Morgon",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Beaujolais/Morgon/p/S2022072600641850000"
+    },
+    {
+     "n": "La Madone Fleurie",
+     "p": "9,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Beaujolais/Fleurie/p/S2022072600641780000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Joseph Drouhin Beaujolais-Villages",
+     "p": "12,10",
+     "u": "https://stokerijdemoor.be/joseph-drouhin-beaujolais-villages/"
+    },
+    {
+     "n": "Joseph Drouhin Brouilly Domaine des Hospices de Belleville",
+     "p": "17,80",
+     "u": "https://stokerijdemoor.be/joseph-drouhin-brouilly-domaine-des-hospices-de-belleville/"
+    }
+   ]
+  },
+  "Cabernet Franc": {
+   "Colruyt": [
+    {
+     "n": "Les Champs Vignons Chinon",
+     "p": "7,25",
+     "u": "https://www.colruyt.be/nl/producten/38343"
+    },
+    {
+     "n": "Saumur-Champigny Les Arpents",
+     "p": "7,99",
+     "u": "https://www.colruyt.be/nl/producten/17398"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Les Châtelières Chinon",
+     "p": "9,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Loire/Chinon/p/S2024062100775690000"
+    },
+    {
+     "n": "Les Plantagenets Saumur-Champigny",
+     "p": "7,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Loire/Saumur-Champigny/p/S2024053100695530096"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Domaine de la Colline Chinon",
+     "p": "10,80",
+     "u": "https://stokerijdemoor.be/domaine-de-la-colline-chinon/"
+    },
+    {
+     "n": "Domaine de la Martellière Saint-Nicolas-de-Bourgueil",
+     "p": "10,80",
+     "u": "https://stokerijdemoor.be/domaine-de-la-martelliere-saint-nicolas-de-bourgueil/"
+    }
+   ]
+  },
+  "Melon (Muscadet)": {
+   "Colruyt": [
+    {
+     "n": "Les Lauriers Muscadet",
+     "p": "5,39",
+     "u": "https://www.colruyt.be/nl/producten/17078"
+    },
+    {
+     "n": "Dom. des Corbeillères Muscadet Sèvre et Maine",
+     "p": "7,49",
+     "u": "https://www.colruyt.be/nl/producten/7483"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Delhaize Muscadet",
+     "p": "5,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Loire/Muscadet/p/S2022072800642280000"
+    },
+    {
+     "n": "L'Aubinière Muscadet Sèvre et Maine",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Loire/Muscadet-Sevre-and-Maine-2023/p/S2024062700626550095"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Comte Leloup du Château de Chasseloir Muscadet",
+     "p": "13,50",
+     "u": "https://stokerijdemoor.be/comte-leloup-du-chateau-de-chasseloir-muscadet/"
+    },
+    {
+     "n": "Muscadet Coteaux de la Loire sur lie Genaudières",
+     "p": "12,00",
+     "u": "https://stokerijdemoor.be/muscadet-coteaux-de-la-loire-sur-lie-genaudieres/"
+    }
+   ]
+  },
+  "Picpoul": {
+   "Colruyt": [
+    {
+     "n": "Fish & Thau Picpoul de Pinet",
+     "p": "7,59",
+     "u": "https://www.colruyt.be/nl/producten/34277"
+    }
+   ]
+  },
   "Touriga Nacional": {},
   "Baga": {},
   "Arinto": {},
