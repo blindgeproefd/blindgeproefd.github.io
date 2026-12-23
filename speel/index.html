@@ -279,6 +279,15 @@ nav.tabs a.on{color:var(--rood)}
 <p style="margin:4px 0 0;color:var(--mut);font-size:15px">Vul in na de onthulling. De app rekent je punten uit.</p>
 <div class="dec" id="sc-real"></div>
 <div id="sc-pts" class="note" style="margin-top:12px"></div>
+<style>
+.nab{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.nab h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;margin:0 0 4px}
+.nab h4{margin:12px 0 4px;font-size:16.5px}
+.nab ul{margin:0;padding-left:20px}.nab li{margin:3px 0}
+.nab p{margin:4px 0}
+.nab .ok{color:#2f6b3a;font-weight:700}
+</style>
+<div id="sc-nab"></div>
 <div id="sc-share" class="shr" hidden>
 <h3>Deel je score</h3>
 <p>Laat je vrienden zien hoe goed je proeft, en daag ze uit.</p>
@@ -1116,6 +1125,61 @@ $('sc-clear-no').onclick = () => { $('sc-clear-ask').style.display = 'none'; };
 $('sc-clear-yes').onclick = () => { SC[SC.k] = {A: {}, B: {}, dec: {}, real: {}}; saveSC(); $('sc-clear-ask').style.display = 'none'; renderScore(); };
 
 
+/* ---------- nabespreking na de onthulling ---------- */
+const VERW = {
+  'Chardonnay|Pinot Grigio': 'Een Chardonnay zonder hout is vrij neutraal (appel, peer, citrus), net als Pinot Grigio. De boter-, vanille- en toastgeuren die Chardonnay verraden, komen van het hout. Het verschil zit dan vooral in je mond: Chardonnay is voller en ronder, Pinot Grigio is licht en heeft vaak een bittertje (amandel) in de afdronk.',
+  'Albariño|Sauvignon Blanc': 'Allebei fris en citrusachtig. Sauvignon Blanc ruikt groener (gras, buxus, groene paprika), Albariño eerder naar perzik en heeft iets zilts.',
+  'Gewürztraminer|Viognier': 'Allebei geurig, vol en met weinig zuur. Gewürztraminer ruikt naar lychee en rozen, Viognier naar abrikoos en perzik.',
+  'Chardonnay|Chenin Blanc': 'Allebei kunnen ze rond en vol zijn. Chenin Blanc heeft meer zuur en ruikt naar honing en kweepeer.',
+  'Chardonnay|Viognier': 'Allebei vol en rond. Viognier ruikt veel sterker (abrikoos, bloemen), Chardonnay is ingetogener.',
+  'Albariño|Riesling': 'Allebei fris en licht. Riesling ruikt naar limoen en soms petroleum en kan een tikje zoet zijn, Albariño is droog en zilt.',
+  'Riesling|Sauvignon Blanc': 'Allebei heel fris. Sauvignon Blanc ruikt groen (gras), Riesling naar limoen en witte bloemen.',
+  'Pinot Grigio|Sauvignon Blanc': 'Allebei licht en fris. Sauvignon Blanc ruikt veel uitgesprokener (gras, groen), Pinot Grigio is neutraal.',
+  'Cabernet Sauvignon|Merlot': 'Ze komen allebei uit Bordeaux en worden vaak samen gemengd. Cabernet Sauvignon heeft meer tannine (stroever) en ruikt naar cassis en groene paprika, Merlot is zachter en ronder met pruim.',
+  'Grenache|Pinot Noir': 'Allebei licht van kleur. Grenache voelt warmer (meer alcohol) en rijper, Pinot Noir is frisser met meer zuur en rode bessen.',
+  'Malbec|Syrah / Shiraz': 'Allebei donker en vol. Syrah heeft zwarte peper, Malbec is zachter met een inktpaarse kleur en viooltjes.',
+  'Sangiovese|Tempranillo': 'Allebei middelzwaar. Sangiovese heeft veel zuur en zure kers, Tempranillo ruikt vaak naar vanille en leer van het hout.',
+  'Cabernet Sauvignon|Syrah / Shiraz': 'Allebei donker en stevig. Syrah heeft zwarte peper en is iets zachter, Cabernet Sauvignon is stroever met cassis.',
+  'Malbec|Merlot': 'Allebei zacht en rond met donker fruit. Malbec is dieper paars en voller.',
+  'Merlot|Tempranillo': 'Allebei zacht en middelzwaar. Tempranillo heeft vaak vanille van het hout, Merlot meer pruim.'
+};
+const GEURQ = ['5', '6', '7', '8'];
+function nabespreking(k, dec, r) {
+  const names = D.names[k], z = D.zt[k], uit = [];
+  for (const x of ['A', 'B']) {
+    const mine = dec['g' + x], real = r['g' + x];
+    if (!mine || !real || mine === real) continue;
+    const y = x === 'A' ? 'B' : 'A', ie = names.indexOf(real), ig = names.indexOf(mine);
+    if (ie < 0 || ig < 0) continue;
+    const ans = SC[k][x] || {}, qs = Object.keys(z);
+    const overlap = q => parts(z[q][ie]).some(o => parts(z[q][ig]).includes(o)) || z[q][ie] === '–' || z[q][ig] === '–';
+    const fout = qs.filter(q => ans[q] && !parts(z[q][ie]).includes(ans[q]));
+    const verschil = qs.filter(q => !overlap(q));
+    const gelijk = qs.length - verschil.length, ratio = gelijk / qs.length;
+    const g = D[k].find(d => d.naam === real) || {};
+    const key = [real, mine].sort().join('|');
+    const wissel = mine === r['g' + y];
+    let html = `<div class="nab"><h3>Nabespreking wijn ${x}</h3><p>Jij dacht <b>${esc(mine)}</b>, maar het was <b>${esc(real)}</b>.${wissel ? ' Je had de juiste druiven, maar je wisselde A en B om.' : ''}</p>`;
+    html += `<h4>Waar zat je fout?</h4>`;
+    if (!Object.keys(ans).length) html += `<p>Je vulde voor wijn ${x} geen vragen in op het scoreblad. Duid de volgende keer bij elke vragenkaart je antwoord aan: dan kan de app je precies zeggen waar het misliep.</p>`;
+    else if (!fout.length) html += `<p class="ok">Je antwoorden pasten allemaal bij ${esc(real)}!</p><p>Het liep mis bij de keuze op het einde. Kijk volgende keer naar de telling en de beslisboom voor je beslist.</p>`;
+    else html += `<ul>${fout.map(q => `<li><b>${QNAME[q]}</b> (vragenkaart ${q}): jij koos <b>${esc(ans[q])}</b>, bij ${esc(real)} hoort <b>${esc(z[q][ie].replace(/\*/g, ''))}</b>.${parts(z[q][ig]).includes(ans[q]) ? ` Dat past wel bij ${esc(mine)}.` : ''}</li>`).join('')}</ul>`;
+    html += `<h4>Is de verwarring begrijpelijk?</h4><p>${ratio >= .6 ? `<b>Ja, heel begrijpelijk.</b> ${esc(real)} en ${esc(mine)} lijken op ${gelijk} van de ${qs.length} vragen op elkaar.` : ratio >= .35 ? `<b>Een beetje.</b> ${esc(real)} en ${esc(mine)} lijken op ${gelijk} van de ${qs.length} vragen op elkaar.` : `<b>Eerder niet.</b> ${esc(real)} en ${esc(mine)} lijken maar op ${gelijk} van de ${qs.length} vragen op elkaar. Ze verschillen dus sterk: lees hieronder waar je op let.`}</p>${VERW[key] ? `<p>${VERW[key]}</p>` : ''}`;
+    html += `<h4>Waar let je volgende keer op?</h4>`;
+    if (verschil.length) html += `<ul>${verschil.map(q => `<li><b>${QNAME[q]}</b> (vragenkaart ${q}): ${esc(real)} <b>${esc(z[q][ie].replace(/\*/g, ''))}</b>, ${esc(mine)} <b>${esc(z[q][ig].replace(/\*/g, ''))}</b></li>`).join('')}</ul>`;
+    if (g.tip) html += `<p><b>Herken ${esc(real)} aan:</b> ${esc(g.tip)}</p>`;
+    const tips = [];
+    if (fout.some(q => GEURQ.includes(q))) tips.push('Ruik met korte snuifjes en wals dan pas. Neem een slok, zuig er wat lucht door en adem uit door je neus: zo komen meer geuren los. Ruik tussendoor aan je pols om je neus te resetten.');
+    if (fout.some(q => !GEURQ.includes(q))) tips.push('Steun meer op wat je ziet en voelt: kleur, zuur, body en warmte. Die vragen zijn minder bedrogen door je neus.');
+    if (Object.keys(ans).length && Object.keys(ans).length < qs.length - 2) tips.push('Beantwoord zoveel mogelijk vragen. Hoe meer antwoorden, hoe beter de telling klopt.');
+    if (g.k === 'wit' || k === 'wit') tips.push('Schenk witte wijn niet te koud. Te koud ruik je bijna niets: laat het glas een paar minuten opwarmen.');
+    tips.push(`Proef eens ${esc(real)} en ${esc(mine)} naast elkaar op het niveau Instap. Zo leer je het verschil het snelst.`);
+    html += `<h4>Wat kan je anders doen?</h4><ul>${tips.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
+    uit.push(html);
+  }
+  return uit.join('');
+}
+
 /* ---------- onthulling en punten (speler) ---------- */
 const esc = v => String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 function renderReal() {
@@ -1137,6 +1201,7 @@ function renderReal() {
     if (r['a' + x]) { pts += 1; lines.push(`Alcohol ${x} juist, +1`); }
   }
   shareState(k, pts, lines.length ? [['A', dec.gA, r.gA], ['B', dec.gB, r.gB]] : null);
+  $('sc-nab').innerHTML = nabespreking(k, dec, r);
   $('sc-pts').innerHTML = lines.length ? `${lines.join('<br>')}<br><b style="font-size:20px">Punten deze ronde: ${pts}</b>` : 'Kies bij "Mijn besluit" je gok en hierboven de echte druif, dan verschijnen je punten.';
 }
 $('sc-real').addEventListener('change', e => {
@@ -1749,6 +1814,7 @@ $('avond').addEventListener('click', e => {
   saveAV(); renderAvond();
 });
 renderAvond();
+
 }
 
 </script>
