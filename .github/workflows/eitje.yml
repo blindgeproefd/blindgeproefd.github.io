@@ -1,0 +1,24 @@
+name: Eitje koken APK
+on:
+  push:
+    branches: [eitje-koken]
+    paths-ignore: ['bouw/**']
+permissions:
+  contents: write
+jobs:
+  bouw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.9'}
+      - run: gradle --no-daemon lintVitalRelease assembleRelease
+      - run: |
+          mkdir -p bouw
+          cp app/build/outputs/apk/release/app-release-unsigned.apk bouw/eitje-koken-unsigned.apk
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bouw
+          git commit -m "APK gebouwd uit ${GITHUB_SHA::7}" && git push

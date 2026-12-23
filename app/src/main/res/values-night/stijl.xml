@@ -1,0 +1,8 @@
+<resources>
+    <color name="grond">#33200A</color>
+    <style name="Eitje" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/grond</item>
+        <item name="android:statusBarColor">@color/grond</item>
+        <item name="android:navigationBarColor">@color/grond</item>
+    </style>
+</resources>

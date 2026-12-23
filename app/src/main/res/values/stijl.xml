@@ -1,0 +1,10 @@
+<resources>
+    <color name="achtergrond_pictogram">#FFC928</color>
+    <color name="grond">#FFC928</color>
+    <style name="Eitje" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/grond</item>
+        <item name="android:statusBarColor">@color/grond</item>
+        <item name="android:navigationBarColor">@color/grond</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

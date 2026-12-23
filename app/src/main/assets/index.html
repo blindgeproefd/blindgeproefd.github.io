@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nl-BE"><head><meta charset="utf-8">
+<title>Eitje koken</title>
+<meta name="claude:search" content="Een eenvoudige eierwekker in het Nederlands. Je kiest zachtgekookt, smeuïg, hardgekookt of gepocheerd, geeft aan of het ei klein, gemiddeld of groot is en vers uit het nest of uit de frigo komt en start de timer; een groot getekend ei toont de resterende tijd in de dooier en er klinkt een signaal als het klaar is. Kooktimer, egg timer, keukenwekker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format('woff2');font-weight:300 700}
+:root{color-scheme:light dark;--bg:light-dark(#ffc928,#33200a);--ink:light-dark(#3a2208,#fff1cf);--card:light-dark(#fff3cc,#4c3314);--btn:light-dark(#c4321c,#ffc928);--btnink:light-dark(#fff,#33200a);--shade:light-dark(#e9a90f,#211303)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:520px;margin:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+h1{font-size:32px;line-height:1.05;font-weight:600;margin:0;text-align:center}
+button{font:inherit;color:inherit;border:0;border-radius:16px;min-height:48px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Eitje koken</h1>
+<style>
+#soorten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#soorten button{background:var(--card);padding:8px 11px;white-space:nowrap;display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:500}
+#soorten button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#soorten button:disabled{cursor:default}#soorten button:disabled[aria-pressed=false]{opacity:.5}
+</style>
+<div id="soorten" role="group" aria-label="Soort eitje"></div>
+<style>
+.keuze{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--shade);border-radius:16px;padding:3px}
+.keuze button{background:none;min-height:44px;border-radius:12px;font-weight:500}
+.keuze button[aria-pressed=true]{background:var(--card)}
+.keuze button:disabled{cursor:default}
+</style>
+<div class="keuze" id="maat" role="group" aria-label="Grootte van het ei"><button id="klein" data-g="-1">Klein</button><button id="gewoon" data-g="0">Gemiddeld</button><button id="groot" data-g="1">Groot</button></div>
+<div class="keuze" id="koud" role="group" aria-label="Waar komt het ei vandaan"><button id="nest" data-f="0">Vers uit het nest</button><button id="frigo" data-f="1">Uit de frigo</button></div>
+<style>
+#ei{position:relative;align-self:center;container-type:inline-size;width:max(170px,min(76vw,310px,calc(85vh - 424px)))}
+#ei svg{display:block;width:100%;overflow:visible}
+#tijd{position:absolute;left:0;right:0;top:60.5%;transform:translateY(-50%);text-align:center;color:#3a2208;font-size:18.5cqw;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.klaar svg{animation:w .35s infinite alternate ease-in-out}
+@keyframes w{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+#uitleg{margin:0;text-align:center;min-height:3em;text-wrap:balance}
+</style>
+<div id="ei">
+<svg viewBox="0 0 300 350" aria-hidden="true">
+<ellipse cx="156" cy="334" rx="112" ry="13" fill="var(--shade)"/>
+<path id="wit" fill="#fffdf6" stroke="#ecdcb8" stroke-width="5"/>
+<circle cx="150" cy="212" r="93" fill="none" stroke="#f3e6c8" stroke-width="9"/>
+<circle id="ring" cx="150" cy="212" r="93" fill="none" stroke="#c4321c" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 150 212)"/>
+<circle id="rand" cx="150" cy="212" r="82"/><circle id="dooier" cx="150" cy="212" r="82"/>
+<path id="glans" d="M92 186Q104 152 138 143" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+</svg>
+<div id="tijd" role="timer">5:00</div></div>
+<p id="uitleg" aria-live="polite"></p>
+<style>
+#knoppen{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:8px}
+#knoppen button{background:var(--card);font-weight:500}
+#knoppen #start{background:var(--btn);color:var(--btnink);font-size:22px;font-weight:600;min-height:60px}
+#opnieuw{background:none;text-decoration:underline;text-underline-offset:4px;align-self:center;padding:0 20px}
+</style>
+<div id="knoppen"><button id="min" aria-label="30 seconden korter">−30 s</button><button id="start">Start</button><button id="plus" aria-label="30 seconden langer">+30 s</button></div>
+<button id="opnieuw">Opnieuw</button>
+</main>
+<script>{
+const $=i=>document.getElementById(i),EI='M150 14C218 14 276 126 276 206C276 282 220 328 150 328C80 328 24 282 24 206C24 126 82 14 150 14Z',
+POCH='M150 82C196 58 250 92 262 136C296 168 288 226 270 256C258 308 204 334 158 322C112 338 54 318 40 268C8 236 12 176 36 146C46 98 100 62 150 82Z';
+const S=[
+{n:'Zacht',s:300,k:'#ff9d14',r:'#ff9d14',g:.75,u:'Lopende dooier. Leg het ei voorzichtig in kokend water en druk op start.'},
+{n:'Smeuïg',s:420,k:'#ffae1f',r:'#ffd257',g:.4,u:'Vast wit, romige dooier. Leg het ei in kokend water en druk op start.'},
+{n:'Hard',s:600,k:'#ffdc6b',r:'#f5cf57',g:0,u:'Helemaal vaste dooier. Leg het ei in kokend water en druk op start.'},
+{n:'Gepocheerd',s:180,k:'#ffb02e',r:'#ffd98a',g:.6,p:1,u:'Zonder schaal: laat het ei in zacht kokend water met een scheutje azijn glijden.'}];
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+// st: 'stil' | 'loopt' | 'pauze' | 'klaar'
+let z={i:0,tot:300,rest:300,eind:0,st:'stil'};
+try{const o=JSON.parse(localStorage.getItem('eitje'));if(o&&S[o.i]&&o.tot>0)z=o}catch{}
+z.f=z.f?1:0;z.g=[-1,1].includes(z.g)?z.g:0;
+const duur=(i,f,g)=>S[i].s+(f?30:0)+g*(S[i].s>=600?60:30); // een koud of groot ei heeft langer nodig
+const T=window.Toestel; // brug naar Android
+const bewaar=()=>{try{localStorage.setItem('eitje',JSON.stringify(z))}catch{}if(z.st!=='klaar')T?.plan(z.st==='loopt'?z.eind:0)};
+let ac,bel,belSinds=0,slot;
+const geluid=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
+const piep=()=>{
+  if(Date.now()-belSinds>120000)return stopBel();
+  try{navigator.vibrate?.([200,100,200])}catch{}
+  if(T)return T.rinkelen(true);
+  if(!ac)return;
+  [0,.2,.4].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=1046;o.type='triangle';
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)});
+};
+const stopBel=()=>{clearInterval(bel);bel=0;T?.rinkelen(false)};
+const wakker=async()=>{try{slot=await navigator.wakeLock?.request('screen')}catch{}};
+const slaap=()=>{try{slot?.release()}catch{}slot=null};
+$('soorten').innerHTML=S.map((e,i)=>`<button id="s${i}" data-i="${i}"><span>${e.n}</span><span id="m${i}"></span></button>`).join('');
+let vorig='';
+const teken=()=>{
+  const e=S[z.i],bezig=z.st==='loopt'||z.st==='pauze',p=z.st==='klaar'?1:bezig?1-z.rest/z.tot:1;
+  S.forEach((_,i)=>{const b=$('s'+i);b.setAttribute('aria-pressed',i===z.i);b.disabled=bezig;$('m'+i).textContent=String(duur(i,z.f,z.g)/60).replace('.',',')+' min'});
+  ['klein','gewoon','groot'].forEach((n,j)=>{$(n).setAttribute('aria-pressed',j-1===z.g);$(n).disabled=bezig});
+  [$('nest'),$('frigo')].forEach((b,f)=>{b.setAttribute('aria-pressed',f===z.f);b.disabled=bezig});
+  $('tijd').textContent=z.st==='klaar'?'Klaar!':fmt(Math.ceil(z.rest));
+  $('ring').style.strokeDasharray=(bezig?Math.max(0,100*z.rest/z.tot):z.st==='klaar'?0:100)+' 100';
+  $('ring').style.opacity=z.st==='klaar'?0:1;
+  const mix=c=>`color-mix(in srgb,${c} ${Math.round(p*100)}%,#ff8a00)`;
+  $('rand').style.fill=mix(e.r);$('dooier').style.fill=mix(e.k);$('dooier').setAttribute('r',e.r===e.k?82:68);
+  $('glans').style.opacity=.75+(e.g-.75)*p;
+  $('wit').setAttribute('d',e.p?POCH:EI);
+  $('ei').className=z.st==='klaar'?'klaar':'';
+  const u=z.st==='klaar'?(e.p?'Schep het ei eruit en laat het uitlekken.':'Laat het ei meteen schrikken onder koud water.'):z.st==='loopt'?T?.magMelden()?'Je eitje kookt. De wekker gaat ook af als je scherm uit is.':'Je eitje kookt. Laat dit scherm open staan.':z.st==='pauze'?'Gepauzeerd.':e.u;
+  if(u!==vorig)$('uitleg').textContent=vorig=u;
+  $('start').textContent={stil:'Start',loopt:'Pauze',pauze:'Verder',klaar:'Stop'}[z.st];
+  $('min').disabled=$('plus').disabled=z.st==='klaar';
+  $('opnieuw').style.visibility=bezig?'visible':'hidden';
+  document.title=z.st==='loopt'?fmt(Math.ceil(z.rest))+' Eitje koken':'Eitje koken';
+};
+const tik=()=>{
+  if(z.st!=='loopt')return;
+  z.rest=Math.max(0,(z.eind-Date.now())/1000);
+  if(!z.rest){z.st='klaar';slaap();bewaar();belSinds=z.eind;clearInterval(bel);bel=setInterval(piep,1300);piep()}
+  teken();
+};
+const kies=(i,f=z.f,g=z.g)=>{stopBel();slaap();z={i,f,g,tot:duur(i,f,g),rest:duur(i,f,g),eind:0,st:'stil'};bewaar();teken()};
+$('soorten').onclick=e=>{const b=e.target.closest('button');if(b)kies(+b.dataset.i)};
+$('maat').onclick=e=>{const b=e.target.closest('button');if(b)kies(z.i,z.f,+b.dataset.g)};
+$('koud').onclick=e=>{const b=e.target.closest('button');if(b)kies(z.i,+b.dataset.f)};
+$('start').onclick=()=>{
+  geluid();
+  if(z.st==='klaar')return kies(z.i);
+  if(z.st==='loopt'){tik();if(z.st!=='loopt')return;z.st='pauze';slaap()}
+  else{z.eind=Date.now()+z.rest*1000;z.st='loopt';wakker()}
+  bewaar();teken();
+};
+const schuif=d=>{
+  tik();if(z.st==='klaar')return;
+  const r=Math.min(1800,Math.max(z.st==='stil'?30:1,z.rest+d));
+  z.tot=z.st==='stil'?r:Math.max(r,z.tot+r-z.rest);z.eind+=(r-z.rest)*1000;z.rest=r;bewaar();teken();
+};
+$('min').onclick=()=>schuif(-30);$('plus').onclick=()=>schuif(30);
+$('opnieuw').onclick=()=>kies(z.i);
+addEventListener('pointerdown',()=>{if(z.st==='loopt'||z.st==='klaar')geluid()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tik();if(z.st==='loopt')wakker()}});
+if(z.st==='klaar'||z.st==='stil')kies(z.i);
+teken();tik();if(z.st==='loopt')bewaar();setInterval(tik,200);
+}</script></body></html>
