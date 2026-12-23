@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blind geproefd app</title>
+<meta name="claude:search" content="Smartphone-app voor een wijnproefspel: blind twee wijnen proeven en met vragenkaarten, een beslisboom en druivenkaarten raden welke druif in het glas zit. Je veegt door de vragenkaarten, tikt je weg door de beslisboom en leest de spelregels. Wijnrode kleuren, grote kaarten, onderaan een tabbalk zoals een app.">
+<meta name="rating" content="adult">
+<meta name="theme-color" content="#6e1a2f">
+<meta name="application-name" content="Blind geproefd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blind geproefd">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="x-old-touch" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0f);--ink:light-dark(#1f1a17,#f4ecee);--mut:light-dark(#5e5650,#c9b9bd);--wine:#6e1a2f;--rood:light-dark(#7a1f33,#e58a9c);--wit:light-dark(#7a5c0e,#e2c25e);--duo:light-dark(#2f4a44,#8fc4b6);--soft:light-dark(#f6eef0,#2a161c);--line:light-dark(#e3d6d9,#3d2a30);--card:light-dark(#ffffff,#21121a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--wit);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.view{display:none;flex:1}.view.on{display:block}
+.wrap{max-width:720px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 28px max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--wine);color:#fff;padding:18px max(16px,env(safe-area-inset-left,0px)) 18px;padding-top:max(18px,env(safe-area-inset-top,0px))}
+.top .wrap{padding:0}
+.top h1{font-size:34px}
+.top p{margin:4px 0 0;color:#f3dfe3;font-size:15px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 10px;min-height:60px;color:var(--mut);text-decoration:none;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+nav.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--rood)}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--wine);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn[hidden]{display:none}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.upd[hidden]{display:none}
+.uitbr{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.uitbr h2{font-size:24px;color:var(--rood);margin:0}
+.uitbr p{margin:0}
+.ubar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+.ubar i{display:block;height:100%;background:#c8901a;border-radius:999px}
+.ulist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ulist li{display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--mut)}
+.ulist li b{color:var(--ink)}
+.ulist li.open{background:light-dark(#fbf1dc,#3a2a10)}
+.ulist li.open span{color:var(--ink)}
+.sbuild{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.sbuild h3{margin:0;font-size:19px;color:var(--rood)}
+.sbo{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:var(--soft);cursor:pointer;min-height:44px}
+.sbo input{width:22px;height:22px;flex:none;margin:2px 0 0}
+.sbo small{color:var(--mut)}
+.sbo.dis{opacity:.55;cursor:default}
+#sb-open[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.xbadge{align-self:flex-start;font-size:13px;font-weight:700;color:#fff;background:#c8901a;border-radius:999px;padding:3px 10px}
+.unl{position:fixed;inset:0;z-index:60;background:rgba(20,10,12,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.unl[hidden]{display:none}
+.unl-box{background:var(--card);border-radius:20px;padding:24px 20px;max-width:420px;text-align:center;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.unl-k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a6740f}
+.unl-box h2{font-size:28px;color:var(--rood);margin:0}
+.unl-box p{margin:0}
+.upd span{flex:1}
+.upd .btn{min-height:40px;padding:0 14px;background:#fff;color:var(--ink)}
+.upd button{border:0;background:none;color:#fff;font-size:24px;min-width:40px;min-height:40px;cursor:pointer}
+.cr-box{border-top:1px solid var(--line);margin-top:24px;padding-top:6px;font-size:14.5px;color:var(--mut)}
+.cr-box h2{font-size:22px;color:var(--rood)}
+.cr{font-size:13px;color:var(--mut);text-align:center;margin:18px 0 0}
+.cr a{color:inherit}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.vp{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px;background:var(--card)}
+.vp h2{font-size:22px;color:var(--rood);margin:0 0 6px}
+.vp ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.vp a{color:inherit;font-weight:700}
+.vp-w{margin:10px 0 0;font-weight:700;font-size:15px}
+.aw{font-size:13.5px;font-weight:700;color:var(--mut);margin:10px 0 0}
+#gate{position:fixed;inset:0;z-index:50;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate[hidden]{display:none}
+#gate .gb{max-width:420px;display:flex;flex-direction:column;gap:14px}
+#gate h1{font-size:44px;margin:0}
+#gate p{margin:0;color:#f3dfe3;font-size:17px}
+#gate .gr{display:flex;gap:10px;flex-wrap:wrap}
+#gate .btn{background:#fff;color:var(--wine)}
+#gate .btn.ghost{background:transparent;color:#fff;border:1.5px solid #f3dfe3}
+#gate .gw{font-weight:700;color:#fff;font-size:15px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;border-radius:6px;padding:3px 8px}
+</style>
+<div id="app">
+
+<section class="view" id="v-start">
+<style>
+.hero{background:var(--wine);color:#fff;padding:max(28px,env(safe-area-inset-top,0px)) 16px 0;overflow:hidden}
+.hero .wrap{padding:0;display:flex;flex-direction:column;gap:10px}
+.hero h1{font-size:clamp(44px,12vw,64px)}
+.hero p{margin:0;color:#f3dfe3;font-size:17px;max-width:30em}
+.hero svg{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.go a{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;min-height:110px}
+.go a b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:1.1;color:var(--rood)}
+.go a span{font-size:14.5px;color:var(--mut)}
+.go a.big{grid-column:1/-1;background:var(--wine);color:#fff}
+.go a.big b{color:#fff}.go a.big span{color:#f3dfe3}
+.go a.wide{grid-column:1/-1;min-height:0}
+.go a.big.hoe{background:#c8901a}.go a.big.hoe span{color:#fff6e0}
+</style>
+<div class="hero"><div class="wrap">
+<h1>Blind geproefd</h1>
+<p><b>Lekkere wijn, geen etiket!</b> Kan jij de druif, het land van herkomst en het alcoholpercentage achterhalen? Kijk, ruik en proef je weg naar het juiste antwoord.</p>
+<svg viewBox="0 0 520 250" role="img" aria-label="Twee wijnglazen, A met rode wijn en B met witte wijn, op een tafel">
+<defs>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3304d"/><stop offset="1" stop-color="#5a0f22"/></linearGradient>
+<linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e08a"/><stop offset="1" stop-color="#d1a93a"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+</defs>
+<rect x="0" y="212" width="520" height="38" fill="#4d1020"/>
+<ellipse cx="170" cy="216" rx="70" ry="9" fill="#3a0b17"/>
+<ellipse cx="350" cy="216" rx="70" ry="9" fill="#3a0b17"/>
+<g>
+<path d="M118 30 H222 C226 90 212 140 170 146 C128 140 114 90 118 30 Z" fill="url(#gg)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+<path d="M121 78 H219 C216 120 202 140 170 143 C138 140 124 120 121 78 Z" fill="url(#gr)"/>
+<ellipse cx="170" cy="78" rx="49" ry="6" fill="#c9455f"/>
+<rect x="166" y="146" width="8" height="58" fill="#fff" fill-opacity=".6"/>
+<ellipse cx="170" cy="207" rx="44" ry="7" fill="#fff" fill-opacity=".6"/>
+<path d="M132 40 C130 70 134 100 146 120" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="170" cy="112" r="20" fill="#fff"/><text x="170" y="120" text-anchor="middle" font-family="DM Serif Display,Georgia,serif" font-size="24" fill="#6e1a2f">A</text>
+</g>
+<g>
+<path d="M298 30 H402 C406 90 392 140 350 146 C308 140 294 90 298 30 Z" fill="url(#gg)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+<path d="M301 84 H399 C396 122 382 140 350 143 C318 140 304 122 301 84 Z" fill="url(#gw)"/>
+<ellipse cx="350" cy="84" rx="49" ry="6" fill="#f9eaa9"/>
+<rect x="346" y="146" width="8" height="58" fill="#fff" fill-opacity=".6"/>
+<ellipse cx="350" cy="207" rx="44" ry="7" fill="#fff" fill-opacity=".6"/>
+<path d="M312 40 C310 70 314 100 326 120" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="350" cy="114" r="20" fill="#fff"/><text x="350" y="122" text-anchor="middle" font-family="DM Serif Display,Georgia,serif" font-size="24" fill="#7a5c0e">B</text>
+</g>
+<text x="260" y="100" text-anchor="middle" font-family="DM Serif Display,Georgia,serif" font-size="44" fill="#f3dfe3">?</text>
+</svg>
+</div></div>
+<div class="wrap">
+<div class="go">
+<a class="big hoe" href="#regels"><b>Hoe speel je?</b><span>Met spelleider, met z'n tweeën, met 1 fles of in groep.</span></a>
+<a class="wide" href="#quiz"><b>Test je wijnkennis</b><span>8 snelle vragen. De app raadt je een niveau aan.</span></a>
+<a class="big" href="#spelen"><b>Start een ronde</b><span>Kies rood of wit en veeg door de vragenkaarten.</span></a>
+<a class="big" href="#leider"><b>Spelleider</b><span>Geef de wijnen vooraf in en onthul ze op het einde.</span></a>
+<a class="wide" href="#regels-vind"><b>Zo vind je de druif</b><span>Uitleg met voorbeeld.</span></a>
+</div>
+<style>
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;max-width:92vw;font-size:15.5px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.bdg div{text-align:center;padding:10px 6px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.25;color:var(--mut)}
+.bdg div b{display:block;font-size:14.5px;color:var(--ink);margin-top:2px}
+.bdg div span{display:block;font-size:30px;line-height:1.1;filter:grayscale(1);opacity:.35}
+.bdg div.on{background:#fbf1d6}.bdg div.on span{filter:none;opacity:1}
+.av-t{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+.av-t td,.av-t th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left}
+.av-t td:last-child,.av-t th:last-child{text-align:right}
+.av-t input{width:70px;min-height:40px;text-align:right}
+.av-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+</style>
+<div class="toast" id="toast" role="status" hidden></div>
+<section id="avond" class="uitbr"></section>
+<section id="uitbr" class="uitbr" aria-live="polite"></section>
+<section id="badges" class="uitbr"></section>
+<p class="note" style="margin-top:16px">Alles staat in deze app, ook het <b>scoreblad</b>: elke speler opent de app op zijn eigen telefoon. Speel je liever op papier? Onderaan de tab <a href="#score" style="color:inherit;font-weight:700">Score</a> open of mail je de scorebladen om af te drukken.</p>
+<div class="vp" role="note">
+<h2>Proef met verstand</h2>
+<ul>
+<li><b>Alleen voor volwassenen (18+).</b></li>
+<li>Neem kleine slokjes. Spuwen mag: zet een bakje op tafel, zoals bij echte proevers.</li>
+<li>Zet water en iets om te eten op tafel.</li>
+<li>Wie nog moet rijden, proeft niet. Zwanger? Dan liever niet.</li>
+<li>Vragen over alcohol? Kijk op <a href="https://www.druglijn.be" target="_blank" rel="noopener">druglijn.be</a> (anoniem en gratis).</li>
+</ul>
+<p class="vp-w">Alcohol schaadt de gezondheid.</p>
+</div>
+<p class="cr">&copy; 2026 Greet De Wulf &middot; Blind geproefd &middot; <a href="#regels-over">Gebruiksvoorwaarden</a></p>
+</div>
+</section>
+
+<section class="view" id="v-spelen">
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.deck{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 2px 10px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.qc{flex:0 0 100%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.qc .hd{display:flex;justify-content:space-between;align-items:center}
+.qc .nr{font-family:"DM Serif Display",Georgia,serif;font-size:40px;line-height:1}
+.qc h2{font-size:28px}
+.qc .ui{color:var(--mut);font-style:italic;margin:0}
+.qc ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.qc li{border-radius:12px;background:var(--soft);padding:12px 14px}
+.qc li b{display:block;font-size:17px}
+.qc li span{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.qc .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.nav2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.nav2 .dots{grid-column:1/-1;grid-row:1;margin-bottom:4px}
+.nav2 .btn{width:100%}
+.dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--rood)}
+</style>
+<div class="top"><div class="wrap"><h1>Vragenkaarten</h1><p>Lees voor, proef, en omcirkel je antwoord op het scoreblad.</p></div></div>
+<div class="wrap">
+<div class="bar">
+<div class="seg" role="group" aria-label="Kleur van de ronde"><button id="sp-rood" type="button">Rode wijn</button><button id="sp-wit" type="button">Witte wijn</button></div>
+<span id="sp-count" style="color:var(--mut);font-weight:600"></span>
+</div>
+<p class="note" id="sp-remind" style="margin:14px 0"></p>
+<div class="deck" id="deck" tabindex="0" aria-label="Vragenkaarten, veeg opzij"></div>
+<div class="nav2">
+<button class="btn ghost" id="sp-prev" type="button" aria-label="Vorige kaart">← Vorige</button>
+<div class="dots" id="sp-dots" aria-hidden="true"></div>
+<button class="btn" id="sp-next" type="button" aria-label="Volgende kaart">Volgende →</button>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-score">
+<style>
+.pl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pl button{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600}
+.pl button.on{border-color:var(--rood);background:var(--soft)}
+.qrow{border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:8px}
+.qrow .t{font-weight:600}
+.qrow .t b{color:var(--rood);margin-right:4px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{border:2px solid var(--line);background:var(--soft);border-radius:999px;min-height:44px;padding:0 16px;font-size:16px}
+.ch button.on{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.tally{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.tally div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2ch;gap:8px;align-items:center;font-size:15px}
+.tally i{display:block;height:14px;border-radius:7px;background:var(--line)}
+.tally .hi{font-weight:700}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.dec label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.dec select,.dec input{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink)}
+.dec .full{grid-column:1/-1}
+.res2{border-radius:14px;padding:14px 16px;margin-top:14px;color:#fff}
+.shr{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--card)}
+.shr h3{font-size:24px;color:var(--rood)}
+.shr p{margin:4px 0 10px}
+.shr-b{display:flex;flex-wrap:wrap;gap:8px}
+.shr-b .btn{min-height:44px;padding:0 14px}
+.shr-m{font-size:14px;color:var(--mut)}
+#sh-img{display:block;width:100%;max-width:360px;border-radius:12px;margin-top:6px}
+.res2 h3{font-size:26px}
+.tbl{margin-top:8px}
+</style>
+<div class="top"><div class="wrap"><h1>Scoreblad</h1><p>Tik per vraagkaart je antwoord aan. De app telt voor elke druif.</p></div></div>
+<div class="wrap">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+<div class="seg" role="group" aria-label="Kleur van de ronde"><button id="sc-rood" type="button">Rode wijn</button><button id="sc-wit" type="button">Witte wijn</button></div>
+<div class="seg" role="group" aria-label="Wijn"><button id="sc-A" type="button">Wijn A</button><button id="sc-B" type="button">Wijn B</button></div>
+</div>
+<div id="sc-name-row" style="display:flex;gap:8px;margin-top:10px;align-items:center"><label for="sc-name" style="font-size:14px;font-weight:600">Naam</label><input id="sc-name" type="text" autocomplete="off" style="flex:1;font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink)"></div>
+<div id="sc-rows"></div>
+<h2 style="font-size:24px;margin-top:20px" id="sc-tally-h"></h2>
+<div class="tally" id="sc-tally"></div>
+<details class="tbl"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Toon als tabel, zoals op papier</summary><div class="scroll"><table class="ex" id="sc-table"></table></div></details>
+<div id="sc-res"></div>
+<h2 style="font-size:24px;margin-top:22px">Mijn besluit</h2>
+<div class="dec" id="sc-dec"></div>
+<h2 style="font-size:24px;margin-top:22px">Onthulling en punten</h2>
+<p style="margin:4px 0 0;color:var(--mut);font-size:15px">Vul in na de onthulling. De app rekent je punten uit.</p>
+<div class="dec" id="sc-real"></div>
+<div id="sc-pts" class="note" style="margin-top:12px"></div>
+<div id="sc-share" class="shr" hidden>
+<h3>Deel je score</h3>
+<p>Laat je vrienden zien hoe goed je proeft, en daag ze uit.</p>
+<div class="shr-b"><button class="btn" id="sh-go" type="button">Deel je score</button><a class="btn ghost" id="sh-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" id="sh-fb" href="#" target="_blank" rel="noopener">Facebook</a><button class="btn ghost" id="sh-copy" type="button">Kopieer tekst</button></div>
+<p id="sh-msg" class="shr-m" role="status"></p>
+<div id="sh-img-w" hidden><img id="sh-img" alt="Afbeelding met je score om te delen"><p class="shr-m">Houd de afbeelding ingedrukt om ze te bewaren, en deel ze daarna bijvoorbeeld op Instagram.</p></div>
+<div class="shr-b" id="sh-favs"></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center">
+<button class="btn ghost" id="sc-clear" type="button">Wis deze ronde</button>
+<span id="sc-clear-ask" style="display:none;gap:8px;align-items:center;flex-wrap:wrap"><span>Zeker? Alle antwoorden van deze speler en kleur gaan weg.</span><button class="btn" id="sc-clear-yes" type="button">Ja, wis</button><button class="btn ghost" id="sc-clear-no" type="button">Nee</button></span>
+</div>
+<div class="note" id="papier" style="margin-top:22px;display:flex;flex-direction:column;gap:10px">
+<b style="font-size:17px">Liever op papier?</b>
+<span>Open de scorebladen (rood en wit) en het groepsblad met de teltabel (A4) en druk ze af, of stuur jezelf een mail met de link, zodat je ze later nog vindt.</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn" href="https://blindgeproefd.github.io/scorebladen.pdf" target="_blank" rel="noopener">Open de scorebladen en groepsbladen (PDF)</a>
+<a class="btn ghost" id="sc-mail" href="#" rel="noopener">Mail mij de scorebladen</a>
+<button class="btn ghost" id="sc-copy" type="button">Kopieer de link</button>
+</div>
+<span id="sc-copy-out" aria-live="polite" style="font-size:14px;color:var(--mut)"></span>
+</div>
+<p style="color:var(--mut);font-size:14.5px;margin-top:14px">Elke speler gebruikt zijn eigen telefoon. Je scoreblad blijft bewaard op deze telefoon, ook als je de app sluit.</p>
+</div>
+</section>
+
+<section class="view" id="v-leider">
+<style>
+.lw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.lw h2{font-size:28px}
+.lock{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:14px}
+.ann{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ann span{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:600}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.rv div{border-radius:18px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:6px}
+.rv b.l{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:56px;line-height:1}
+.rv h3{font-size:32px}
+.rv p{margin:0;font-size:16px;color:#f3dfe3}
+</style>
+<div class="top"><div class="wrap"><h1>Spelleider</h1><p>Geef de wijnen vooraf in. Niemand anders ziet ze tot je onthult.</p></div></div>
+<div class="wrap">
+<div id="ld-edit">
+<div class="seg" role="group" aria-label="Kleur van de ronde"><button id="ld-rood" type="button">Rode wijn</button><button id="ld-wit" type="button">Witte wijn</button></div>
+<div id="ld-forms"></div>
+<div class="lw"><h2>Niveau</h2>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15.5px">
+<li><b>Instap:</b> je zegt welke twee druiven het zijn. De spelers raden welke wijn A is en welke B. Ideaal voor een eerste keer.</li>
+<li><b>Gevorderd:</b> je noemt vier druiven: de twee juiste en twee lokvogels. De spelers weten dus niet zeker welke druiven meedoen.</li>
+<li><b>Expert:</b> je zegt niets. Alle acht druiven van die kleur zijn mogelijk.</li>
+</ul>
+<div class="seg" role="group" aria-label="Niveau" style="flex-wrap:wrap"><button id="ld-n1" type="button">Instap</button><button id="ld-n2" type="button">Gevorderd</button><button id="ld-n3" type="button">Expert</button></div>
+<div id="ld-ann"></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><button class="btn" id="ld-lock" type="button">Klaar: verberg de wijnen</button></div>
+</div>
+<div id="ld-locked" class="lock">
+<p class="note" style="margin:0">De wijnen zijn ingegeven en verborgen. Kondig aan:</p>
+<div id="ld-ann2" style="width:100%"></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="ld-show" type="button">Onthul de wijnen</button><button class="btn ghost" id="ld-unlock" type="button">Aanpassen</button></div>
+</div>
+<div id="ld-reveal" style="display:none">
+<div class="rv" id="ld-rv"></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><button class="btn ghost" id="ld-hide" type="button">Verberg weer</button><button class="btn ghost" id="ld-new" type="button">Nieuwe ronde</button></div>
+<span id="ld-new-ask" style="display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px"><span>Alle ingegeven wijnen wissen?</span><button class="btn" id="ld-new-yes" type="button">Ja, wis</button><button class="btn ghost" id="ld-new-no" type="button">Nee</button></span>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-boom">
+<style>
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.step h2{font-size:26px}
+.step .k{font-size:13.5px;font-weight:700;color:var(--mut)}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choices button{text-align:left;border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:12px 14px;min-height:52px;font-size:16.5px;font-weight:600}
+.choices button:hover{border-color:var(--rood)}
+.path{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--mut)}
+.path span{background:var(--soft);border-radius:999px;padding:3px 10px}
+.res{border-radius:18px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.res h2{font-size:36px}
+.res p{margin:0}
+.res .btn{background:#fff;color:var(--wine)}
+</style>
+<div class="top"><div class="wrap"><h1>Beslisboom</h1><p>Een snelle eerste gok. Controleer daarna met de cirkels op je scoreblad.</p></div></div>
+<div class="wrap"><p id="boom-ext" class="note" hidden style="margin-top:14px">De druiven uit de uitbreidingen staan niet in de beslisboom. Gebruik voor hen de telling op je scoreblad.</p></div>
+<div class="wrap">
+<div class="seg" role="group" aria-label="Kleur"><button id="bm-rood" type="button">Rode wijn</button><button id="bm-wit" type="button">Witte wijn</button></div>
+<div id="bm-out"></div>
+</div>
+</section>
+
+<section class="view" id="v-druiven">
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:16px}
+.gc.hl{outline:3px solid var(--wit)}
+.gc h2{font-size:25px;padding-bottom:6px;border-bottom:2px solid currentColor}
+.gc .st{color:var(--mut);font-size:14.5px;margin:0}
+.gc p{margin:0;font-size:15px}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:14px}
+.meters div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.meters i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:3px;background:var(--line)}
+.gc .tip{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.koop{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.koop b.w{display:block;font-size:14px;margin-top:2px}
+.koop a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;display:block;padding:2px 0}
+.koop a span{color:var(--mut);white-space:nowrap}
+.koop .none{color:var(--mut);font-size:14px}
+.koop .zk{align-self:flex-start;font:inherit;font-size:14.5px;font-weight:600;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;margin:2px 0}
+.koop a.zelf{font-size:14px;color:var(--mut)}
+.zw{margin-top:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.zw summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--rood);min-height:24px}
+.zw-in{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.zw-in p{margin:0;color:var(--mut);font-size:15px}
+.zw-in label{font-size:14px;font-weight:600;margin-top:6px}
+.zw-in input{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink);min-width:0}
+.zw-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.zw-row input{flex:1 1 160px}
+.zw-msg{font-size:14px;color:var(--mut)}
+.zw-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.zw-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--soft);border-radius:10px;padding:6px 6px 6px 12px;font-size:15px}
+.zw-list li span{overflow-wrap:anywhere}
+.zw-list button{font:inherit;font-size:14px;min-height:40px;border:0;background:none;color:var(--rood);text-decoration:underline;cursor:pointer;padding:0 8px}
+</style>
+<div class="top"><div class="wrap"><h1>Druiven</h1><p>Lees bij twijfel vooral "Herken hem aan".</p></div></div>
+<div class="wrap">
+<div class="seg" role="group" aria-label="Kleur"><button id="dr-rood" type="button">Rode druiven</button><button id="dr-wit" type="button">Witte druiven</button></div>
+<div style="margin-top:12px"><span style="font-size:14px;font-weight:600;color:var(--mut)">Kooptips van</span>
+<div class="seg" role="group" aria-label="Winkel" id="dr-shops" style="display:flex;flex-wrap:wrap;margin-top:6px;border-radius:16px"></div>
+<p class="aw">Alcohol schaadt de gezondheid. Wijn kopen mag alleen als je oud genoeg bent.</p>
+<p class="aw" style="font-weight:600;margin-top:4px">Blind geproefd heeft geen band met de vermelde winkels. De kooptips zijn onafhankelijk.</p></div>
+<details class="zw" id="dr-zoek">
+<summary>Andere winkel zoeken of toevoegen</summary>
+<div class="zw-in">
+<p>Woon je niet in de buurt van deze winkels? Zoek een wijnwinkel bij jou in de buurt, of voeg je eigen winkel toe. Die verschijnt dan bij elke druif. Met "Zoek flessen met Claude" zoekt Claude op het web naar flessen van die druif in jouw winkel (je moet daarvoor aangemeld zijn bij Claude).</p>
+<label for="zw-gem">Wijnwinkel in de buurt</label>
+<div class="zw-row"><input id="zw-gem" type="text" placeholder="Gemeente of postcode" autocomplete="address-level2"><a class="btn ghost" id="zw-kaart" href="#" target="_blank" rel="noopener">Zoek op de kaart</a></div>
+<label for="zw-naam">Eigen winkel toevoegen</label>
+<input id="zw-naam" type="text" placeholder="Naam van de winkel" autocomplete="off">
+<input id="zw-web" type="url" placeholder="Website (mag leeg blijven)" autocomplete="off" inputmode="url">
+<div class="zw-row"><button class="btn" id="zw-add" type="button">Voeg toe</button><span id="zw-msg" class="zw-msg" role="status"></span></div>
+<ul id="zw-list" class="zw-list"></ul>
+</div>
+</details>
+<div class="gl" id="dr-list"></div>
+<p style="color:var(--mut);font-size:14px;margin-top:14px">Blind geproefd heeft geen band met de vermelde winkels. De kooptips zijn onafhankelijk. Kooptips opgezocht in de webshops op <span id="koop-datum">23 december 2026</span>. Prijzen, acties en assortiment wisselen, dus kijk via de link of de fles er nog is. De Moor is een wijnhandel in Aalst (Gentsesteenweg 398, 053 21 45 82): je kunt er ook in de winkel advies vragen. Winkels die je zelf toevoegt, blijven bewaard op deze telefoon.</p>
+</div>
+</section>
+
+<section class="view" id="v-quiz">
+<style>
+.qz-q{font-family:"DM Serif Display",Georgia,serif;font-size:25px;line-height:1.2;margin:6px 0 12px}
+.qz-o{display:flex;flex-direction:column;gap:8px}
+.qz-o button{text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:16.5px;color:var(--ink);min-height:48px}
+.qz-o button.ok{border-color:#2f6b3a;background:#e6f2e6}
+.qz-o button.nok{border-color:var(--rood);background:#f7e4e8}
+.qz-dots{display:flex;gap:5px;margin:4px 0}
+.qz-dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.qz-dots i.ok{background:#2f6b3a}.qz-dots i.nok{background:var(--rood)}.qz-dots i.cur{background:var(--ink)}
+.qz-big{font-family:"DM Serif Display",Georgia,serif;font-size:56px;color:var(--rood);line-height:1}
+</style>
+<div class="top"><div class="wrap"><h1>Wijnquiz</h1><p>Test je voorkennis voor je begint. De app raadt je een niveau aan.</p></div></div>
+<div class="wrap" id="qz" aria-live="polite"></div>
+</section>
+
+<section class="view" id="v-groep">
+<style>
+.gp-box{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card);margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.gp-box h2{font-size:24px;color:var(--rood);margin:0}
+.gp-box label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.gp-box input,.gp-box select,.gp-box textarea{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink);min-width:0}
+.gp-box textarea{min-height:110px;resize:vertical}
+.gp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gp-fles{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.gp-fles:first-child{border-top:0;padding-top:0}
+.gp-fles h3{font-size:20px;margin:0}
+.gp-own{color:var(--mut);font-size:15px}
+.pt10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.pt10 button{font:inherit;font-size:15px;font-weight:700;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.pt10 button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.gp-code{font-family:ui-monospace,monospace;font-size:12px;background:var(--soft);border-radius:10px;padding:8px;overflow-wrap:anywhere}
+.gp-msg{font-size:14px;color:var(--mut)}
+.gp-rank{width:100%;border-collapse:collapse;font-size:15px}
+.gp-rank th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:4px 4px;border-bottom:1.5px solid var(--line)}
+.gp-rank td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.gp-rank tr.top1 td{background:#fbf1da}
+.gp-rank .nr{font-family:"DM Serif Display",Georgia,serif;font-size:20px;color:var(--rood)}
+</style>
+<div class="top"><div class="wrap"><h1>Groepsspel</h1><p>Iedereen brengt een fles mee. Wie heeft de beste wijn, en wie proeft het best?</p></div></div>
+<div class="wrap">
+<p style="margin:10px 0 0"><a href="#regels-groep" style="color:inherit;font-weight:700">Lees eerst de spelregels</a></p>
+<div class="gp-box">
+<h2>1. Jij en je fles</h2>
+<div class="gp-row">
+<label>Je naam<input id="gp-naam" autocomplete="given-name" maxlength="24"></label>
+<label>Aantal flessen<select id="gp-n"></select></label>
+</div>
+<div class="gp-row">
+<label>Mijn fles is nummer<select id="gp-mine"></select></label>
+<label>Druif van mijn fles<select id="gp-druif"></select></label>
+</div>
+<label>Naam van mijn wijn (mag leeg)<input id="gp-wijn" autocomplete="off" maxlength="60" placeholder="bv. Les Riaux Pouilly-Fumé"></label>
+<p class="gp-msg">Dit blijft geheim tot je je scores deelt.</p>
+</div>
+<div class="gp-box">
+<h2>2. Proeven</h2>
+<p class="gp-msg" style="margin:0">Kies per fles je gok en geef punten op 10. Zoek de druif met de <a href="#spelen" style="color:inherit">vragenkaarten</a> en de <a href="#boom" style="color:inherit">beslisboom</a>.</p>
+<div id="gp-flessen"></div>
+</div>
+<div class="gp-box">
+<h2>3. Deel je scores</h2>
+<p class="gp-msg" style="margin:0">Klaar met proeven? Stuur je code in de WhatsApp-groep.</p>
+<div class="b" style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" id="gp-wa" href="#" target="_blank" rel="noopener">Deel mijn scores</a><button class="btn ghost" id="gp-copy" type="button">Kopieer mijn code</button></div>
+<p class="gp-msg" id="gp-share-msg" role="status"></p>
+</div>
+<div class="gp-box">
+<h2>4. Uitslag</h2>
+<label>Plak hier de codes van de anderen<textarea id="gp-in" placeholder="Je mag het hele WhatsApp-gesprek plakken: de app zoekt de codes zelf."></textarea></label>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="gp-go" type="button">Maak de uitslag</button></div>
+<p class="gp-msg" id="gp-res-msg" role="status"></p>
+<div id="gp-res"></div>
+</div>
+<div class="note" style="margin-top:18px">Liever op papier? <a class="pdf-link" href="https://blindgeproefd.github.io/scorebladen.pdf" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Open het groepsblad en de teltabel (PDF)</a>. Druk een groepsblad af voor elke speler (2 per blad).</div>
+<div style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn ghost" id="gp-reset" type="button">Nieuw groepsspel</button><span id="gp-reset-ask" style="display:none;gap:8px;align-items:center;flex-wrap:wrap"><span>Alles wissen?</span><button class="btn" id="gp-reset-yes" type="button">Ja, wis</button><button class="btn ghost" id="gp-reset-no" type="button">Nee</button></span></div>
+</div>
+</section>
+
+<section class="view" id="v-fav">
+<style>
+.fv-top{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.fv-top label.btn{cursor:pointer}
+.fv-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+.fv-bar select{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink)}
+.fv-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.fv-c{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--card);text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer}
+.fv-c img,.fv-ph{width:92px;height:120px;object-fit:cover;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center}
+.fv-c h3{font-size:21px;color:var(--rood);overflow-wrap:anywhere}
+.fv-c .m{color:var(--mut);font-size:14.5px;margin-top:2px}
+.fv-c .r{font-size:15px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stars{color:#c8901a;letter-spacing:1px;font-size:17px}
+.fv-empty{color:var(--mut);text-align:center;padding:24px 8px}
+#fv-edit{display:flex;flex-direction:column;gap:10px}
+#fv-edit[hidden]{display:none}
+.fv-ph2{width:100%;max-height:320px;object-fit:contain;border-radius:12px;background:var(--soft)}
+.fv-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fv-f label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.fv-f .full{grid-column:1/-1}
+.fv-f input,.fv-f select,.fv-f textarea{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink);min-width:0}
+.fv-f textarea{min-height:84px;resize:vertical}
+.fv-h{font-size:24px;color:var(--rood);margin-top:8px}
+.st-in{display:flex;gap:4px}
+.st-in button{border:0;background:none;font-size:34px;line-height:1;color:var(--line);min-width:44px;min-height:44px;cursor:pointer;padding:0}
+.st-in button.on{color:#c8901a}
+.fv-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.fv-msg{font-size:14px;color:var(--mut)}
+.fv-info{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.fv-info a{color:inherit;font-weight:700}
+</style>
+<div class="top"><div class="wrap"><h1>Favorieten</h1><p>Fotografeer het etiket van een wijn die je lekker vond en schrijf je eigen review.</p></div></div>
+<div class="wrap">
+<div id="fv-main">
+<div class="fv-top">
+<label class="btn" for="fv-cam">Fotografeer een etiket</label>
+<input id="fv-cam" type="file" accept="image/*" capture="environment" hidden>
+<button class="btn ghost" id="fv-new" type="button">Zonder foto toevoegen</button>
+</div>
+<div class="fv-bar">
+<div class="seg" role="group" aria-label="Kleur"><button type="button" data-fk="alle">Alle</button><button type="button" data-fk="rood">Rood</button><button type="button" data-fk="wit">Wit</button><button type="button" data-fk="rosé">Rosé</button></div>
+<label style="display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600">Sorteer<select id="fv-sort"><option value="nieuw">Nieuwste eerst</option><option value="score">Hoogste score</option><option value="naam">Naam</option></select></label>
+</div>
+<div class="fv-list" id="fv-list"></div>
+<p class="fv-msg" style="margin-top:14px">Je favorieten en foto's blijven alleen op deze telefoon bewaard.</p>
+</div>
+<form id="fv-edit" hidden>
+<h2 class="fv-h" id="fv-title">Nieuwe wijn</h2>
+<img id="fv-pic" class="fv-ph2" alt="Foto van het etiket" hidden>
+<div class="fv-acts">
+<label class="btn ghost" for="fv-cam2" id="fv-cam2-l">Foto van het etiket</label>
+<input id="fv-cam2" type="file" accept="image/*" capture="environment" hidden>
+<button class="btn ghost" id="fv-lens" type="button" hidden>Zoek met Google Lens</button>
+<a class="btn ghost" id="fv-google" href="#" target="_blank" rel="noopener" hidden>Zoek op Google</a>
+</div>
+<p class="fv-msg" id="fv-read-msg" role="status"></p>
+<div class="fv-f">
+<label class="full">Naam van de wijn<input id="f-naam" autocomplete="off"></label>
+<label>Kleur<select id="f-kleur"><option value="rood">Rood</option><option value="wit">Wit</option><option value="rosé">Rosé</option></select></label>
+<label>Druif<input id="f-druif" list="f-druiven" autocomplete="off"><datalist id="f-druiven"></datalist></label>
+<label>Land of streek<input id="f-streek" autocomplete="off"></label>
+<label>Jaar<input id="f-jaar" inputmode="numeric" autocomplete="off"></label>
+<label>Gekocht bij<input id="f-winkel" autocomplete="off"></label>
+<label>Prijs (€)<input id="f-prijs" inputmode="decimal" autocomplete="off"></label>
+</div>
+<div class="fv-info" id="fv-info" hidden></div>
+<h2 class="fv-h">Mijn review</h2>
+<div><span style="font-size:14px;font-weight:600">Score</span><div class="st-in" id="f-st" role="group" aria-label="Score van 1 tot 5 sterren"></div></div>
+<div class="fv-f">
+<label class="full">Geur<input id="f-geur" autocomplete="off" placeholder="bv. citroen, gras, vuursteen"></label>
+<label class="full">Smaak<input id="f-smaak" autocomplete="off" placeholder="bv. fris, droog, lange afdronk"></label>
+<label class="full">Lekker bij<input id="f-bij" autocomplete="off" placeholder="bv. oesters, geitenkaas"></label>
+<label>Opnieuw kopen?<select id="f-weer"><option value="">Kies</option><option>Ja</option><option>Misschien</option><option>Nee</option></select></label>
+<label>Geproefd op<input id="f-dat" type="date"></label>
+<label class="full">Notitie<textarea id="f-noot"></textarea></label>
+</div>
+<div class="fv-acts">
+<button class="btn" type="submit">Bewaar</button>
+<button class="btn ghost" id="fv-cancel" type="button">Annuleer</button>
+<button class="btn ghost" id="fv-del" type="button" hidden>Verwijder</button>
+</div>
+<span id="fv-del-ask" style="display:none;gap:8px;align-items:center;flex-wrap:wrap"><span>Deze wijn en zijn foto verwijderen?</span><button class="btn" id="fv-del-yes" type="button">Ja, verwijder</button><button class="btn ghost" id="fv-del-no" type="button">Nee</button></span>
+<p class="fv-msg" id="fv-save-msg" role="status"></p>
+</form>
+</div>
+</section>
+
+<section class="view" id="v-regels">
+<style>
+.rg h2{font-size:26px;color:var(--rood);margin:22px 0 8px}
+.rg ol,.rg ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.rg p{margin:0 0 8px}
+.pts{width:100%;border-collapse:collapse;font-size:15.5px}
+.pts td{border-bottom:1px solid var(--line);padding:8px 0}
+.pts td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.ex{border-collapse:collapse;font-size:13.5px;min-width:620px;width:100%}
+.ex th,.ex td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+.ex th{vertical-align:top;font-size:13px}
+.ex th b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:20px;color:var(--wit)}
+.ex td:first-child,.ex th:first-child{text-align:left}
+.ex .c{display:inline-block;border:2px solid var(--wit);border-radius:999px;padding:0 6px}
+.ex .best{background:var(--soft)}
+.ex tfoot td{font-weight:700;font-size:16px;border-top:2px solid var(--ink)}
+</style>
+<div class="top"><div class="wrap"><h1>Spelregels</h1><p>Kies hoe jullie spelen.</p></div></div>
+<div class="wrap rg">
+<div class="seg" role="group" aria-label="Spelvorm" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-radius:16px"><button id="rg-leider" type="button" style="border-radius:12px;line-height:1.2;padding:6px 6px">Met spelleider</button><button id="rg-duo" type="button" style="border-radius:12px;line-height:1.2;padding:6px 6px">Met z'n tweeën</button><button id="rg-een" type="button" style="border-radius:12px;line-height:1.2;padding:6px 6px">Met 1 fles</button><button id="rg-groep" type="button" style="border-radius:12px;line-height:1.2;padding:6px 6px">In groep</button></div>
+
+<div id="rg-p-leider">
+<h2>Met spelleider</h2>
+<p>Eén persoon kiest twee wijnen, de anderen raden de druif.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px"><a class="btn" href="#leider">Naar de spelleider</a><a class="btn ghost" href="#quiz">Eerst de wijnquiz</a></div>
+<p><b>Je hebt nodig:</b> 2 flessen van dezelfde kleur, elk van een andere druif (wijn van één druif, dat staat op het etiket), per speler een glas per wijn en deze app.</p>
+<ol>
+<li>De spelleider kiest twee druiven, bedekt de etiketten, noemt de wijnen <b>A</b> en <b>B</b> en geeft ze vooraf in bij <a href="#leider" style="color:inherit;font-weight:700">Spelleider</a>.</li>
+<li>Kies samen een niveau: <b>Instap</b> (je weet welke 2 druiven), <b>Gevorderd</b> (4 druiven), <b>Expert</b> (alle 8) of <b>Meester</b> (ook de vrijgespeelde druiven).</li>
+<li>Schenk een beetje in en loop de <a href="#spelen" style="color:inherit;font-weight:700">vragenkaarten</a> door. Iedereen duidt zelf en zonder overleg zijn antwoord aan bij <a href="#score" style="color:inherit;font-weight:700">Score</a>.</li>
+<li>Na vragenkaart 16 zie je welke druif het best past. Controleer met de beslisboom en kies je gok.</li>
+<li>De spelleider onthult de wijnen. Vul de echte druif in: de app telt je punten.</li>
+</ol>
+<h2>Punten</h2>
+<table class="pts"><tr><td>Juiste druif bij de juiste wijn</td><td>3 punten</td></tr><tr><td>Juiste druif, maar A en B omgewisseld</td><td>1 punt</td></tr><tr><td>Juist land of streek (bonus)</td><td>+1 punt</td></tr><tr><td>Alcohol tot op 0,5 % juist (bonus)</td><td>+1 punt</td></tr></table>
+<p class="note" style="margin-top:10px"><b>Tip:</b> koop kleine flessen (25 of 37,5 cl). Zo speel je meerdere rondes zonder dat er wijn overblijft. De spelleider wisselt elke ronde.</p>
+</div>
+
+<div id="rg-p-duo">
+<h2>Met z'n tweeën</h2>
+<p>Jullie kopen elk een fles en raden de druif van de ander. Geen spelleider nodig.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px"><a class="btn" href="#spelen">Start een ronde</a><a class="btn ghost" href="#quiz">Eerst de wijnquiz</a></div>
+<ol>
+<li>Spreek de kleur en een budget af, bijvoorbeeld 10 tot 15 euro, zodat de prijs niets verraadt.</li>
+<li>Koop elk in het geheim een fles van één druif. Geen inspiratie? Trek hieronder een geheime druif.</li>
+<li>Bedek de etiketten. Wie het eerst verjaart, heeft wijn <b>A</b>, de ander wijn <b>B</b>.</li>
+<li>Loop samen de vragenkaarten door en duid voor A én B je antwoorden aan.</li>
+<li>Raad de druif van de ander en onthul daarna allebei je fles.</li>
+</ol>
+<h2>Punten</h2>
+<table class="pts"><tr><td>Juiste druif</td><td>3 punten</td></tr><tr><td>Juist land of streek (bonus)</td><td>+1 punt</td></tr><tr><td>Alcohol tot op 0,5 % juist (bonus)</td><td>+1 punt</td></tr></table>
+<div class="note" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+<b>Geheime druif trekken</b>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="trek-rood" type="button">Trek een rode</button><button class="btn" id="trek-wit" type="button" style="background:#7a5c0e">Trek een witte</button></div>
+<div id="trek-out" aria-live="polite" style="font-size:17px"></div>
+</div>
+
+<div id="rg-p-een">
+<h2>Met 1 fles</h2>
+<p>Eén fles is genoeg: iedereen raadt dezelfde druif.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px"><a class="btn" href="#spelen">Start een ronde</a><a class="btn ghost" href="#quiz">Eerst de wijnquiz</a></div>
+<ol>
+<li>Iemand kiest de fles en bedekt het etiket: dat is wijn <b>A</b>.</li>
+<li>Die legt 3 of 4 druivenkaarten neer, waaronder de juiste. Of speel als Expert met alle 8.</li>
+<li>Loop de vragenkaarten door. Vragenkaart 15 (A naast B) sla je over.</li>
+<li>Iedereen kiest zijn gok, daarna onthul je de fles.</li>
+</ol>
+<h2>Punten</h2>
+<table class="pts"><tr><td>Juiste druif</td><td>3 punten</td></tr><tr><td>Juist land of streek (bonus)</td><td>+1 punt</td></tr><tr><td>Alcohol tot op 0,5 % juist (bonus)</td><td>+1 punt</td></tr></table>
+</div>
+
+<div id="rg-p-groep">
+<h2>In groep</h2>
+<p>Iedereen brengt een fles mee. Jullie kiezen de <b>beste wijn van de test</b> en de <b>beste proever</b>.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px"><a class="btn" href="#groep">Start het groepsspel</a><a class="btn ghost" href="#quiz">Eerst de wijnquiz</a></div>
+<ol>
+<li>Spreek de kleur en een budget af.</li>
+<li>Iedereen brengt in het geheim een fles van één druif mee, met het etiket bedekt.</li>
+<li>Eén iemand nummert de flessen. Onthoud welk nummer de jouwe is.</li>
+<li>Proef eerst wit, dan rood, de lichtste kleur eerst. Geef in het <a href="#groep" style="color:inherit;font-weight:700">groepsspel</a> elke fles punten op 10 en raad de druif. Je eigen fles sla je over.</li>
+<li>Deel je code in de WhatsApp-groep: de app maakt de uitslag.</li>
+</ol>
+<p class="note" style="margin-top:10px">Een blend mag ook: die telt mee voor de beste wijn van de test, maar niet om te raden.</p>
+</div>
+
+<h2>Varianten</h2>
+<ul>
+<li><b>Oude tegen Nieuwe Wereld:</b> twee flessen van dezelfde druif, een uit een oud wijnland (Frankrijk, Italië, Spanje) en een uit een nieuw (Chili, Australië, Nieuw-Zeeland). Raad welke uit welk land komt. Juist: 3 punten.</li>
+<li><b>Raad de prijs:</b> dezelfde druif in een goedkope (rond 6 euro) en een dure fles (rond 20 euro). Welke is de dure? Juist: 2 punten.</li>
+</ul>
+
+<h2 id="regels-vind">Zo vind je de druif</h2>
+<p>Je hoeft niets van wijn te kennen: het scoreblad doet het rekenwerk. <b>In de app gebeurt het tellen vanzelf.</b> Op papier gaat het zo:</p>
+<ol>
+<li><b>Omcirkel.</b> Lees een vraagkaart. Zoek op je scoreblad de rij met dat kaartnummer en omcirkel elk vakje met jouw antwoord.</li>
+<li><b>Tel.</b> Bij de laatste kaart tel je per kolom de cirkels en schrijf je het aantal onderaan.</li>
+<li><b>Kies.</b> De druif met de meeste cirkels is je beste gok. Controleer met de beslisboom en de druivenkaart.</li>
+</ol>
+<p style="margin-top:14px"><b>Voorbeeld met een Pouilly-Fumé.</b> De speler antwoordde: <span id="ex-ans"></span>. Bij kaart 3 was dat <b>groenig</b>: in rij 3 staat "Groenig" bij druif 2, 3, 4 en 8, dus die vakjes krijgen een cirkel.</p>
+<div class="scroll"><table class="ex" id="ex"></table></div>
+<p class="note" style="margin-top:12px"><b>Uitkomst:</b> druif 2, <b>Sauvignon Blanc</b>, heeft de meeste cirkels. Dat klopt: Pouilly-Fumé is Sauvignon Blanc. Riesling en Albariño volgen kort, want dat zijn ook frisse, bleke wijnen. Twijfel je tussen twee druiven? Lees hun "Herken hem aan" bij Druiven.</p>
+<p style="margin-top:12px;color:var(--mut);font-size:14.5px">Kaart 14 (afdronk) en 15 (A naast B) staan niet op het scoreblad: die zijn om te proeven en over te praten. Enkel voor volwassenen: proef met mate en spuug gerust.</p>
+<div class="vp" role="note">
+<h2 id="regels-verstand">Proef met verstand</h2>
+<ul>
+<li><b>Alleen voor volwassenen (18+).</b></li>
+<li>Neem kleine slokjes. Spuwen mag: zet een bakje op tafel, zoals bij echte proevers.</li>
+<li>Zet water en iets om te eten op tafel.</li>
+<li>Wie nog moet rijden, proeft niet. Zwanger? Dan liever niet.</li>
+<li>Vragen over alcohol? Kijk op <a href="https://www.druglijn.be" target="_blank" rel="noopener">druglijn.be</a> (anoniem en gratis).</li>
+</ul>
+<p class="vp-w">Alcohol schaadt de gezondheid.</p>
+</div>
+<div class="cr-box" id="regels-over">
+<h2>Over deze app</h2>
+<p>Blind geproefd is bedacht en gemaakt door Greet De Wulf. &copy; 2026 Greet De Wulf. Alle rechten voorbehouden.</p>
+<p>Je mag de app gratis gebruiken om met vrienden en familie te spelen. Zonder schriftelijke toestemming van de maker mag je de app, het spel, de teksten, de vragenkaarten, de beslisboom, de vormgeving en de naam niet kopi&euml;ren, aanpassen, namaken, verder verspreiden of commercieel gebruiken.</p>
+<p>Blind geproefd heeft geen band met de vermelde winkels. De informatie over wijnen en kooptips is met zorg samengesteld, maar zonder garantie.</p>
+</div>
+</div>
+</section>
+
+<nav class="tabs" aria-label="Hoofdmenu">
+<a href="#start" data-v="start"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Start</a>
+<a href="#regels" data-v="regels"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h8"/></svg>Regels</a>
+<a href="#spelen" data-v="spelen"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Kaarten</a>
+<a href="#druiven" data-v="druiven"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="2.6"/><circle cx="15" cy="9" r="2.6"/><circle cx="12" cy="13.5" r="2.6"/><circle cx="9" cy="18" r="2.6"/><circle cx="15" cy="18" r="2.6"/><path d="M12 6.4V3M12 3c1.5 0 3-.6 4-2"/></svg>Druiven</a>
+<a href="#boom" data-v="boom"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><circle cx="6" cy="19.5" r="2"/><circle cx="18" cy="19.5" r="2"/><path d="M12 6.5v5M12 11.5L6 17.5M12 11.5l6 6"/></svg>Boom</a>
+<a href="#score" data-v="score"><svg viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Score</a>
+<a href="#fav" data-v="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoriet</a>
+</nav>
+</div>
+<div id="unl" class="unl" role="dialog" aria-modal="true" aria-labelledby="unl-t" hidden><div class="unl-box"><span class="unl-k">Uitbreiding</span><h2 id="unl-t"></h2><p id="unl-d"></p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="btn" id="unl-zie" href="#druiven">Bekijk de druiven</a><button class="btn ghost" id="unl-ok" type="button">Verder spelen</button></div></div></div>
+<div id="upd" class="upd" role="status" hidden><span id="upd-t"></span><a id="upd-a" class="btn" href="#" target="_blank" rel="noopener" hidden>Download</a><button id="upd-x" type="button" aria-label="Sluiten">&times;</button></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" hidden>
+<div class="gb">
+<h1 id="gate-t">Blind geproefd</h1>
+<p id="gate-q">Dit is een spel met wijn. Het is alleen voor volwassenen. Ben je 18 jaar of ouder?</p>
+<div class="gr" id="gate-btns"><button class="btn" id="gate-ja" type="button">Ja, ik ben 18+</button><button class="btn ghost" id="gate-nee" type="button">Nee</button></div>
+<p class="gw">Alcohol schaadt de gezondheid.</p>
+<p style="font-size:13px;color:#f3dfe3;margin:0">&copy; 2026 Greet De Wulf. Alle rechten voorbehouden.</p>
+</div>
+</div>
+<script>window.BG_WEB=1;if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script type="application/json" id="data">{"q": [{"n": 1, "cat": "Kijk", "kleur": "Rood", "vraag": "Hoe diep is de kleur?", "uitleg": "Houd het glas schuin boven een wit blad. Kun je je vinger erdoor zien?", "opts": [{"l": "Licht: doorschijnend", "g": "Pinot Noir, Grenache"}, {"l": "Middel", "g": "Merlot, Tempranillo, Sangiovese"}, {"l": "Diep: bijna ondoorzichtig", "g": "Cabernet, Syrah, Malbec"}]}, {"n": 2, "cat": "Kijk", "kleur": "Rood", "vraag": "Welke tint heeft de rand?", "uitleg": "Kijk naar het dunne randje van de wijn tegen het witte blad.", "opts": [{"l": "Paars: violet", "g": "Syrah, Malbec"}, {"l": "Robijn: robijnrood", "g": "Cabernet, Merlot, Pinot Noir"}, {"l": "Baksteen: oranjeachtig", "g": "Grenache, Tempranillo, Sangiovese"}]}, {"n": 3, "cat": "Kijk", "kleur": "Wit", "vraag": "Welke kleur heeft de wijn?", "uitleg": "Houd het glas schuin boven een wit blad.", "opts": [{"l": "Groenig: bleek met groene schijn", "g": "Sauvignon Blanc, Riesling, Pinot Grigio, Albariño"}, {"l": "Strogeel", "g": "Chardonnay, Chenin"}, {"l": "Goudgeel", "g": "Chardonnay, Gewürztraminer, Viognier"}]}, {"n": 4, "cat": "Kijk", "kleur": "Rood en wit", "vraag": "Hoe lopen de tranen?", "uitleg": "Draai de wijn rond en kijk hoe de druppels langs het glas zakken.", "opts": [{"l": "Dun: snelle, dunne tranen", "g": "Pinot Noir, Riesling, Pinot Grigio, Albariño"}, {"l": "Gewoon", "g": "Cabernet, Merlot, Tempranillo, Sangiovese, Chardonnay, Sauvignon Blanc, Chenin"}, {"l": "Dik: trage, dikke tranen", "g": "Syrah, Grenache, Malbec, Gewürztraminer, Viognier"}]}, {"n": 5, "cat": "Ruik", "kleur": "Rood", "vraag": "Welk fruit ruik je?", "uitleg": "Draai het glas, steek je neus erin en adem rustig in.", "opts": [{"l": "Rood fruit: aardbei, framboos, kers", "g": "Pinot Noir, Grenache, Tempranillo, Sangiovese"}, {"l": "Zwart fruit: cassis, braam", "g": "Cabernet, Syrah, Malbec"}, {"l": "Pruim: rijp, zacht en zoetig", "g": "Merlot, Malbec"}]}, {"n": 6, "cat": "Ruik", "kleur": "Wit", "vraag": "Welk fruit ruik je?", "uitleg": "Draai het glas, steek je neus erin en adem rustig in.", "opts": [{"l": "Citrus: citroen, limoen, groene appel", "g": "Sauvignon Blanc, Riesling, Pinot Grigio, Albariño"}, {"l": "Perzik: ook abrikoos, peer", "g": "Riesling, Chenin, Viognier, Albariño"}, {"l": "Tropisch: ananas, lychee, mango", "g": "Chardonnay, Gewürztraminer"}]}, {"n": 7, "cat": "Ruik", "kleur": "Rood en wit", "vraag": "Ruik je iets anders dan fruit?", "uitleg": "Kies wat het sterkst opvalt. Niets van deze drie? Dan omcirkel je niets.", "opts": [{"l": "Groen: gras, buxus, paprika", "g": "Cabernet, Sauvignon Blanc"}, {"l": "Bloemen: roos, viooltje", "g": "Pinot Noir, Malbec, Gewürztraminer, Viognier"}, {"l": "Kruiden: of zwarte peper", "g": "Syrah, Grenache, Sangiovese"}]}, {"n": 8, "cat": "Ruik", "kleur": "Rood en wit", "vraag": "Ruik je hout?", "uitleg": "Eikenhouten vaten geven geuren die niet van de druif komen.", "opts": [{"l": "Veel: vanille, toast, kokos, koffie", "g": "Cabernet, Merlot, Tempranillo, Chardonnay"}, {"l": "Beetje", "g": "Pinot Noir, Syrah, Sangiovese, Malbec, Chenin, Viognier"}, {"l": "Geen: puur fruit", "g": "Grenache en bijna alle witte (niet Viognier)"}]}, {"n": 9, "cat": "Proef", "kleur": "Rood en wit", "vraag": "Is de wijn zoet of droog?", "uitleg": "Fruitig is niet hetzelfde als zoet. Proef op het puntje van je tong.", "opts": [{"l": "Droog", "g": "alle witte behalve Gewürztraminer"}, {"l": "Tikje zoet", "g": "Riesling, Chenin, Gewürztraminer"}, {"l": "Zoet: duidelijk zoet", "g": "dessertwijn: speelt niet mee in dit spel"}]}, {"n": 10, "cat": "Proef", "kleur": "Rood en wit", "vraag": "Hoe fris is de wijn?", "uitleg": "Zuur laat het water in je mond lopen.", "opts": [{"l": "Weinig: zacht en rond", "g": "Merlot, Grenache, Malbec, Gewürztraminer, Viognier"}, {"l": "Middel", "g": "Cabernet, Syrah, Tempranillo, Chardonnay, Pinot Grigio"}, {"l": "Veel: sappig en fris", "g": "Pinot Noir, Sangiovese, Sauvignon Blanc, Riesling, Chenin, Albariño"}]}, {"n": 11, "cat": "Proef", "kleur": "Rood", "vraag": "Hoe droog voelt je mond?", "uitleg": "Tannine voelt stroef, zoals sterke zwarte thee.", "opts": [{"l": "Amper", "g": "Pinot Noir, Grenache"}, {"l": "Zacht: soepel", "g": "Merlot, Tempranillo, Malbec"}, {"l": "Stevig: stroef", "g": "Cabernet, Syrah, Sangiovese"}]}, {"n": 12, "cat": "Proef", "kleur": "Rood en wit", "vraag": "Hoe zwaar voelt de wijn?", "uitleg": "Licht als magere melk, of vol als room?", "opts": [{"l": "Licht", "g": "Pinot Noir, Sauvignon Blanc, Riesling, Pinot Grigio, Albariño"}, {"l": "Middel", "g": "Merlot, Tempranillo, Sangiovese, Chenin"}, {"l": "Vol", "g": "Cabernet, Syrah, Grenache, Malbec, Chardonnay, Gewürztraminer, Viognier"}]}, {"n": 13, "cat": "Proef", "kleur": "Rood en wit", "vraag": "Voel je warmte in je keel?", "uitleg": "Alcohol geeft een warm gevoel achteraan na het slikken.", "opts": [{"l": "Amper", "g": "Pinot Noir, Riesling, Pinot Grigio, Albariño"}, {"l": "Beetje", "g": "Cabernet, Merlot, Tempranillo, Sangiovese, Chardonnay, Sauvignon Blanc, Chenin"}, {"l": "Warm: duidelijk warm", "g": "Syrah, Grenache, Malbec, Chardonnay, Gewürztraminer, Viognier"}]}, {"n": 14, "cat": "Proef", "kleur": "Rood en wit", "vraag": "Hoe lang blijft de smaak?", "uitleg": "Slik door en tel in stilte de seconden tot de smaak weg is.", "opts": [{"l": "Kort: minder dan 5 seconden", "g": "eenvoudige wijn"}, {"l": "Middel: 5 tot 10 seconden", "g": "goede wijn"}, {"l": "Lang: meer dan 10 seconden", "g": "sterke wijn, vaak met meer body"}]}, {"n": 15, "cat": "Vergelijk", "kleur": "Rood en wit", "vraag": "Zet A en B naast elkaar", "uitleg": "Verschillen vallen beter op dan één wijn alleen. Bespreek samen, dit telt niet mee.", "opts": [{"l": "Welke is donkerder?", "g": "de donkerste heeft vaak meer body"}, {"l": "Welke is frisser?", "g": "denk aan kaart 10"}, {"l": "Welke ruikt sterker?", "g": "Sauvignon Blanc en Gewürztraminer springen eruit"}]}, {"n": 16, "cat": "Besluit", "kleur": "Rood en wit", "vraag": "Wie zit er in je glas?", "uitleg": "Neem de beslisboom en je scoreblad erbij.", "opts": [{"l": "1. Volg de beslisboom", "g": "voor een snelle eerste gok"}, {"l": "2. Tel de cirkels op je scoreblad", "g": "de druif met de meeste cirkels is je beste gok"}, {"l": "3. Lees de druivenkaart", "g": "schrijf je gok op en onthul de flessen"}]}], "rood": [{"naam": "Cabernet Sauvignon", "streek": "Bordeaux (linkeroever), Chili, Californië", "v": [5, 3, 5, 5], "aroma": "cassis, zwarte kers, groene paprika, ceder, vanille", "tip": "Diep van kleur, stroeve tannine en cassis. De stevigste van het spel.", "bekend": "Médoc (blend)", "bij": "gegrilde steak, lamsbout, stoofvlees en belegen kaas", "koop": {"Aldi": [{"n": "Cabernet Sauvignon IGP Pays d'Oc", "p": "3,99", "u": "https://www.aldi.be/product/cabernet-sauvignon-igp-pays-doc-3012722.html"}], "Colruyt": [{"n": "Alpaca Cabernet Sauvignon (Chili)", "p": "3,99", "u": "https://www.colruyt.be/nl/producten/24778"}, {"n": "Casa Mayor Cabernet Sauvignon (Chili)", "p": "5,95", "u": "https://www.colruyt.be/nl/producten/17200"}], "Delhaize": [{"n": "Casillero del Diablo Cabernet Sauvignon", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Chili/Cabernet-Sauvignon/p/S2014081900220970013"}, {"n": "Beringer Cabernet Sauvignon", "p": "7,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Verenigde-Staten/Cabernet-Sauvignon/p/S2019061300260920000"}], "De Moor": [{"n": "Los Vascos Cabernet Sauvignon (Chili)", "p": "12,70", "u": "https://stokerijdemoor.be/los-vascos-cabernet-sauvignon/"}, {"n": "Enate Tinto Cabernet Sauvignon Merlot (blend)", "p": "10,60", "u": "https://stokerijdemoor.be/enate-tinto-cabernet-sauvignon-merlot/"}]}}, {"naam": "Merlot", "streek": "Bordeaux (Saint-Émilion), Chili, Italië", "v": [4, 2, 3, 4], "aroma": "pruim, zwarte kers, chocolade, kruidnagel", "tip": "Lijkt op Cabernet, maar zachter, ronder en minder stroef.", "bekend": "Saint-Émilion (blend)", "bij": "eend, gebraden kip, pasta bolognese en varkenshaasje met champignons", "koop": {"Aldi": [{"n": "Merlot Coteaux de Béziers 'Cap Sud'", "p": "3,99", "u": "https://www.aldi.be/product/merlot-coteaux-de-beziers-igp-cap-sud-5314.html"}], "Colruyt": [{"n": "Viña Tarapacá Merlot (Chili)", "p": "4,99", "u": "https://www.colruyt.be/nl/producten/17211"}, {"n": "Duc de Lerme Merlot Pays d'Oc", "p": "3,99", "u": "https://www.colruyt.be/nl/producten/32301"}], "Delhaize": [{"n": "Casillero del Diablo Merlot", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Chili/Merlot/p/S2015021200216340014"}, {"n": "Mezzacorona Merlot", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Merlot/p/S2022060900630880000"}], "De Moor": [{"n": "Paladin Drago Rosso Merlot (Veneto)", "p": "12,00", "u": "https://stokerijdemoor.be/paladin-drago-rosso-merlot/"}, {"n": "Château de Roques Lussac-Saint-Émilion", "p": "12,00", "u": "https://stokerijdemoor.be/chateau-de-roques-lussac/"}]}}, {"naam": "Pinot Noir", "streek": "Bourgogne, Duitsland (Spätburgunder), Nieuw-Zeeland", "v": [1, 4, 1, 2], "aroma": "aardbei, framboos, kers, champignon, bosgrond", "tip": "Zo licht dat je er bijna door kunt lezen. Fris, weinig tannine.", "bekend": "Bourgogne rouge", "bij": "zalm, eend, kip met champignons en paddenstoelenrisotto", "koop": {"Aldi": [{"n": "Pinot noir d'Alsace", "p": "6,99", "u": "https://www.aldi.be/product/pinot-noir-dalsace-2691.html"}, {"n": "Pinot noir Pays d'Oc", "p": "4,99", "u": "https://www.aldi.be/product/pinot-noir-pays-doc-igp-3008061.html"}], "Colruyt": [{"n": "Victor Preiss Pinot Noir (Elzas)", "p": "6,59", "u": "https://www.colruyt.be/nl/producten/17701"}, {"n": "A. Bichot Hautes-Côtes de Beaune", "p": "13,65", "u": "https://www.colruyt.be/nl/producten/17156"}], "Delhaize": [{"n": "Casillero del Diablo Pinot Noir", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Chili/Pinot-Noir/p/S2014051300237450013"}, {"n": "Domaines Schlumberger Pinot Noir (Elzas)", "p": "13,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Elzas/Pinot-Noir/p/S2025082100889100000"}], "De Moor": [{"n": "Santa Carolina Pinot Noir Reserva (Chili)", "p": "9,40", "u": "https://stokerijdemoor.be/santa-carolina-pinot-noir-reserva/"}, {"n": "Joseph Drouhin Bourgogne Pinot Noir", "p": "17,00", "u": "https://stokerijdemoor.be/joseph-drouhin-bourgogne-pinot-noir/"}]}}, {"naam": "Syrah / Shiraz", "streek": "Rhône (noord), Australië, Zuid-Afrika", "v": [5, 3, 4, 5], "aroma": "braam, bosbes, zwarte peper, gerookt vlees, viooltje", "tip": "Zwarte peper in de neus is het grote kenmerk.", "bekend": "Australische Shiraz", "bij": "barbecue, wild, lamskoteletten met kruiden en gekruide worst", "koop": {"Aldi": [{"n": "Central Valley Syrah Reserva (Chili)", "p": "5,99", "u": "https://www.aldi.be/product/central-valley-syrah-reserva-3015962.html"}], "Delhaize": [{"n": "Lindeman's Bin 50 Shiraz (Australië)", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Australie/Bin-50-Shiraz/p/S2015031000214500014"}, {"n": "Gérard Bertrand Solar 6 Syrah Bio", "p": "8,49", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Languedoc-Rousillon/Cevennes-Syrah-Bio/p/S2022011200512100000"}], "De Moor": [{"n": "Berton The Black Shiraz (Australië)", "p": "11,40", "u": "https://stokerijdemoor.be/berton-the-black-shiraz/"}, {"n": "Delas Côtes-du-Rhône Rouge (blend)", "p": "11,60", "u": "https://stokerijdemoor.be/delas-cotes-du-rhone-rouge/"}]}}, {"naam": "Grenache / Garnacha", "streek": "Côtes du Rhône, Châteauneuf-du-Pape, Spanje", "v": [2, 2, 2, 4], "aroma": "aardbei, framboos, gedroogde kruiden, witte peper", "tip": "Licht van kleur, maar warm en vol door veel alcohol.", "bekend": "Côtes du Rhône, Châteauneuf-du-Pape (allebei blend)", "bij": "Provençaalse stoofpot, lam met tijm, tajine en chorizo", "koop": {"Aldi": [{"n": "AOC Côtes du Rhône (blend, vooral grenache)", "p": "2,99", "u": "https://www.aldi.be/product/aoc-cotes-du-rhone-1113.html"}, {"n": "Châteauneuf-du-Pape 'Cellier des Princes' (blend)", "p": "16,99", "u": "https://www.aldi.be/product/chateauneuf-du-pape-aop-cellier-des-princes-4974.html"}], "De Moor": [{"n": "Titos Garnacha (Spanje)", "p": "9,70", "u": "https://stokerijdemoor.be/titos-garnacha/"}, {"n": "LePlan-Vermeersch GT-Grenache", "p": "16,50", "u": "https://stokerijdemoor.be/leplan-vermeersch-gt-grenache/"}]}}, {"naam": "Tempranillo", "streek": "Rioja, Ribera del Duero (Spanje)", "v": [3, 3, 3, 3], "aroma": "kers, gedroogde vijg, leer, tabak, vanille, kokos", "tip": "Vanille en kokos van Amerikaans eiken, met een tikje leer.", "bekend": "Rioja", "bij": "tapas, Iberische ham, lamskoteletten en manchego", "koop": {"Aldi": [{"n": "Rioja Crianza 'Rivallana'", "p": "4,99", "u": "https://www.aldi.be/product/rioja-doc-crianza-rivallana-6379.html"}, {"n": "Rioja Gran Reserva 'Epulum'", "p": "7,99", "u": "https://www.aldi.be/product/rioja-gran-reserva-epulum-2810.html"}], "Colruyt": [{"n": "Rioja Torrealdea Crianza", "p": "4,99", "u": "https://www.colruyt.be/nl/producten/17146"}, {"n": "El Coto Crianza Rioja", "p": "5,79", "u": "https://www.colruyt.be/nl/producten/17720"}], "Delhaize": [{"n": "Viña Pomal Crianza Rioja", "p": "7,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Spanje/Crianza-Rioja/p/S2020100500467260000"}, {"n": "Beronia Rioja Crianza", "p": "8,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Spanje/Rioja-Crianza/p/S2022050300625540000"}], "De Moor": [{"n": "Alceo Tempranillo", "p": "8,40", "u": "https://stokerijdemoor.be/alceo-tempranillo/"}, {"n": "Bodegas D. Mateos Letargo Tempranillo", "p": "8,90", "u": "https://stokerijdemoor.be/bodegas-d-mateos-letargo-tempranillo/"}]}}, {"naam": "Sangiovese", "streek": "Toscane: Chianti, Brunello di Montalcino", "v": [3, 5, 4, 3], "aroma": "zure kers, tomatenblad, oregano, aarde", "tip": "Veel zuur én tannine. Smaakt naar zure kersen.", "bekend": "Chianti", "bij": "pizza, pasta met tomatensaus, lasagne en parmezaan", "koop": {"Aldi": [{"n": "Chianti Riserva DOCG", "p": "6,99", "u": "https://www.aldi.be/product/chianti-riserva-docg-3012010.html"}, {"n": "Brunello di Montalcino DOCG", "p": "17,99", "u": "https://www.aldi.be/product/brunello-di-montalcino-docg-5081.html"}], "Colruyt": [{"n": "Chianti DOCG Sensi", "p": "5,99", "u": "https://www.colruyt.be/nl/producten/17037"}, {"n": "Chianti DOCG Riserva", "p": "6,49", "u": "https://www.colruyt.be/nl/producten/11751"}], "Delhaize": [{"n": "Cecchi Chianti", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Chianti/p/S2022052700008910096"}, {"n": "Cecchi Chianti Classico", "p": "11,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Chianti-Classico/p/S2022052700547250096"}], "De Moor": [{"n": "Luiano Chianti Classico", "p": "16,20", "u": "https://stokerijdemoor.be/nero-luiano-chianti-classico/"}, {"n": "Castello di Monsanto Toscana Rosso", "p": "17,30", "u": "https://stokerijdemoor.be/castello-di-monsanto-toscana-rosso/"}]}}, {"naam": "Malbec", "streek": "Argentinië (Mendoza), Cahors (Frankrijk)", "v": [5, 2, 3, 5], "aroma": "braam, pruim, viooltje, cacao", "tip": "Inktpaars, zacht en sappig met veel donker fruit.", "bekend": "Mendoza (Argentinië)", "bij": "steak van de barbecue, hamburger en chili con carne", "koop": {"Colruyt": [{"n": "Argento Malbec (Argentinië)", "p": "6,29", "u": "https://www.colruyt.be/nl/producten/17257"}, {"n": "Michel Torino Malbec Reserva", "p": "6,79", "u": "https://www.colruyt.be/nl/producten/17406"}], "Delhaize": [{"n": "Santa Julia Malbec (Argentinië)", "p": "6,49", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Argentinie/Malbec/p/S2020010200339280000"}, {"n": "Trivento Reserve Malbec", "p": "7,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Argentinie/Reserve-Malbec/p/S2015032300220630014"}], "De Moor": [{"n": "Piedra Negra Malbec Reserva (Argentinië)", "p": "14,40", "u": "https://stokerijdemoor.be/piedra-negra-malbec-reserva/"}, {"n": "Terrazas de los Andes Malbec", "p": "20,20", "u": "https://stokerijdemoor.be/terrazas-de-los-andes-malbec/"}]}}], "wit": [{"naam": "Chardonnay", "streek": "Bourgogne (ook Chablis), Californië, Australië", "v": [4, 3, 4, 3], "aroma": "gele appel, citroen, ananas; op hout: boter, vanille, toast", "tip": "Boter en vanille? Bijna altijd Chardonnay op hout. Chablis is fris en strak.", "bekend": "Chablis, Pouilly-Fuissé", "bij": "gevogelte in roomsaus, kreeft en zalm; Chablis bij oesters en mosselen", "koop": {"Aldi": [{"n": "Chardonnay Reserve Bernal Estates (Californië, hout)", "p": "9,99", "u": "https://www.aldi.be/product/chardonnay-reserve-bernal-estates-californie-6920.html"}, {"n": "Chardonnay Bourgogne AOP", "p": "9,99", "u": "https://www.aldi.be/product/chardonnay-bourgogne-aop-3012014.html"}], "Colruyt": [{"n": "Les Seringas Chablis", "p": "10,99", "u": "https://www.colruyt.be/nl/producten/16467"}, {"n": "Hardys Nottage Hill Chardonnay", "p": "5,95", "u": "https://www.colruyt.be/nl/producten/6864"}], "Delhaize": [{"n": "Lindeman's Bin 65 Chardonnay", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Australie/Bin-65-Chardonnay/p/S2014011506235590013"}, {"n": "Chevalier Petit Chablis 2023", "p": "13,49", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Bourgogne/Petit-Chablis-2023/p/S2024052800770670000"}], "De Moor": [{"n": "Santa Carolina Chardonnay Reserva (Chili)", "p": "8,90", "u": "https://stokerijdemoor.be/santa-carolina-chardonnay-reserva/"}, {"n": "Enate Chardonnay 234 (Spanje)", "p": "13,50", "u": "https://stokerijdemoor.be/enate-chardonnay-234/"}]}, "min": "vaak mineraal (Chablis)"}, {"naam": "Sauvignon Blanc", "streek": "Loire (Sancerre), Bordeaux, Nieuw-Zeeland", "v": [1, 5, 2, 5], "aroma": "gras, buxus, groene paprika, citrus, passievrucht", "tip": "Springt uit het glas: groen, fris en uitgesproken.", "bekend": "Sancerre, Pouilly-Fumé", "bij": "geitenkaas, asperges, frisse salades en vis met citroen", "koop": {"Aldi": [{"n": "Pouilly Fumé", "p": "13,99", "u": "https://www.aldi.be/product/pouilly-fume-1142.html"}, {"n": "Sauvignon blanc", "p": "3,49", "u": "https://www.aldi.be/product/sauvignon-blanc-1151.html"}], "Colruyt": [{"n": "Jean Voisier Pouilly Fumé", "p": "11,99", "u": "https://www.colruyt.be/nl/producten/17028"}, {"n": "Viña Tarapacá Sauvignon (Chili)", "p": "4,99", "u": "https://www.colruyt.be/nl/producten/17206"}], "Delhaize": [{"n": "Delhaize Pouilly Fumé", "p": "15,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Loire/Pouilly-Fume/p/S2023022200683850000"}, {"n": "Brancott Sauvignon Blanc (Nieuw-Zeeland)", "p": "8,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Australie/Sauvignon-Blanc/p/S2022102000658420000"}], "De Moor": [{"n": "Les Riaux Pouilly Fumé", "p": "18,10", "u": "https://stokerijdemoor.be/les-riaux-pouilly-fume/"}, {"n": "Les Deux Tours Sauvignon Blanc", "p": "14,20", "u": "https://stokerijdemoor.be/les-deux-tours-sauvignon-blanc/"}]}, "min": "vaak mineraal (Loire)"}, {"naam": "Riesling", "streek": "Duitsland (Moezel), Elzas, Oostenrijk", "v": [1, 5, 2, 4], "aroma": "limoen, groene appel, perzik, bloesem; ouder: petroleum", "tip": "Heel fris, vaak weinig alcohol en soms licht zoet.", "bekend": "Moezel-Riesling", "bij": "licht pikante Aziatische gerechten, varkensvlees en zuurkool", "koop": {"Aldi": [{"n": "Riesling Grand Cru Alsace", "p": "9,99", "u": "https://www.aldi.be/product/riesling-grand-cru-alsace-2807.html"}], "Colruyt": [{"n": "Victor Preiss Riesling (Elzas)", "p": "5,99", "u": "https://www.colruyt.be/nl/producten/17654"}, {"n": "Hans Baer Riesling (Duitsland)", "p": "5,99", "u": "https://www.colruyt.be/nl/producten/24621"}], "Delhaize": [{"n": "Braun Riesling 2022 (Duitsland)", "p": "8,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Duitsland/Riesling-2022/p/S2023050400699740000"}, {"n": "Domaines Schlumberger Riesling (Elzas)", "p": "10,49", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Elzas/Riesling/p/S2025082100889210000"}], "De Moor": [{"n": "Hugel Classic Riesling (Elzas)", "p": "17,00", "u": "https://stokerijdemoor.be/hugel-classic-riesling/"}, {"n": "Den Nachtegael Dorothea Riesling (België)", "p": "20,00", "u": "https://stokerijdemoor.be/den-nachtegael-dorothea-riesling/"}]}, "min": "vaak mineraal"}, {"naam": "Pinot Grigio / Gris", "streek": "Noord-Italië (Grigio), Elzas (Gris)", "v": [1, 3, 2, 1], "aroma": "peer, citroen, amandel", "tip": "Ruik je bijna niets? Denk aan Pinot Grigio. Elzasser Pinot Gris is voller.", "bekend": "Italiaanse Pinot Grigio, Elzasser Pinot Gris", "bij": "lichte visgerechten, salades, pasta met groenten en als aperitief", "koop": {"Aldi": [{"n": "Pinot Grigio Terre Siciliane", "p": "6,99", "u": "https://www.aldi.be/product/pinot-grigio-terre-siciliane-igp-3015445.html"}, {"n": "Pinot gris", "p": "4,79", "u": "https://www.aldi.be/product/pinot-gris-1138.html"}], "Colruyt": [{"n": "La Calenzana Pinot Grigio delle Venezie", "p": "4,49", "u": "https://www.colruyt.be/nl/producten/24332"}, {"n": "Pinot Gris Alsace", "p": "5,99", "u": "https://www.colruyt.be/nl/producten/40988"}], "Delhaize": [{"n": "Ambo Pinot Grigio Friuli", "p": "5,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Grigio-Friuli-Pinot-Grigio/p/S2022011900598150000"}, {"n": "Mezzacorona Pinot Grigio", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Pinot-Grigio/p/S2022010500245830000"}], "De Moor": [{"n": "Santa Margherita Pinot Grigio", "p": "12,90", "u": "https://stokerijdemoor.be/santa-margherita-pinot-grigio/"}, {"n": "Ferro 13 The Lady", "p": "11,00", "u": "https://stokerijdemoor.be/ferro-13-the-lady/"}]}}, {"naam": "Chenin Blanc", "streek": "Loire (Vouvray, Saumur), Zuid-Afrika", "v": [2, 5, 3, 3], "aroma": "kweepeer, appel, honing, natte wol", "tip": "Honing met fris zuur. Bestaat van droog tot zoet.", "bekend": "Zuid-Afrikaanse Chenin Blanc, Vouvray", "bij": "varkensgebraad met appel, milde curry, gevogelte en zachte kaas", "koop": {"Aldi": [{"n": "Chenin Blanc (flesje 25 cl)", "p": "1,89", "u": "https://www.aldi.be/product/chenin-blanc-7936.html"}], "Colruyt": [{"n": "Château de Valmer Vouvray", "p": "7,25", "u": "https://www.colruyt.be/nl/producten/17108"}, {"n": "Rendez-vous Chenin Val de Loire", "p": "6,95", "u": "https://www.colruyt.be/nl/producten/26012"}], "Delhaize": [{"n": "Bosch Pavillon Chenin (Zuid-Afrika)", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Zuid-Afrika/Chenin/p/S2015061800374520000"}, {"n": "Delhaize Vouvray", "p": "7,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Loire/Vouvray/p/S2022072800642370000"}], "De Moor": [{"n": "Kleine Kaap Chenin Blanc (Zuid-Afrika)", "p": "6,25", "u": "https://stokerijdemoor.be/kleine-kaap-chenin-blanc/"}, {"n": "Rijk's Touch Chenin Blanc", "p": "13,30", "u": "https://stokerijdemoor.be/rijks-touch-chenin-blanc/"}]}, "min": "vaak mineraal (Loire)"}, {"naam": "Gewürztraminer", "streek": "Elzas, Duitsland, Alto Adige (Italië)", "v": [4, 1, 4, 5], "aroma": "lychee, rozen, gember, Turks fruit", "tip": "Lychee en rozen: onmiskenbaar. Weinig zuur, vaak licht zoet.", "bekend": "Elzasser Gewürztraminer", "bij": "Thaise of Indische curry, foie gras en munsterkaas", "koop": {"Colruyt": [{"n": "Victor Preiss Gewurztraminer (Elzas)", "p": "6,29", "u": "https://www.colruyt.be/nl/producten/17658"}, {"n": "Arthur Metz Gewurztraminer", "p": "8,49", "u": "https://www.colruyt.be/nl/producten/16776"}], "Delhaize": [{"n": "Cave d'Ingersheim Gewurztraminer", "p": "8,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Elzas/Gewurztraminer-Wit/p/S2023060500705190000"}], "De Moor": [{"n": "Hugel Gewürztraminer (37,5 cl)", "p": "8,90", "u": "https://stokerijdemoor.be/hugel-gewurztraminer/"}, {"n": "Torres Viña Esmeralda (blend)", "p": "11,50", "u": "https://stokerijdemoor.be/torres-vina-esmeralda/"}]}}, {"naam": "Viognier", "streek": "Rhône (Condrieu), Zuid-Frankrijk (Pays d'Oc)", "v": [4, 1, 4, 4], "aroma": "abrikoos, perzik, kamperfoelie, oranjebloesem", "tip": "Abrikoos, zacht en bijna olieachtig in de mond.", "bekend": "Viognier Pays d'Oc, Condrieu", "bij": "kip met abrikozen, tajine, kreeft en licht pikante gerechten", "koop": {"Colruyt": [{"n": "Amstramgram Viognier Pays d'Oc", "p": "6,49", "u": "https://www.colruyt.be/nl/producten/19818"}, {"n": "Bicicleta Viognier (Chili)", "p": "5,99", "u": "https://www.colruyt.be/nl/producten/39493"}], "Delhaize": [{"n": "Laroche Viognier Pays d'Oc 2023", "p": "7,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Languedoc-Roussillon/Pays-d-Oc-Viognier-2023/p/S2024031400758250000"}, {"n": "Casillero del Diablo Viognier", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Chili/Viognier/p/S2015011500226810014"}], "De Moor": [{"n": "Gérard Bertrand Viognier", "p": "11,80", "u": "https://stokerijdemoor.be/gerard-bertrand-viognier/"}, {"n": "Berton The White Viognier", "p": "11,40", "u": "https://stokerijdemoor.be/berton-the-white-viognier/"}]}}, {"naam": "Albariño", "streek": "Rías Baixas (Spanje), Vinho Verde (Portugal)", "v": [1, 4, 2, 3], "aroma": "citroen, grapefruit, perzik, zilte zeelucht", "tip": "Fris en fruitig met een zout randje.", "bekend": "Rías Baixas", "bij": "zeevruchten, mosselen, gegrilde vis en sushi", "koop": {"Colruyt": [{"n": "Lolo Albariño Rías Baixas", "p": "7,99", "u": "https://www.colruyt.be/nl/producten/10901"}], "Delhaize": [{"n": "Codorníu Albariño Costers del Segre Bio", "p": "7,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Spanje/Costers-del-Segre-Albarino-Bio-Wit/p/S2023110900252810000"}, {"n": "João Portugal Ramos Vinho Verde Alvarinho", "p": "10,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Portugal/Vinho-Verde-Alvarinho/p/S2022022800437430098"}], "De Moor": [{"n": "Azulejo Albariño", "p": "13,50", "u": "https://stokerijdemoor.be/azulejo-albarino/"}, {"n": "Quinta da Calçada Alvarinho (Portugal)", "p": "12,40", "u": "https://stokerijdemoor.be/quinta-da-calcada-alvarinho/"}]}, "min": "vaak mineraal en zilt"}], "boom": {"rood": {"q": "Kun je door de wijn heen kijken? (vragenkaart 1)", "b": [{"l": "Ja, duidelijk: licht", "q": "Wat proef je? (vragenkaart 10 en 11)", "leaves": [{"t": "Fris en amper stroef, aardbei of kers", "g": "Pinot Noir"}, {"t": "Warm en een beetje stroef, rijp rood fruit, kruidig", "g": "Grenache"}]}, {"l": "Een beetje, wazig: middel", "q": "Wat valt het meest op?", "leaves": [{"t": "Veel zuur, zure kersen", "g": "Sangiovese"}, {"t": "Vanille, kokos, leer", "g": "Tempranillo"}, {"t": "Zacht, rond, pruim", "g": "Merlot"}]}, {"l": "Nee, donker: diep", "q": "Wat valt het meest op? (vragenkaart 5, 7 en 11)", "leaves": [{"t": "Stevig en stroef, met zwarte peper", "g": "Syrah / Shiraz"}, {"t": "Stevig en stroef, met cassis of groene paprika", "g": "Cabernet Sauvignon"}, {"t": "Zacht, weinig stroef, rijp zwart fruit", "g": "Malbec"}]}]}, "wit": {"q": "Welke kleur heeft de wijn? (vragenkaart 3)", "b": [{"l": "Bleek, groenig", "q": "Wat ruik je? (vragenkaart 6 en 7)", "leaves": [{"t": "Vers gras, groene paprika, kruisbes", "g": "Sauvignon Blanc"}, {"t": "Limoen, heel fris", "g": "Riesling"}, {"t": "Fris met een zilt randje", "g": "Albariño"}, {"t": "Bijna niets, wat peer", "g": "Pinot Grigio"}, {"t": "Groene appel, strak, mineraal", "g": "Chardonnay (Chablis)"}]}, {"l": "Strogeel tot goud", "q": "Wat ruik je? (vragenkaart 6, 7 en 8)", "leaves": [{"t": "Boter, vanille, toast (hout)", "g": "Chardonnay"}, {"t": "Lychee of rozen", "g": "Gewürztraminer"}, {"t": "Abrikoos, perzik, zacht", "g": "Viognier"}, {"t": "Honing, appel, heel fris", "g": "Chenin Blanc"}]}]}}, "zt": {"rood": {"1": ["Diep", "Middel", "Licht", "Diep", "Licht", "Middel", "Middel", "Diep"], "2": ["Robijn", "Robijn", "Robijn", "Paars", "Baksteen", "Baksteen", "Baksteen", "Paars"], "4": ["Gewoon", "Gewoon", "Dun", "Dik", "Dik", "Gewoon", "Gewoon", "Dik"], "5": ["Zwart fruit", "Pruim", "Rood fruit", "Zwart fruit", "Rood fruit", "Rood fruit", "Rood fruit", "Zwart fruit, Pruim"], "7": ["Groen", "–", "Bloemen", "Kruiden", "Kruiden", "–", "Kruiden", "Bloemen"], "8": ["Veel", "Veel", "Beetje", "Beetje", "Geen", "Veel", "Beetje", "Beetje"], "10": ["Middel", "Weinig", "Veel", "Middel", "Weinig", "Middel", "Veel", "Weinig"], "11": ["Stevig", "Zacht", "Amper", "Stevig", "Amper", "Zacht", "Stevig", "Zacht"], "12": ["Vol", "Middel", "Licht", "Vol", "Vol", "Middel", "Middel", "Vol"], "13": ["Beetje", "Beetje", "Amper", "Warm", "Warm", "Beetje", "Beetje", "Warm"]}, "wit": {"3": ["Strogeel, Goudgeel", "Groenig", "Groenig", "Groenig", "Strogeel", "Goudgeel", "Goudgeel", "Groenig"], "4": ["Gewoon", "Gewoon", "Dun", "Dun", "Gewoon", "Dik", "Dik", "Dun"], "6": ["Tropisch", "Citrus", "Citrus, Perzik", "Citrus", "Perzik", "Tropisch", "Perzik", "Citrus, Perzik"], "7": ["–", "Groen", "–", "–", "–", "Bloemen", "Bloemen", "–"], "8": ["Veel, Geen*", "Geen", "Geen", "Geen", "Geen, Beetje", "Geen", "Beetje", "Geen"], "9": ["Droog", "Droog", "Droog, Tikje zoet", "Droog", "Droog, Tikje zoet", "Tikje zoet", "Droog", "Droog"], "10": ["Middel", "Veel", "Veel", "Middel", "Veel", "Weinig", "Weinig", "Veel"], "12": ["Vol", "Licht", "Licht", "Licht", "Middel", "Vol", "Vol", "Licht"], "13": ["Beetje, Warm", "Beetje", "Amper", "Amper", "Beetje", "Warm", "Warm", "Amper"]}}, "names": {"rood": ["Cabernet Sauvignon", "Merlot", "Pinot Noir", "Syrah / Shiraz", "Grenache", "Tempranillo", "Sangiovese", "Malbec"], "wit": ["Chardonnay", "Sauvignon Blanc", "Riesling", "Pinot Grigio", "Chenin Blanc", "Gewürztraminer", "Viognier", "Albariño"]}, "ext": [{"id": "spanje", "naam": "Spanje", "rondes": 5, "druiven": [{"naam": "Monastrell", "k": "rood", "streek": "Jumilla, Yecla en Alicante (Spanje); in Frankrijk heet hij Mourvèdre (Bandol)", "v": [5, 2, 4, 5], "aroma": "rijpe bramen, pruim, zwarte olijf, peper en een vleugje leer", "tip": "Donker, warm en rijp, met stevige maar zachte tannine. Vaak veel fruit voor weinig geld.", "bekend": "Jumilla", "bij": "gegrild lamsvlees, chili con carne en stoofpotjes", "z": {"1": "Diep", "2": "Paars", "4": "Dik", "5": "Zwart fruit, Pruim", "7": "Kruiden", "8": "Beetje", "10": "Weinig", "11": "Stevig", "12": "Vol", "13": "Warm"}, "koop": {"De Moor": [{"n": "Murviedro Sericis Monastrell (Valencia)", "p": "10,50", "u": "https://stokerijdemoor.be/murviedro-sericis-monastrell/"}]}}, {"naam": "Mencía", "k": "rood", "streek": "Bierzo en Ribeira Sacra (Noordwest-Spanje)", "v": [2, 4, 2, 2], "aroma": "rode bes, framboos, viooltjes, wat peper en natte steen", "tip": "Sappig en fris zoals Pinot Noir, maar met een bloemige geur (viooltjes) en een kruidig randje.", "bekend": "Bierzo", "bij": "charcuterie, tapas, gegrilde groenten en kip", "z": {"1": "Middel", "2": "Robijn", "4": "Gewoon", "5": "Rood fruit", "7": "Bloemen", "8": "Geen", "10": "Veel", "11": "Zacht", "12": "Middel", "13": "Beetje"}, "koop": {"De Moor": [{"n": "Pétalos (Bierzo)", "p": "22,10", "u": "https://stokerijdemoor.be/petalos/"}]}}, {"naam": "Verdejo", "k": "wit", "streek": "Rueda (Spanje)", "v": [2, 4, 2, 4], "aroma": "venkel, verse kruiden, citrus, groene appel en een licht bittertje (amandel) op het einde", "tip": "Fris en kruidig met venkel en een typisch licht bittertje in de afdronk. Lijkt op Sauvignon Blanc, maar minder grasachtig.", "bekend": "Rueda", "bij": "tapas, gefrituurde vis en salade met geitenkaas", "z": {"3": "Groenig, Strogeel", "4": "Gewoon", "6": "Citrus", "7": "Kruiden", "8": "Geen", "9": "Droog", "10": "Veel", "12": "Middel", "13": "Beetje"}, "koop": {"Delhaize": [{"n": "Marqués de Riscal Rueda Verdejo", "p": "9,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Spanje/Rueda-Verdejo/p/S2022113000598300096"}, {"n": "Torres Celeste Rueda Verdejo", "p": "8,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Spanje/Celeste-Rueda-Verdejo/p/S2023022700686000000"}], "De Moor": [{"n": "Montecillo Verdejo (Rueda)", "p": "12,00", "u": "https://stokerijdemoor.be/montecillo-verdejo/"}, {"n": "El Gordo del Circo (Rueda Verdejo)", "p": "19,60", "u": "https://stokerijdemoor.be/el-gordo-del-circo/"}]}}, {"naam": "Godello", "k": "wit", "min": "vaak mineraal", "streek": "Valdeorras en Bierzo (Spanje)", "v": [3, 3, 4, 2], "aroma": "gele appel, peer, perzik, amandel en natte steen", "tip": "Vol en zacht als een Chardonnay, maar met frisse appel en een mineraal randje. Soms een beetje hout.", "bekend": "Valdeorras", "bij": "kip met room, gegrilde vis en paella", "z": {"3": "Strogeel", "4": "Gewoon", "6": "Perzik", "7": "–", "8": "Geen, Beetje", "9": "Droog", "10": "Middel", "12": "Vol", "13": "Beetje"}, "koop": {}}]}, {"id": "italie", "naam": "Italië", "rondes": 10, "druiven": [{"naam": "Primitivo", "k": "rood", "streek": "Puglia (Zuid-Italië); in Californië heet hij Zinfandel", "v": [5, 2, 3, 5], "aroma": "rijpe kersen, pruimen, gedroogde vijgen, jam en zoethout", "tip": "Heel rijp en zacht, bijna jammig, met veel alcohol. Ruikt naar rozijnen en vijgen.", "bekend": "Primitivo di Manduria", "bij": "pizza, pasta met worst en barbecue", "z": {"1": "Diep", "2": "Robijn", "4": "Dik", "5": "Pruim", "7": "–", "8": "Beetje", "10": "Weinig", "11": "Zacht", "12": "Vol", "13": "Warm"}, "koop": {"Aldi": [{"n": "Primitivo Puglia IGT", "p": "2,99", "u": "https://www.aldi.be/product/primitivo-puglia-igt-3012720.html"}, {"n": "Bio Primitivo Puglia IGT", "p": "6,99", "u": "https://www.aldi.be/product/bio-primitivo-puglia-igt-3015441.html"}], "Colruyt": [{"n": "Fantini Primitivo Puglia", "p": "5,99", "u": "https://www.colruyt.be/nl/producten/12044"}, {"n": "Primitivo di Manduria Palemarino", "p": "6,99", "u": "https://www.colruyt.be/nl/producten/12258"}], "Delhaize": [{"n": "Torrae del Sale Primitivo Puglia Bio", "p": "5,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Puglia-Primitivo-Bio/p/S2022030900496150096"}, {"n": "Rocca dei Mori Primitivo", "p": "9,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Primitivo/p/S2023030300687280000"}], "De Moor": [{"n": "Feudi Salentini Primitivo del Salento", "p": "11,20", "u": "https://stokerijdemoor.be/feudi-salentini-primitivo-del-salento/"}]}}, {"naam": "Montepulciano", "k": "rood", "streek": "Abruzzo (Midden-Italië)", "v": [4, 3, 3, 4], "aroma": "zwarte kers, pruim, zwarte peper en droge kruiden", "tip": "Donker van kleur, maar zacht en sappig met een fris randje. Opgelet: Vino Nobile di Montepulciano is géén Montepulciano, maar Sangiovese.", "bekend": "Montepulciano d'Abruzzo", "bij": "lasagne, pizza en pasta bolognese", "z": {"1": "Diep", "2": "Paars", "4": "Gewoon", "5": "Zwart fruit", "7": "Kruiden", "8": "Geen", "10": "Middel", "11": "Zacht", "12": "Middel", "13": "Beetje"}, "koop": {"Colruyt": [{"n": "Fantini Montepulciano d'Abruzzo", "p": "5,99", "u": "https://www.colruyt.be/nl/producten/17186"}, {"n": "Montepulciano d'Abruzzo", "p": "2,99", "u": "https://www.colruyt.be/nl/producten/5642"}], "Delhaize": [{"n": "Torrae del Sale Montepulciano d'Abruzzo Bio", "p": "5,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Montepulciano-d-Abruzzo-Bio/p/S2022021800607180000"}, {"n": "Circum Montepulciano d'Abruzzo", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Italie/Montepulciano-d-Abruzzo/p/S2022062900635680000"}], "De Moor": [{"n": "Zaccagnini Montepulciano d'Abruzzo", "p": "11,80", "u": "https://stokerijdemoor.be/zaccagnini-montepulciano-dabruzzo/"}]}}, {"naam": "Vermentino", "k": "wit", "min": "vaak zilt", "streek": "Sardinië, Toscane en Ligurië (Italië); in de Provence heet hij Rolle", "v": [2, 4, 2, 3], "aroma": "citroen, grapefruit, witte bloemen, amandel en een zilt randje", "tip": "Fris en licht met een zeeachtig, zilt randje en een licht bittertje op het einde.", "bekend": "Vermentino di Sardegna", "bij": "zeevruchten, pasta met pesto en gegrilde vis", "z": {"3": "Groenig", "4": "Dun", "6": "Citrus", "7": "Bloemen", "8": "Geen", "9": "Droog", "10": "Veel", "12": "Licht", "13": "Beetje"}, "koop": {"Colruyt": [{"n": "Campo al Moro Vermentino", "p": "6,59", "u": "https://www.colruyt.be/nl/producten/12060"}], "Delhaize": [{"n": "Palmalias Vermentino", "p": "8,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Vermentino/p/S2024012500746890000"}, {"n": "Santa Cristina Toscana Vermentino", "p": "9,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Toscana-Vermentino/p/S2024061700774460000"}], "De Moor": [{"n": "Mancini Vermentino di Gallura", "p": "12,40", "u": "https://stokerijdemoor.be/mancini-vermentino-di-gallura/"}, {"n": "Miraval Vermentino (Provence)", "p": "22,20", "u": "https://stokerijdemoor.be/miraval-vermentino/"}]}}, {"naam": "Garganega", "k": "wit", "streek": "Veneto (Italië), vooral in Soave", "v": [2, 3, 2, 2], "aroma": "peer, meloen, amandel en witte bloemen", "tip": "Zacht en licht met peer en amandel. Minder fris dan Sauvignon Blanc, met meer smaak dan Pinot Grigio.", "bekend": "Soave", "bij": "risotto, vis en lichte pasta", "z": {"3": "Strogeel", "4": "Gewoon", "6": "Perzik", "7": "Bloemen", "8": "Geen", "9": "Droog", "10": "Middel", "12": "Middel", "13": "Beetje"}, "koop": {"Aldi": [{"n": "Soave DOC", "p": "2,99", "u": "https://www.aldi.be/product/soave-doc-3012721.html"}], "Colruyt": [{"n": "Le Cenge Garganega IGT Veneto", "p": "3,89", "u": "https://www.colruyt.be/nl/producten/42290"}], "Delhaize": [{"n": "Pagus Bisano Soave", "p": "4,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Italie/Soave/p/S2023022700502370094"}], "De Moor": [{"n": "Santa Maria Lepiga Soave Bianco", "p": "13,40", "u": "https://stokerijdemoor.be/santa-maria-lepiga-soave-bianco/"}]}}]}, {"id": "frankrijk", "naam": "Frankrijk extra", "rondes": 15, "druiven": [{"naam": "Gamay", "k": "rood", "streek": "Beaujolais (Morgon, Fleurie, Brouilly)", "v": [1, 4, 1, 2], "aroma": "framboos, kers, viooltjes en soms banaan of snoep (bij jonge wijn)", "tip": "Heel licht en fruitig, soms ruikt hij naar banaan of snoepjes. Lekker licht gekoeld.", "bekend": "Beaujolais", "bij": "charcuterie, kip en een kaasplank", "z": {"1": "Licht", "2": "Paars", "4": "Dun", "5": "Rood fruit", "7": "Bloemen", "8": "Geen", "10": "Veel", "11": "Amper", "12": "Licht", "13": "Amper"}, "koop": {"Colruyt": [{"n": "Jean Loron Les Repentis Beaujolais-Villages", "p": "6,59", "u": "https://www.colruyt.be/nl/producten/38890"}, {"n": "Saint-Amour", "p": "10,79", "u": "https://www.colruyt.be/nl/producten/17326"}], "Delhaize": [{"n": "Delhaize Morgon", "p": "8,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Beaujolais/Morgon/p/S2022072600641850000"}, {"n": "La Madone Fleurie", "p": "9,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Beaujolais/Fleurie/p/S2022072600641780000"}], "De Moor": [{"n": "Joseph Drouhin Beaujolais-Villages", "p": "12,10", "u": "https://stokerijdemoor.be/joseph-drouhin-beaujolais-villages/"}, {"n": "Joseph Drouhin Brouilly Domaine des Hospices de Belleville", "p": "17,80", "u": "https://stokerijdemoor.be/joseph-drouhin-brouilly-domaine-des-hospices-de-belleville/"}]}}, {"naam": "Cabernet Franc", "k": "rood", "streek": "Loire (Chinon, Saumur-Champigny, Bourgueil)", "v": [3, 4, 3, 3], "aroma": "framboos, rode bes, groene paprika en potloodslijpsel", "tip": "Middelzwaar en fris, met rode bessen en een typische geur van groene paprika.", "bekend": "Chinon", "bij": "gebraden varkensvlees, eend en geitenkaas", "z": {"1": "Middel", "2": "Robijn", "4": "Gewoon", "5": "Rood fruit", "7": "Groen", "8": "Geen, Beetje", "10": "Veel", "11": "Zacht", "12": "Middel", "13": "Beetje"}, "koop": {"Colruyt": [{"n": "Les Champs Vignons Chinon", "p": "7,25", "u": "https://www.colruyt.be/nl/producten/38343"}, {"n": "Saumur-Champigny Les Arpents", "p": "7,99", "u": "https://www.colruyt.be/nl/producten/17398"}], "Delhaize": [{"n": "Les Châtelières Chinon", "p": "9,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Loire/Chinon/p/S2024062100775690000"}, {"n": "Les Plantagenets Saumur-Champigny", "p": "7,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Loire/Saumur-Champigny/p/S2024053100695530096"}], "De Moor": [{"n": "Domaine de la Colline Chinon", "p": "10,80", "u": "https://stokerijdemoor.be/domaine-de-la-colline-chinon/"}, {"n": "Domaine de la Martellière Saint-Nicolas-de-Bourgueil", "p": "10,80", "u": "https://stokerijdemoor.be/domaine-de-la-martelliere-saint-nicolas-de-bourgueil/"}]}}, {"naam": "Melon (Muscadet)", "k": "wit", "min": "vaak zilt en mineraal", "streek": "Loire, bij Nantes (Muscadet)", "v": [1, 5, 1, 1], "aroma": "citroen, groene appel, zeelucht en een gistig randje (sur lie)", "tip": "Bleek, heel droog en fris met een zilt randje. Ruikt bijna naar niets: dat is net zijn kenmerk.", "bekend": "Muscadet Sèvre et Maine", "bij": "oesters, mosselen en vis", "z": {"3": "Groenig", "4": "Dun", "6": "Citrus", "7": "–", "8": "Geen", "9": "Droog", "10": "Veel", "12": "Licht", "13": "Amper"}, "koop": {"Colruyt": [{"n": "Les Lauriers Muscadet", "p": "5,39", "u": "https://www.colruyt.be/nl/producten/17078"}, {"n": "Dom. des Corbeillères Muscadet Sèvre et Maine", "p": "7,49", "u": "https://www.colruyt.be/nl/producten/7483"}], "Delhaize": [{"n": "Delhaize Muscadet", "p": "5,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Loire/Muscadet/p/S2022072800642280000"}, {"n": "L'Aubinière Muscadet Sèvre et Maine", "p": "6,99", "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Frankrijk/Loire/Muscadet-Sevre-and-Maine-2023/p/S2024062700626550095"}], "De Moor": [{"n": "Comte Leloup du Château de Chasseloir Muscadet", "p": "13,50", "u": "https://stokerijdemoor.be/comte-leloup-du-chateau-de-chasseloir-muscadet/"}, {"n": "Muscadet Coteaux de la Loire sur lie Genaudières", "p": "12,00", "u": "https://stokerijdemoor.be/muscadet-coteaux-de-la-loire-sur-lie-genaudieres/"}]}}, {"naam": "Picpoul", "k": "wit", "min": "vaak zilt", "streek": "Languedoc (Picpoul de Pinet)", "v": [1, 5, 2, 2], "aroma": "citroen, limoen, groene appel en een zilt randje", "tip": "Heel fris en citroenachtig. Picpoul betekent ‘steekt in de lip’: zo fris is hij.", "bekend": "Picpoul de Pinet", "bij": "oesters, mosselen en vis met frietjes", "z": {"3": "Groenig, Strogeel", "4": "Gewoon", "6": "Citrus", "7": "–", "8": "Geen", "9": "Droog", "10": "Veel", "12": "Licht", "13": "Beetje"}, "koop": {"Colruyt": [{"n": "Fish & Thau Picpoul de Pinet", "p": "7,59", "u": "https://www.colruyt.be/nl/producten/34277"}]}}]}, {"id": "wereld", "naam": "Wereldtour", "rondes": 20, "druiven": [{"naam": "Carménère", "k": "rood", "streek": "Chili (Colchagua, Maipo); oorspronkelijk uit Bordeaux", "v": [4, 2, 3, 4], "aroma": "zwarte bes, pruim, groene paprika, zwarte peper en een vleugje koffie", "tip": "Lijkt op Merlot, maar met een duidelijke geur van groene paprika en peper. Zacht en sappig.", "bekend": "Chileense Carménère", "bij": "empanadas, gegrild vlees en chili con carne", "z": {"1": "Diep", "2": "Paars", "4": "Gewoon", "5": "Zwart fruit, Pruim", "7": "Groen", "8": "Beetje", "10": "Weinig", "11": "Zacht", "12": "Middel", "13": "Beetje"}, "koop": {}}, {"naam": "Pinotage", "k": "rood", "streek": "Zuid-Afrika (Stellenbosch, Swartland)", "v": [4, 3, 3, 4], "aroma": "braam, pruim, rook, koffie of mokka", "tip": "Rokerig, soms met een geur van koffie of mokka. Stevig en sappig. Een kruising van Pinot Noir en Cinsault.", "bekend": "Zuid-Afrikaanse Pinotage", "bij": "barbecue, wild en gerookte worst", "z": {"1": "Diep", "2": "Paars", "4": "Dik", "5": "Zwart fruit", "7": "Kruiden", "8": "Beetje", "10": "Middel", "11": "Zacht", "12": "Vol", "13": "Warm"}, "koop": {}}, {"naam": "Torrontés", "k": "wit", "streek": "Argentinië (Salta, Mendoza)", "v": [2, 2, 2, 5], "aroma": "rozen, perzik, citrusbloesem en lychee", "tip": "Ruikt zoet en bloemig zoals Gewürztraminer, maar smaakt droog, frisser en lichter.", "bekend": "Torrontés uit Salta", "bij": "licht pikante Aziatische gerechten, empanadas en ceviche", "z": {"3": "Strogeel", "4": "Gewoon", "6": "Perzik", "7": "Bloemen", "8": "Geen", "9": "Droog", "10": "Middel", "12": "Middel", "13": "Beetje"}, "koop": {}}, {"naam": "Grüner Veltliner", "k": "wit", "min": "vaak mineraal", "streek": "Oostenrijk (Wachau, Kamptal, Weinviertel)", "v": [1, 4, 2, 3], "aroma": "groene appel, citroen, witte peper en groene boontjes", "tip": "Fris, met een typisch pepertje (witte peper) in de neus en een kruidige afdronk.", "bekend": "Grüner Veltliner uit Oostenrijk", "bij": "Wiener schnitzel, asperges en salades", "z": {"3": "Groenig", "4": "Gewoon", "6": "Citrus", "7": "Kruiden", "8": "Geen", "9": "Droog", "10": "Veel", "12": "Middel", "13": "Beetje"}, "koop": {}}]}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+/* ---------- uitbreidingen: vrij te spelen druiven ---------- */
+const BASE = {rood: D.rood.slice(), wit: D.wit.slice(), zt: JSON.parse(JSON.stringify(D.zt)), names: JSON.parse(JSON.stringify(D.names))};
+const EXT = Array.isArray(D.ext) ? D.ext : [];
+const EXTALL = EXT.flatMap(p => p.druiven.map(g => Object.assign(g, {pack: p.naam, koop: g.koop || {}})));
+let RONDES = 0;
+try { RONDES = Math.max(0, parseInt(localStorage.getItem('blindgeproefd-rondes') || '0', 10) || 0); } catch (e) {}
+const ADDED = new Set();
+function addPack(p) {
+  if (ADDED.has(p.id)) return; ADDED.add(p.id);
+  for (const g of p.druiven) { D[g.k].push(g); D.names[g.k].push(g.naam); for (const q of Object.keys(D.zt[g.k])) D.zt[g.k][q].push(g.z[q] || '–'); }
+}
+const extLevel = () => EXT.filter(p => RONDES >= p.rondes).length;
+EXT.forEach(p => { if (RONDES >= p.rondes) addPack(p); });
+const $ = id => document.getElementById(id);
+const PILL = {'Rood': '#7a1f33', 'Wit': '#7a5c0e', 'Rood en wit': '#2f4a44'};
+const KCOL = {rood: 'var(--rood)', wit: 'var(--wit)'};
+const LABELS = {rood: ['Kleur', 'Zuur', 'Tannine', 'Body'], wit: ['Kleur', 'Zuur', 'Body', 'Geur']};
+const QNAME = {1: 'Kleur', 2: 'Rand', 3: 'Kleur', 4: 'Tranen', 5: 'Fruit', 6: 'Fruit', 7: 'Andere geur', 8: 'Hout', 9: 'Zoet', 10: 'Frisheid', 11: 'Tannine', 12: 'Body', 13: 'Warmte'};
+const EX = {3: 'Groenig', 4: 'Gewoon', 6: 'Citrus', 7: 'Groen', 8: 'Geen', 9: 'Droog', 10: 'Veel', 12: 'Licht', 13: 'Beetje'};
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('blindgeproefd') || '{}') || {}; } catch (e) {}
+const S = Object.assign({kleur: 'rood', idx: 0, bmK: 'rood', bmPath: [], drK: 'rood', rg: 'leider', hl: ''}, saved, window.claude?.hot?.data || {});
+function save() {
+  try { localStorage.setItem('blindgeproefd', JSON.stringify({kleur: S.kleur, idx: S.idx, bmK: S.bmK, drK: S.drK, rg: S.rg, shop: S.shop})); } catch (e) {}
+}
+window.claude?.hot?.snapshot?.(() => Object.assign({}, S, {SC, LD}));
+
+/* ---------- routing ---------- */
+const VIEWS = ['start', 'spelen', 'score', 'leider', 'boom', 'druiven', 'regels', 'fav', 'quiz', 'groep'];
+function route() {
+  let h = location.hash.slice(1) || 'start';
+  let anchor = '';
+  if (h === 'regels-vind') { anchor = 'regels-vind'; h = 'regels'; }
+  if (h === 'regels-over') { anchor = 'regels-over'; h = 'regels'; }
+  { const m = h.match(/^regels-(leider|duo|een|groep)$/); if (m) { S.rg = m[1]; save(); renderRegels(); h = 'regels'; } }
+  if (h === 'hoe') h = 'regels';
+  if (h === 'quiz' && window.renderQuiz) renderQuiz();
+  if (h === 'groep') renderGroep();
+  if (!VIEWS.includes(h)) h = 'start';
+  for (const v of VIEWS) $('v-' + v).classList.toggle('on', v === h);
+  document.querySelectorAll('nav.tabs a').forEach(a => {
+    const on = a.dataset.v === h;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  if (h === 'spelen') requestAnimationFrame(() => goCard(S.idx, false));
+  if (anchor) requestAnimationFrame(() => $(anchor).scrollIntoView());
+  else window.scrollTo(0, 0);
+  if (h === 'druiven' && S.hl) requestAnimationFrame(() => { const el = $('g-' + S.hl); if (el) el.scrollIntoView({block: 'start'}); });
+}
+addEventListener('hashchange', route);
+
+function seg(a, b, on) { $(a).classList.toggle('on', on === 0); $(b).classList.toggle('on', on === 1); $(a).setAttribute('aria-pressed', on === 0); $(b).setAttribute('aria-pressed', on === 1); }
+
+/* ---------- vragenkaarten ---------- */
+const deck = $('deck');
+deck.style.position = 'relative';
+function cardsFor(k) { return D.q.filter(q => k === 'rood' ? q.kleur !== 'Wit' && q.n !== 9 : q.kleur !== 'Rood'); }
+function renderDeck() {
+  const cs = cardsFor(S.kleur);
+  if (S.idx >= cs.length) S.idx = 0;
+  seg('sp-rood', 'sp-wit', S.kleur === 'rood' ? 0 : 1);
+  deck.innerHTML = cs.map((q, i) => `
+<article class="qc" aria-label="Kaart ${q.n}">
+<div class="hd"><span class="pill" style="background:${PILL[q.kleur]}">${q.cat} · ${q.kleur.toLowerCase()}</span><span class="nr" style="color:${q.kleur === 'Wit' ? 'var(--wit)' : 'var(--rood)'}">${q.n}</span></div>
+<h2>${q.vraag}</h2>
+<p class="ui">${q.uitleg}</p>
+<ol>${q.opts.map(o => `<li><b>${o.l}</b><span>→ ${o.g}</span></li>`).join('')}</ol>
+${q.n === 16 ? `<div class="acts"><a class="btn" href="#score">Naar mijn scoreblad</a><a class="btn ghost" href="#boom">Beslisboom</a><a class="btn ghost" href="#druiven">Druiven</a></div>` : ''}
+</article>`).join('');
+  $('sp-dots').innerHTML = cs.map(() => '<i></i>').join('');
+  $('sp-remind').innerHTML = `Duid je antwoorden aan in de tab <a href="#score" style="color:inherit;font-weight:700">Score</a> of op het papieren <b>scoreblad ${S.kleur}</b>.`;
+  updCount();
+}
+function updCount() {
+  const cs = cardsFor(S.kleur);
+  $('sp-count').textContent = `Kaart ${S.idx + 1} van ${cs.length}`;
+  [...$('sp-dots').children].forEach((d, i) => d.classList.toggle('on', i === S.idx));
+  $('sp-prev').disabled = S.idx === 0;
+  $('sp-next').disabled = S.idx === cs.length - 1;
+  $('sp-prev').style.opacity = S.idx === 0 ? .4 : 1;
+  $('sp-next').style.opacity = S.idx === cs.length - 1 ? .4 : 1;
+}
+function goCard(i, smooth = true) {
+  const cs = deck.children;
+  if (!cs.length) return;
+  S.idx = Math.max(0, Math.min(cs.length - 1, i));
+  deck.scrollTo({left: cs[S.idx].offsetLeft - 2, behavior: smooth ? 'smooth' : 'auto'});
+  updCount(); save();
+}
+let st;
+deck.addEventListener('scroll', () => {
+  clearTimeout(st);
+  st = setTimeout(() => {
+    const w = deck.children[0]?.offsetWidth || 1;
+    const i = Math.round(deck.scrollLeft / (w + 14));
+    if (i !== S.idx) { S.idx = i; updCount(); save(); }
+  }, 80);
+});
+deck.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); goCard(S.idx + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goCard(S.idx - 1); }
+});
+$('sp-prev').onclick = () => goCard(S.idx - 1);
+$('sp-next').onclick = () => goCard(S.idx + 1);
+$('sp-rood').onclick = () => { SC.k = 'rood'; saveSC(); renderScore(); if (S.kleur !== 'rood') { S.kleur = 'rood'; S.idx = 0; renderDeck(); goCard(0, false); } };
+$('sp-wit').onclick = () => { SC.k = 'wit'; saveSC(); renderScore(); if (S.kleur !== 'wit') { S.kleur = 'wit'; S.idx = 0; renderDeck(); goCard(0, false); } };
+
+/* ---------- beslisboom ---------- */
+function findGrape(name, k) {
+  const key = name.split(/[ (\/]/)[0].toLowerCase();
+  return D[k].find(g => g.naam.toLowerCase().startsWith(key));
+}
+function renderBoom() {
+  seg('bm-rood', 'bm-wit', S.bmK === 'rood' ? 0 : 1);
+  const t = D.boom[S.bmK], p = S.bmPath, col = S.bmK === 'rood' ? '#7a1f33' : '#7a5c0e';
+  let h = '';
+  const crumbs = [];
+  if (p.length > 0) crumbs.push(t.b[p[0]].l);
+  if (p.length > 1) crumbs.push(t.b[p[0]].leaves[p[1]].t);
+  if (crumbs.length) h += `<div class="path" style="margin-top:14px">${crumbs.map(c => `<span>${c}</span>`).join('')}</div>`;
+  if (p.length === 0) {
+    h += `<div class="step"><span class="k">Vraag 1</span><h2>${t.q}</h2><div class="choices">${t.b.map((b, i) => `<button type="button" data-b="${i}">${b.l}</button>`).join('')}</div></div>`;
+  } else if (p.length === 1) {
+    const b = t.b[p[0]];
+    h += `<div class="step"><span class="k">Vraag 2</span><h2>${b.q}</h2><div class="choices">${b.leaves.map((l, i) => `<button type="button" data-l="${i}">${l.t}</button>`).join('')}</div></div>`;
+    h += `<button class="btn ghost" type="button" data-back style="margin-top:12px">← Terug</button>`;
+  } else {
+    const leaf = t.b[p[0]].leaves[p[1]];
+    const g = findGrape(leaf.g, S.bmK);
+    h += `<div class="res" style="background:${col}"><span style="color:#f3dfe3;font-weight:600">Je eerste gok</span><h2>${leaf.g}</h2>${g ? `<p><b>Herken hem aan:</b> ${g.tip}</p>${g.bekend ? `<p>Bekend van: ${g.bekend}</p>` : ''}<p>Lekker bij: ${g.bij}</p>` : ''}
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">${g ? `<button class="btn" type="button" data-g="${g.naam}">Bekijk de druivenkaart</button>` : ''}<button class="btn" type="button" data-reset style="background:transparent;color:#fff;border:2px solid #fff">Opnieuw</button></div></div>
+<p class="note" style="margin-top:14px">Controleer je gok: tel de cirkels op je scoreblad. Komen ze op dezelfde druif uit? Dan zit je bijna zeker goed.</p>`;
+  }
+  $('bm-out').innerHTML = h;
+}
+$('bm-out').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.b !== undefined) S.bmPath = [+b.dataset.b];
+  else if (b.dataset.l !== undefined) S.bmPath = [S.bmPath[0], +b.dataset.l];
+  else if (b.hasAttribute('data-back')) S.bmPath = [];
+  else if (b.hasAttribute('data-reset')) S.bmPath = [];
+  else if (b.dataset.g) { S.drK = S.bmK; S.hl = slug(b.dataset.g); renderDruiven(); location.hash = 'druiven'; return; }
+  renderBoom();
+});
+$('bm-rood').onclick = () => { S.bmK = 'rood'; S.bmPath = []; renderBoom(); save(); };
+$('bm-wit').onclick = () => { S.bmK = 'wit'; S.bmPath = []; renderBoom(); save(); };
+
+/* ---------- druiven ---------- */
+function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-'); }
+function meter(v, c) { let s = ''; for (let i = 1; i <= 5; i++) s += `<i style="${i <= v ? 'background:' + c : ''}"></i>`; return `<span aria-label="${v} op 5">${s}</span>`; }
+function renderDruiven() {
+  seg('dr-rood', 'dr-wit', S.drK === 'rood' ? 0 : 1);
+  const c = KCOL[S.drK];
+  $('dr-list').innerHTML = D[S.drK].map((g, i) => `
+<article class="gc${S.hl === slug(g.naam) ? ' hl' : ''}" id="g-${slug(g.naam)}">
+<h2 style="color:${c}">${g.naam}</h2>
+${g.pack ? `<span class="xbadge">Uitbreiding ${esc(g.pack)}</span>` : ''}
+${g.min ? `<span style="align-self:flex-start;font-size:13.5px;font-weight:700;color:#fff;background:#5b6770;border-radius:999px;padding:3px 10px">${g.min}</span>` : ''}
+<p class="st">${g.streek}</p>
+${g.bekend ? `<p><b style="color:${c}">Bekend van:</b> ${g.bekend}</p>` : ''}
+<div class="meters">${LABELS[S.drK].map((l, j) => `<div>${l}${meter(g.v[j], c)}</div>`).join('')}</div>
+<p><b>Geur en smaak:</b> ${g.aroma}</p>
+<p><b style="color:${c}">Lekker bij:</b> ${g.bij}</p>
+<div class="tip"><b style="color:${c}">Herken hem aan:</b> ${g.tip}</div>
+${koopHtml(g, c)}
+</article>`).join('');
+  renderShops();
+}
+const SHOPS = ['Aldi', 'Colruyt', 'De Moor', 'Delhaize'];
+const SLUG = {'Syrah / Shiraz': 'syrah', 'Grenache / Garnacha': 'grenache', 'Pinot Grigio / Gris': 'pinot-grigio', 'Gewürztraminer': 'gewurztraminer', 'Albariño': 'albarino'};
+const TERM = {'Cabernet Sauvignon': 'cabernet sauvignon', 'Syrah / Shiraz': 'syrah', 'Grenache / Garnacha': 'grenache', 'Pinot Grigio / Gris': 'pinot grigio', 'Gewürztraminer': 'gewurztraminer', 'Albariño': 'albarino'};
+function zoekUrl(w, g) {
+  const t = encodeURIComponent(TERM[g.naam] || g.naam.toLowerCase());
+  const kleur = S.drK === 'rood' ? 'rode' : 'witte';
+  if (w === 'Aldi') return `https://www.aldi.be/producten/wijn/${kleur}-wijn.html`;
+  if (w === 'Colruyt') return `https://www.colruyt.be/nl/producten/alle-categorieen/wijn/${kleur}-wijn?page=1&searchTerm=${t}&type=product`;
+  if (w === 'De Moor') return `https://stokerijdemoor.be/wijnen/${kleur}-wijn/?filter_druivensoort=${SLUG[g.naam] || g.naam.toLowerCase().replace(/ /g, '-')}`;
+  if (w === 'Delhaize') return `https://www.delhaize.be/shop/search?q=${t}%3Arelevance&text=${t}&sort=relevance`;
+  return 'https://www.google.com/search?q=' + t + '+wijn';
+}
+let MY = [];
+try { MY = JSON.parse(localStorage.getItem('blindgeproefd-winkels') || '[]') || []; } catch (e) {}
+if (!Array.isArray(MY)) MY = [];
+function saveMY() { try { localStorage.setItem('blindgeproefd-winkels', JSON.stringify(MY)); } catch (e) {} }
+const allShops = () => [...SHOPS, ...MY.map(m => m.n)];
+function domein(w) { try { return new URL(/^https?:\/\//i.test(w) ? w : 'https://' + w).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function eigenUrl(m, g) {
+  const t = TERM[g.naam] || g.naam.toLowerCase().replace(' / ', ' ');
+  const q = m.d ? `site:${m.d} ${t}` : `${m.n} ${t} wijn`;
+  return 'https://www.google.com/search?q=' + encodeURIComponent(q);
+}
+let FOUND = {};
+try { FOUND = JSON.parse(localStorage.getItem('blindgeproefd-gevonden') || '{}') || {}; } catch (e) {}
+function saveFOUND() { try { localStorage.setItem('blindgeproefd-gevonden', JSON.stringify(FOUND)); } catch (e) {} }
+const BUSY = {}, ZK_ERR = {};
+let SAMPLE = null;
+if (window.claude && claude.use) claude.use('sample').then(async sm => {
+  if (!sm) return;
+  let l = null;
+  try { l = await sm.limits(); } catch (e) { return; }
+  if (!l) return;
+  if (l.webSearch) { SAMPLE = sm; renderDruiven(); }
+}).catch(() => {});
+async function zoekFlessen(key) {
+  const [n, naam] = key.split('|');
+  const m = MY.find(x => x.n === n), kleur = D.rood.some(x => x.naam === naam) ? 'rode' : 'witte';
+  if (!m || !SAMPLE || BUSY[key]) return;
+  BUSY[key] = true; delete ZK_ERR[key]; renderDruiven();
+  const prompt = `Zoek op het web 1 of 2 ${kleur} wijnen van de druif ${naam} die nu te koop zijn bij de wijnwinkel of supermarkt "${m.n}"${m.d ? ` (website ${m.d})` : ''}.
+Regels:
+- Alleen flessen die je echt vindt op de website van die winkel, met de link naar de productpagina op die website.
+- Geen alcoholvrije of alcoholarme wijn (0,0 %), geen geschenkpakketten of wijnkisten.
+- Bij voorkeur wijn van één druif. Is het een blend, zet dan "(blend)" achter de naam.
+- Prijs in euro zoals "8,90"; laat leeg als je die niet zeker weet.
+Antwoord alleen met JSON in deze vorm: {"wijnen":[{"naam":"...","prijs":"...","url":"https://..."}]}. Vind je niets, geef dan {"wijnen":[]}.`;
+  try {
+    const res = await SAMPLE.json(prompt, {webSearch: true, modelTier: 'default'});
+    const lijst = (res && Array.isArray(res.wijnen) ? res.wijnen : []).map(x => {
+      const u = String(x && x.url || ''); let host = '';
+      try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) {}
+      const p = String(x && x.prijs || '').replace(/[^0-9.,]/g, '').slice(0, 10);
+      return {n: String(x && x.naam || '').slice(0, 90), p, u, host};
+    }).filter(x => x.n && /^https:\/\//.test(x.u) && x.host && (!m.d || x.host === m.d || x.host.endsWith('.' + m.d))).slice(0, 2).map(({n, p, u}) => ({n, p, u}));
+    FOUND[key] = {l: lijst, dt: new Date().toLocaleDateString('nl-BE', {day: 'numeric', month: 'long', year: 'numeric'})};
+    saveFOUND();
+  } catch (e) {
+    ZK_ERR[key] = e && e.code === 'rate_limited' ? 'Even te veel zoekopdrachten. Probeer het straks opnieuw.' : e && e.code === 'not_granted' ? 'Zoeken met Claude is niet toegestaan. Gebruik de zoeklink hieronder.' : 'Zoeken lukte niet. Probeer het opnieuw of gebruik de zoeklink.';
+    if (e && e.code === 'not_granted') SAMPLE = null;
+  }
+  delete BUSY[key]; renderDruiven();
+}
+$('dr-list').addEventListener('click', e => { const b = e.target.closest('button[data-zk]'); if (b) zoekFlessen(b.dataset.zk); });
+function koopHtml(g, c) {
+  if (S.shop && S.shop !== 'Alle' && !allShops().includes(S.shop)) S.shop = 'Alle';
+  const shops = S.shop && S.shop !== 'Alle' ? [S.shop] : allShops();
+  return `<div class="koop"><b style="color:${c}">Kooptips</b>${shops.map(w => {
+    const m = MY.find(x => x.n === w);
+    if (m) {
+      const key = m.n + '|' + g.naam, r = FOUND[key], busy = BUSY[key];
+      const found = r && r.l.length ? r.l.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}${x.p ? ` <span>€ ${esc(x.p)}</span>` : ''}</a>`).join('') : '';
+      const info = busy ? `<span class="none" role="status">Claude zoekt flessen bij ${esc(w)}… Dit kan even duren.</span>`
+        : r ? `<span class="none">${r.l.length ? `Gevonden op ${esc(r.dt)}. Kijk via de link of de fles er nog is.` : `Op ${esc(r.dt)} vond Claude geen fles van deze druif bij ${esc(w)}.`}</span>`
+        : (r === undefined && ZK_ERR[key] ? `<span class="none" role="status">${esc(ZK_ERR[key])}</span>` : '');
+      const btn = SAMPLE && !busy ? `<button type="button" class="zk" data-zk="${esc(key)}">${r ? 'Opnieuw zoeken' : 'Zoek flessen met Claude'}</button>` : '';
+      return `<div><b class="w">${esc(w)}</b>${found}${info}${btn}<a href="${eigenUrl(m, g)}" target="_blank" rel="noopener" class="zelf">Zoek zelf ${esc(g.naam)} bij ${esc(w)}</a></div>`;
+    }
+    const l = (g.koop || {})[w];
+    return `<div><b class="w">${w}</b>${l && l.length ? l.map(x => `<a href="${x.u}" target="_blank" rel="noopener">${x.n} <span>€ ${x.p}</span></a>`).join('') : `<span class="none">Geen fles van deze druif gevonden. <a href="${zoekUrl(w, g)}" target="_blank" rel="noopener" style="display:inline;color:inherit">Zoek zelf bij ${w}</a></span>`}</div>`;
+  }).join('')}</div>`;
+}
+function renderShops() {
+  const cur = S.shop || 'Alle';
+  $('dr-shops').innerHTML = ['Alle', ...allShops()].map(w => `<button type="button" data-shop="${esc(w)}" class="${cur === w ? 'on' : ''}" aria-pressed="${cur === w}" style="border-radius:12px">${w === 'Alle' ? 'Alle winkels' : esc(w)}</button>`).join('');
+  $('zw-list').innerHTML = MY.map((m, i) => `<li><span>${esc(m.n)}${m.d ? ` <small style="color:var(--mut)">${esc(m.d)}</small>` : ''}</span><button type="button" data-del="${i}" aria-label="Verwijder ${esc(m.n)}">Verwijder</button></li>`).join('');
+}
+function kaartUrl() {
+  const g = $('zw-gem').value.trim();
+  return 'https://www.google.com/maps/search/' + encodeURIComponent('wijnhandel ' + (g || 'in de buurt'));
+}
+$('zw-gem').addEventListener('input', () => { $('zw-kaart').href = kaartUrl(); });
+$('zw-kaart').href = kaartUrl();
+$('zw-kaart').addEventListener('click', () => { $('zw-kaart').href = kaartUrl(); });
+$('zw-add').onclick = () => {
+  const n = $('zw-naam').value.trim().slice(0, 40);
+  const w = $('zw-web').value.trim();
+  if (!n) { $('zw-msg').textContent = 'Vul eerst de naam van de winkel in.'; $('zw-naam').focus(); return; }
+  if (allShops().some(x => x.toLowerCase() === n.toLowerCase()) || n.toLowerCase() === 'alle') { $('zw-msg').textContent = 'Die winkel staat er al.'; return; }
+  const d = w ? domein(w) : '';
+  if (w && !d) { $('zw-msg').textContent = 'Dat webadres klopt niet. Laat het leeg of probeer opnieuw.'; return; }
+  MY.push({n, d}); saveMY();
+  $('zw-naam').value = ''; $('zw-web').value = '';
+  $('zw-msg').textContent = n + ' is toegevoegd.';
+  renderDruiven();
+};
+$('zw-list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-del]'); if (!b) return;
+  const m = MY.splice(+b.dataset.del, 1)[0]; saveMY();
+  if (m) { Object.keys(FOUND).forEach(k => { if (k.startsWith(m.n + '|')) delete FOUND[k]; }); saveFOUND(); }
+  if (m && S.shop === m.n) { S.shop = 'Alle'; save(); }
+  $('zw-msg').textContent = m ? m.n + ' is verwijderd.' : '';
+  renderDruiven();
+});
+$('dr-shops').addEventListener('click', e => { const b = e.target.closest('button[data-shop]'); if (!b) return; S.shop = b.dataset.shop; S.hl = ''; renderDruiven(); save(); });
+$('dr-rood').onclick = () => { S.drK = 'rood'; S.hl = ''; renderDruiven(); save(); };
+$('dr-wit').onclick = () => { S.drK = 'wit'; S.hl = ''; renderDruiven(); save(); };
+addEventListener('claude:export', e => e.detail?.setRows?.('#dr-list', ['rood', 'wit'].flatMap(k => D[k].map(g => ({Kleur: k, Druif: g.naam, Streek: g.streek, 'Bekend van': g.bekend, 'Geur en smaak': g.aroma, 'Herken hem aan': g.tip, 'Lekker bij': g.bij, Kooptips: Object.entries(g.koop || {}).map(([w, l]) => w + ': ' + l.map(x => x.n + ' € ' + x.p + ' ' + x.u).join('; ')).join(' | ')})))));
+
+/* ---------- regels ---------- */
+function renderRegels() {
+  ['leider', 'duo', 'een', 'groep'].forEach(k => { const on = S.rg === k; $('rg-' + k).classList.toggle('on', on); $('rg-' + k).setAttribute('aria-pressed', on); $('rg-p-' + k).style.display = on ? '' : 'none'; });
+}
+$('rg-leider').onclick = () => { S.rg = 'leider'; renderRegels(); save(); };
+$('rg-duo').onclick = () => { S.rg = 'duo'; renderRegels(); save(); };
+$('rg-een').onclick = () => { S.rg = 'een'; renderRegels(); save(); };
+$('rg-groep').onclick = () => { S.rg = 'groep'; renderRegels(); save(); };
+function trek(k) {
+  const g = D[k][Math.floor(Math.random() * D[k].length)];
+  $('trek-out').innerHTML = `Jouw geheime druif: <b>${g.naam}</b>${g.bekend ? ` (bv. ${g.bekend})` : ''}. <button class="btn ghost" type="button" id="trek-weg" style="margin-left:6px;min-height:40px">Verberg</button>`;
+  $('trek-weg').onclick = () => { $('trek-out').textContent = 'Verborgen. Geef de telefoon door.'; };
+}
+$('trek-rood').onclick = () => trek('rood');
+$('trek-wit').onclick = () => trek('wit');
+
+/* voorbeeld */
+{
+  const z = BASE.zt.wit, names = BASE.names.wit;
+  const tot = names.map((_, i) => Object.entries(z).filter(([q, v]) => v[i].split(',').map(p => p.trim().replace('*', '')).includes(EX[q])).length);
+  const best = tot.indexOf(Math.max(...tot));
+  $('ex-ans').innerHTML = Object.entries(EX).map(([q, a]) => `${q} ${QNAME[q].toLowerCase()}: <b>${a.toLowerCase()}</b>`).join(' · ');
+  $('ex').innerHTML = `<thead><tr><th>Wijn A</th>${names.map((n, i) => `<th class="${i === best ? 'best' : ''}"><b>${i + 1}</b>${n}</th>`).join('')}</tr></thead>
+<tbody>${Object.entries(z).map(([q, v]) => `<tr><td><b style="color:var(--wit)">${q}</b> ${QNAME[q]}</td>${v.map((c, i) => {
+    const hit = c.split(',').map(p => p.trim().replace('*', '')).includes(EX[q]);
+    return `<td class="${i === best ? 'best' : ''}">${hit ? `<span class="c">${c}</span>` : c}</td>`;
+  }).join('')}</tr>`).join('')}</tbody>
+<tfoot><tr><td>Aantal cirkels</td>${tot.map((t, i) => `<td class="${i === best ? 'best' : ''}" style="${i === best ? 'color:var(--wit)' : ''}">${t}</td>`).join('')}</tr></tfoot>`;
+}
+
+
+/* ---------- scoreblad ---------- */
+const OPTW = {1: ['Licht', 'Middel', 'Diep'], 2: ['Paars', 'Robijn', 'Baksteen'], 3: ['Groenig', 'Strogeel', 'Goudgeel'], 4: ['Dun', 'Gewoon', 'Dik'], 5: ['Rood fruit', 'Zwart fruit', 'Pruim'], 6: ['Citrus', 'Perzik', 'Tropisch'], 7: ['Groen', 'Bloemen', 'Kruiden'], 8: ['Veel', 'Beetje', 'Geen'], 9: ['Droog', 'Tikje zoet', 'Zoet'], 10: ['Weinig', 'Middel', 'Veel'], 11: ['Amper', 'Zacht', 'Stevig'], 12: ['Licht', 'Middel', 'Vol'], 13: ['Amper', 'Beetje', 'Warm']};
+const QTXT = Object.fromEntries(D.q.map(q => [q.n, q.vraag]));
+let SC = {};
+try { SC = JSON.parse(localStorage.getItem('blindgeproefd-score') || '{}') || {}; } catch (e) {}
+SC = Object.assign({naam: '', k: 'rood', w: 'A', rood: {A: {}, B: {}, dec: {}}, wit: {A: {}, B: {}, dec: {}}}, SC, window.claude?.hot?.data?.SC || {});
+function saveSC() { try { localStorage.setItem('blindgeproefd-score', JSON.stringify(SC)); } catch (e) {} }
+const parts = v => v.split(',').map(p => p.trim().replace('*', ''));
+function counts(k, w) {
+  const z = D.zt[k], ans = SC[k][w];
+  return D.names[k].map((_, i) => Object.entries(z).filter(([q, v]) => ans[q] && parts(v[i]).includes(ans[q])).length);
+}
+function renderScore() {
+  const k = SC.k, w = SC.w, z = D.zt[k], names = D.names[k], col = k === 'rood' ? 'var(--rood)' : 'var(--wit)';
+  seg('sc-rood', 'sc-wit', k === 'rood' ? 0 : 1);
+  seg('sc-A', 'sc-B', w === 'A' ? 0 : 1);
+  if (document.activeElement !== $('sc-name')) $('sc-name').value = SC.naam;
+  const ans = SC[k][w];
+  $('sc-rows').innerHTML = Object.keys(z).map(q => `<div class="qrow"><div class="t"><b>${q}</b>${QTXT[q]}</div><div class="ch">${OPTW[q].map(o => `<button type="button" data-q="${q}" data-o="${o}" class="${ans[q] === o ? 'on' : ''}" aria-pressed="${ans[q] === o}">${o}</button>`).join('')}</div></div>`).join('');
+  const c = counts(k, w), mx = Math.max(...c), n = Object.keys(ans).length;
+  $('sc-tally-h').textContent = `Telling wijn ${w} (${n} van ${Object.keys(z).length} vragen)`;
+  $('sc-tally').innerHTML = names.map((nm, i) => `<div class="${c[i] === mx && mx > 0 ? 'hi' : ''}"><span>${i + 1} ${nm}</span><i style="width:${mx ? Math.max(4, c[i] / Object.keys(z).length * 100) : 4}%;${c[i] === mx && mx > 0 ? 'background:' + col : ''}"></i><span>${c[i]}</span></div>`).join('');
+  $('sc-table').innerHTML = `<thead><tr><th>Wijn ${w}</th>${names.map((nm, i) => `<th><b style="color:${col}">${i + 1}</b>${nm}</th>`).join('')}</tr></thead>
+<tbody>${Object.entries(z).map(([q, v]) => `<tr><td><b style="color:${col}">${q}</b> ${QNAME[q]}</td>${v.map(cell => ans[q] && parts(cell).includes(ans[q]) ? `<td><span class="c" style="border-color:${col}">${cell}</span></td>` : `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+<tfoot><tr><td>Aantal</td>${c.map(x => `<td>${x}</td>`).join('')}</tr></tfoot>`;
+  const best = (ww) => { const cc = counts(k, ww), m = Math.max(...cc); return m > 0 ? names.filter((_, i) => cc[i] === m).join(' of ') : ''; };
+  const bA = best('A'), bB = best('B');
+  $('sc-res').innerHTML = (bA || bB) ? `<div class="res2" style="background:${k === 'rood' ? '#7a1f33' : '#7a5c0e'}"><span style="font-weight:600;color:#f3dfe3">Beste gok volgens de telling</span>${bA ? `<h3>A: ${bA}</h3>` : ''}${bB ? `<h3>B: ${bB}</h3>` : ''}<p style="margin:4px 0 0">Controleer met de beslisboom en lees bij twijfel "Herken hem aan" bij Druiven.</p></div>` : '';
+  const dec = SC[k].dec;
+  const opts = sel => `<option value="">Kies een druif</option>` + D[k].map(g => `<option ${sel === g.naam ? 'selected' : ''}>${g.naam}</option>`).join('');
+  if (!$('sc-dec').contains(document.activeElement)) $('sc-dec').innerHTML = ['A', 'B'].map(x => `
+<label class="full">Wijn ${x} is<select id="sc-g${x}" data-f="g${x}">${opts(dec['g' + x])}</select></label>
+<label>Streek wijn ${x}<input id="sc-s${x}" data-f="s${x}" type="text" autocomplete="off" value="${(dec['s' + x] || '').replace(/"/g, '&quot;')}"></label>
+<label>Alcohol wijn ${x} (%)<input id="sc-a${x}" data-f="a${x}" type="text" inputmode="decimal" autocomplete="off" value="${(dec['a' + x] || '').replace(/"/g, '&quot;')}"></label>`).join('');
+  renderReal();
+}
+$('sc-rows').addEventListener('click', e => {
+  const b = e.target.closest('button[data-q]'); if (!b) return;
+  const a = SC[SC.k][SC.w];
+  if (a[b.dataset.q] === b.dataset.o) delete a[b.dataset.q]; else a[b.dataset.q] = b.dataset.o;
+  saveSC(); renderScore();
+});
+$('sc-dec').addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; SC[SC.k].dec[f] = e.target.value; saveSC(); });
+$('sc-dec').addEventListener('change', e => { const f = e.target.dataset.f; if (!f) return; SC[SC.k].dec[f] = e.target.value; saveSC(); renderReal(); });
+$('sc-name').addEventListener('input', e => { SC.naam = e.target.value; saveSC(); });
+$('sc-rood').onclick = () => { SC.k = 'rood'; saveSC(); renderScore(); };
+$('sc-wit').onclick = () => { SC.k = 'wit'; saveSC(); renderScore(); };
+$('sc-A').onclick = () => { SC.w = 'A'; saveSC(); renderScore(); window.scrollTo(0, 0); };
+$('sc-B').onclick = () => { SC.w = 'B'; saveSC(); renderScore(); window.scrollTo(0, 0); };
+$('sc-clear').onclick = () => { $('sc-clear-ask').style.display = 'inline-flex'; };
+$('sc-clear-no').onclick = () => { $('sc-clear-ask').style.display = 'none'; };
+$('sc-clear-yes').onclick = () => { SC[SC.k] = {A: {}, B: {}, dec: {}, real: {}}; saveSC(); $('sc-clear-ask').style.display = 'none'; renderScore(); };
+
+
+/* ---------- onthulling en punten (speler) ---------- */
+const esc = v => String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+function renderReal() {
+  const k = SC.k, r = SC[k].real || (SC[k].real = {});
+  const opts = sel => `<option value="">Nog niet onthuld</option>` + D[k].map(g => `<option ${sel === g.naam ? 'selected' : ''}>${g.naam}</option>`).join('');
+  if (!$('sc-real').contains(document.activeElement)) $('sc-real').innerHTML = ['A', 'B'].map(x => `
+<label class="full">Wijn ${x} was echt<select id="sc-r${x}" data-r="g${x}">${opts(r['g' + x])}</select></label>
+<label style="flex-direction:row;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="sc-rs${x}" data-r="s${x}" ${r['s' + x] ? 'checked' : ''} style="width:22px;height:22px;min-height:0">Streek ${x} juist</label>
+<label style="flex-direction:row;align-items:center;gap:8px;min-height:44px"><input type="checkbox" id="sc-ra${x}" data-r="a${x}" ${r['a' + x] ? 'checked' : ''} style="width:22px;height:22px;min-height:0">Alcohol ${x} op 0,5 %</label>`).join('');
+  const dec = SC[k].dec;
+  let pts = 0, lines = [];
+  for (const x of ['A', 'B']) {
+    const y = x === 'A' ? 'B' : 'A', mine = dec['g' + x], real = r['g' + x];
+    if (!real || !mine) continue;
+    if (mine === real) { pts += 3; lines.push(`Wijn ${x}: juiste druif, +3`); }
+    else if (mine === r['g' + y]) { pts += 1; lines.push(`Wijn ${x}: juiste druif bij de andere wijn, +1`); }
+    else lines.push(`Wijn ${x}: niet juist, 0`);
+    if (r['s' + x]) { pts += 1; lines.push(`Streek ${x} juist, +1`); }
+    if (r['a' + x]) { pts += 1; lines.push(`Alcohol ${x} juist, +1`); }
+  }
+  shareState(k, pts, lines.length ? [['A', dec.gA, r.gA], ['B', dec.gB, r.gB]] : null);
+  $('sc-pts').innerHTML = lines.length ? `${lines.join('<br>')}<br><b style="font-size:20px">Punten deze ronde: ${pts}</b>` : 'Kies bij "Mijn besluit" je gok en hierboven de echte druif, dan verschijnen je punten.';
+}
+$('sc-real').addEventListener('change', e => {
+  const f = e.target.dataset.r; if (!f) return;
+  const r = SC[SC.k].real || (SC[SC.k].real = {});
+  r[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  const dec = SC[SC.k].dec;
+  if (!SC[SC.k].tel && ((r.gA && dec.gA) || (r.gB && dec.gB))) { SC[SC.k].tel = true; saveSC(); telRonde(); }
+  if (r.gA && r.gB && dec.gA === r.gA && dec.gB === r.gB) badge('neus');
+  if (r.gA && r.gB && dec.gA === r.gA && dec.gB === r.gB && r.sA && r.sB && r.aA && r.aB) badge('perfect');
+  saveSC(); renderReal();
+});
+
+/* ---------- favorieten ---------- */
+const FV = {list: [], k: 'alle', sort: 'nieuw', cur: null, foto: null};
+let IDB = null;
+function idb() {
+  if (IDB) return IDB;
+  IDB = new Promise((res, rej) => {
+    try {
+      const q = indexedDB.open('blindgeproefd', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('wijnen', {keyPath: 'id'});
+      q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+    } catch (e) { rej(e); }
+  });
+  return IDB;
+}
+async function idbAll() { const db = await idb(); return new Promise((res, rej) => { const q = db.transaction('wijnen').objectStore('wijnen').getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); }
+async function idbPut(o) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('wijnen', 'readwrite'); t.objectStore('wijnen').put(o); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+async function idbDel(id) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('wijnen', 'readwrite'); t.objectStore('wijnen').delete(id); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+async function favLoad() { try { FV.list = await idbAll(); } catch (e) { FV.list = []; FV.err = true; } renderFav(); }
+const ALLG = [...D.rood, ...D.wit].map(g => g.naam);
+$('f-druiven').innerHTML = ALLG.map(n => `<option value="${esc(n)}">`).join('');
+const sterren = n => n ? '★'.repeat(n) + '<span style="color:var(--line)">' + '★'.repeat(5 - n) + '</span>' : '<span style="color:var(--mut);font-size:14px;letter-spacing:0">nog geen score</span>';
+function renderFav() {
+  document.querySelectorAll('[data-fk]').forEach(b => { const on = b.dataset.fk === FV.k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  let l = FV.list.filter(w => FV.k === 'alle' || w.kleur === FV.k);
+  l.sort(FV.sort === 'score' ? (a, b) => (b.st || 0) - (a.st || 0) || b.t - a.t : FV.sort === 'naam' ? (a, b) => (a.naam || '').localeCompare(b.naam || '', 'nl') : (a, b) => b.t - a.t);
+  $('fv-list').innerHTML = FV.err ? '<p class="fv-empty">Deze browser laat niet toe om favorieten te bewaren.</p>'
+    : l.length ? l.map(w => `<button type="button" class="fv-c" data-id="${esc(w.id)}">${w.foto ? `<img src="${esc(w.foto)}" alt="">` : '<span class="fv-ph">geen foto</span>'}<span><h3>${esc(w.naam || 'Wijn zonder naam')}</h3><span class="stars" aria-label="${w.st || 0} op 5 sterren">${sterren(w.st || 0)}</span><span class="m" style="display:block">${esc([w.druif, w.streek, w.jaar].filter(Boolean).join(' · '))}</span><span class="m" style="display:block">${esc([w.winkel, w.prijs ? '€ ' + w.prijs : ''].filter(Boolean).join(' · '))}</span>${w.noot || w.smaak ? `<span class="r">${esc(w.noot || w.smaak)}</span>` : ''}</span></button>`).join('')
+    : `<p class="fv-empty">${FV.list.length ? 'Geen wijnen met deze kleur.' : 'Nog geen favorieten. Fotografeer het etiket van een wijn die je lekker vindt.'}</p>`;
+}
+document.querySelectorAll('[data-fk]').forEach(b => b.onclick = () => { FV.k = b.dataset.fk; renderFav(); });
+$('fv-sort').onchange = e => { FV.sort = e.target.value; renderFav(); };
+const FF = ['naam', 'kleur', 'druif', 'streek', 'jaar', 'winkel', 'prijs', 'geur', 'smaak', 'bij', 'weer', 'dat', 'noot'];
+function favInfo() {
+  const n = $('f-druif').value.trim().toLowerCase();
+  const g = [...D.rood, ...D.wit].find(x => x.naam.toLowerCase() === n || x.naam.toLowerCase().split(' / ').includes(n));
+  $('fv-info').hidden = !g;
+  if (g) { const k = D.rood.includes(g) ? 'rood' : 'wit'; $('fv-info').innerHTML = `<b>${esc(g.naam)}</b>: ${esc(g.aroma)}. <br><b>Lekker bij:</b> ${esc(g.bij)}. <a href="#druiven" data-dk="${k}" data-dg="${esc(g.naam)}">Meer over deze druif</a>`; }
+}
+$('fv-info').addEventListener('click', e => { const a = e.target.closest('a[data-dg]'); if (!a) return; S.drK = a.dataset.dk; S.hl = slug(a.dataset.dg); save(); renderDruiven(); });
+$('f-druif').addEventListener('input', favInfo);
+function favStars(n) { FV.cur.st = n; $('f-st').innerHTML = [1, 2, 3, 4, 5].map(i => `<button type="button" data-st="${i}" class="${i <= n ? 'on' : ''}" aria-label="${i} ster${i > 1 ? 'ren' : ''}" aria-pressed="${i === n}">★</button>`).join(''); }
+$('f-st').addEventListener('click', e => { const b = e.target.closest('button[data-st]'); if (b) favStars(+b.dataset.st === FV.cur.st ? 0 : +b.dataset.st); });
+function favKnoppen() {
+  const n = $('f-naam').value.trim();
+  $('fv-google').hidden = !n;
+  if (n) $('fv-google').href = 'https://www.google.com/search?q=' + encodeURIComponent(n + (/wijn|wine|vin|vino/i.test(n) ? '' : ' wijn'));
+  $('fv-lens').hidden = !(window.Android && window.Android.lens && FV.foto);
+}
+$('f-naam').addEventListener('input', favKnoppen);
+$('fv-lens').onclick = () => { if (window.Android && FV.foto) window.Android.lens(FV.foto); };
+function favOpen(w) {
+  FV.cur = Object.assign({id: 'w' + Date.now() + Math.random().toString(36).slice(2, 6), t: Date.now(), kleur: 'rood', st: 0, dat: new Date().toISOString().slice(0, 10)}, w || {});
+  FV.foto = FV.cur.foto || null;
+  for (const f of FF) $('f-' + f).value = FV.cur[f] || '';
+  $('f-kleur').value = FV.cur.kleur || 'rood';
+  favStars(FV.cur.st || 0); favInfo();
+  $('fv-pic').hidden = !FV.foto; if (FV.foto) $('fv-pic').src = FV.foto;
+  $('fv-cam2-l').textContent = FV.foto ? 'Andere foto' : 'Foto van het etiket';
+  $('fv-title').textContent = FV.list.some(x => x.id === FV.cur.id) ? 'Wijn aanpassen' : 'Nieuwe wijn';
+  $('fv-del').hidden = !FV.list.some(x => x.id === FV.cur.id);
+  $('fv-del-ask').style.display = 'none'; $('fv-read-msg').textContent = ''; $('fv-save-msg').textContent = '';
+  favKnoppen();
+  $('fv-main').hidden = true; $('fv-edit').hidden = false; window.scrollTo(0, 0);
+}
+function favClose() { $('fv-edit').hidden = true; $('fv-main').hidden = false; FV.cur = null; FV.foto = null; renderFav(); }
+async function verklein(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const sc = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.78);
+  } finally { URL.revokeObjectURL(url); }
+}
+async function fotoIn(file, nieuw) {
+  if (!file) return;
+  try {
+    const d = await verklein(file);
+    if (nieuw) favOpen({foto: d}); else { FV.foto = d; $('fv-pic').src = d; $('fv-pic').hidden = false; $('fv-cam2-l').textContent = 'Andere foto'; }
+    FV.cur.foto = d; favKnoppen();
+  } catch (e) { if (nieuw) favOpen({}); $('fv-read-msg').textContent = 'Deze foto kon niet geladen worden. Probeer een andere.'; }
+}
+$('fv-cam').onchange = e => { fotoIn(e.target.files[0], true); e.target.value = ''; };
+$('fv-cam2').onchange = e => { fotoIn(e.target.files[0], false); e.target.value = ''; };
+$('fv-new').onclick = () => favOpen({});
+$('fv-list').addEventListener('click', e => { const b = e.target.closest('.fv-c'); if (!b) return; const w = FV.list.find(x => x.id === b.dataset.id); if (w) favOpen(w); });
+$('fv-cancel').onclick = favClose;
+$('fv-del').onclick = () => { $('fv-del-ask').style.display = 'inline-flex'; };
+$('fv-del-no').onclick = () => { $('fv-del-ask').style.display = 'none'; };
+$('fv-del-yes').onclick = async () => { try { await idbDel(FV.cur.id); } catch (e) {} FV.list = FV.list.filter(x => x.id !== FV.cur.id); favClose(); };
+$('fv-edit').addEventListener('submit', async e => {
+  e.preventDefault();
+  const w = FV.cur; for (const f of FF) w[f] = $('f-' + f).value.trim(); w.kleur = $('f-kleur').value; w.foto = FV.foto; w.t = w.t || Date.now();
+  if (!w.naam && !w.foto) { $('fv-save-msg').textContent = 'Geef de wijn een naam of neem een foto.'; return; }
+  try { await idbPut(w); } catch (err) { $('fv-save-msg').textContent = 'Bewaren lukte niet. Misschien is het geheugen van de browser vol.'; return; }
+  FV.list = FV.list.filter(x => x.id !== w.id).concat([w]); favClose();
+});
+function favVanSpel(naam, kleur) { location.hash = 'fav'; favOpen({druif: naam, kleur, noot: 'Geproefd tijdens Blind geproefd.'}); }
+favLoad();
+
+/* ---------- score delen ---------- */
+const APP_URL = 'https://blindgeproefd.github.io/';
+const SH = {};
+function shareState(k, pts, rows) {
+  const box = $('sc-share');
+  if (!rows) { box.hidden = true; return; }
+  const juist = rows.filter(r => r[1] && r[2] && r[1] === r[2]).length, tot = rows.filter(r => r[2]).length;
+  Object.assign(SH, {k, pts, juist, tot, naam: (SC.naam || '').trim()});
+  SH.text = `🍷 Ik speelde Blind geproefd: ${pts} punt${pts === 1 ? '' : 'en'}${tot ? ` en ${juist} van de ${tot} druiven juist geraden` : ''}! Proef jij beter, zonder etiket? Speel mee (18+):`;
+  $('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(SH.text + ' ' + APP_URL);
+  $('sh-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(APP_URL);
+  $('sh-favs').innerHTML = rows.filter(r => r[2]).map(r => `<button class="btn ghost" type="button" data-fvg="${esc(r[2])}">Lekker? Bewaar wijn ${r[0]} bij favorieten</button>`).join('');
+  box.hidden = false;
+}
+$('sh-favs').addEventListener('click', e => { const b = e.target.closest('button[data-fvg]'); if (b) favVanSpel(b.dataset.fvg, SH.k); });
+async function scoreBeeld() {
+  try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const x = c.getContext('2d');
+  x.fillStyle = '#6e1a2f'; x.fillRect(0, 0, 1080, 1080);
+  x.fillStyle = '#4d1020'; x.fillRect(0, 900, 1080, 180);
+  x.textAlign = 'center'; x.fillStyle = '#f3dfe3';
+  x.font = '64px "DM Serif Display", Georgia, serif'; x.fillText('Blind geproefd', 540, 170);
+  x.font = '600 40px Inter, Arial, sans-serif'; x.fillText(SH.naam ? SH.naam + ' scoorde' : 'Mijn score', 540, 330);
+  x.fillStyle = '#fff'; x.font = '260px "DM Serif Display", Georgia, serif'; x.fillText(String(SH.pts), 540, 590);
+  x.fillStyle = '#f3dfe3'; x.font = '600 44px Inter, Arial, sans-serif'; x.fillText(SH.pts === 1 ? 'punt' : 'punten', 540, 660);
+  if (SH.tot) { x.font = '40px Inter, Arial, sans-serif'; x.fillText(`${SH.juist} van de ${SH.tot} druiven juist geraden`, 540, 740); }
+  x.font = '600 40px Inter, Arial, sans-serif'; x.fillText('Proef jij beter, zonder etiket?', 540, 840);
+  x.fillStyle = '#fff'; x.font = '700 32px Inter, Arial, sans-serif'; x.fillText('Alcohol schaadt de gezondheid · 18+', 540, 1000);
+  return new Promise(res => c.toBlob(res, 'image/png'));
+}
+$('sh-go').onclick = async () => {
+  $('sh-msg').textContent = '';
+  let blob = null; try { blob = await scoreBeeld(); } catch (e) {}
+  const file = blob ? new File([blob], 'Blind geproefd score.png', {type: 'image/png'}) : null;
+  try {
+    if (file && navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text: SH.text + ' ' + APP_URL}); return; }
+    if (navigator.share) { await navigator.share({title: 'Blind geproefd', text: SH.text, url: APP_URL}); if (blob) toonBeeld(blob); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (blob) toonBeeld(blob);
+  $('sh-msg').textContent = 'Delen via je telefoon lukt hier niet. Gebruik WhatsApp, Facebook of kopieer de tekst.';
+};
+window.__bg = {scoreBeeld: () => scoreBeeld(), sh: SH, appUrl: APP_URL};
+function toonBeeld(blob) { const u = URL.createObjectURL(blob); $('sh-img').src = u; $('sh-img-w').hidden = false; }
+$('sh-copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(SH.text + ' ' + APP_URL); $('sh-msg').textContent = 'De tekst is gekopieerd. Plak hem in je bericht.'; }
+  catch (e) { $('sh-msg').textContent = SH.text + ' ' + APP_URL; }
+};
+
+/* ---------- groepsspel ---------- */
+const GRAPES = [...BASE.rood.map(g => g.naam), ...BASE.wit.map(g => g.naam), 'Blend / andere druif', ...EXTALL.map(g => g.naam)];
+const BLEND = BASE.rood.length + BASE.wit.length;
+let GP = {naam: '', n: 4, mine: 1, d: -1, w: '', g: {}, s: {}, codes: ''};
+try { Object.assign(GP, JSON.parse(localStorage.getItem('blindgeproefd-groep') || '{}') || {}); } catch (e) {}
+function saveGP() { try { localStorage.setItem('blindgeproefd-groep', JSON.stringify(GP)); } catch (e) {} }
+const grOpt = (g, sel) => { const k = GRAPES.indexOf(g.naam); return `<option value="${k}"${sel === k ? ' selected' : ''}>${esc(g.naam)}</option>`; };
+const grOpts = (sel, leeg) => `<option value="-1">${leeg}</option><optgroup label="Rood">${D.rood.map(g => grOpt(g, sel)).join('')}</optgroup><optgroup label="Wit">${D.wit.map(g => grOpt(g, sel)).join('')}</optgroup><option value="${BLEND}"${sel === BLEND ? ' selected' : ''}>Blend / andere druif</option>`;
+function renderGroep() {
+  $('gp-naam').value = GP.naam;
+  $('gp-n').innerHTML = Array.from({length: 11}, (_, i) => i + 2).map(n => `<option${n === GP.n ? ' selected' : ''}>${n}</option>`).join('');
+  if (GP.mine > GP.n) GP.mine = GP.n;
+  $('gp-mine').innerHTML = Array.from({length: GP.n}, (_, i) => i + 1).map(n => `<option${n === GP.mine ? ' selected' : ''}>${n}</option>`).join('');
+  $('gp-druif').innerHTML = grOpts(GP.d, 'Kies de druif');
+  $('gp-wijn').value = GP.w;
+  $('gp-in').value = GP.codes || '';
+  renderFlessen(); gpShare();
+}
+function renderFlessen() {
+  $('gp-flessen').innerHTML = Array.from({length: GP.n}, (_, i) => i + 1).map(k => k === GP.mine
+    ? `<div class="gp-fles"><h3>Fles ${k}</h3><p class="gp-own">Dit is jouw fles: die sla je over.</p></div>`
+    : `<div class="gp-fles" data-k="${k}"><h3>Fles ${k}</h3><label>Mijn gok<select data-gk="${k}">${grOpts(GP.g[k] ?? -1, 'Weet ik nog niet')}</select></label><div><span style="font-size:14px;font-weight:600">Punten op 10</span><div class="pt10" role="group" aria-label="Punten voor fles ${k}">${Array.from({length: 10}, (_, i) => i + 1).map(p => `<button type="button" data-sk="${k}" data-p="${p}" class="${GP.s[k] === p ? 'on' : ''}" aria-pressed="${GP.s[k] === p}">${p}</button>`).join('')}</div></div></div>`).join('');
+}
+$('gp-naam').addEventListener('input', e => { GP.naam = e.target.value.trim(); saveGP(); gpShare(); });
+$('gp-n').onchange = e => { GP.n = +e.target.value; saveGP(); renderGroep(); };
+$('gp-mine').onchange = e => { GP.mine = +e.target.value; delete GP.g[GP.mine]; delete GP.s[GP.mine]; saveGP(); renderFlessen(); gpShare(); };
+$('gp-druif').onchange = e => { GP.d = +e.target.value; saveGP(); gpShare(); };
+$('gp-wijn').addEventListener('input', e => { GP.w = e.target.value.trim(); saveGP(); gpShare(); });
+$('gp-flessen').addEventListener('change', e => { const t = e.target.closest('select[data-gk]'); if (!t) return; const v = +t.value; if (v < 0) delete GP.g[t.dataset.gk]; else GP.g[t.dataset.gk] = v; saveGP(); gpShare(); });
+$('gp-flessen').addEventListener('click', e => { const b = e.target.closest('button[data-sk]'); if (!b) return; const k = b.dataset.sk, p = +b.dataset.p; if (GP.s[k] === p) delete GP.s[k]; else GP.s[k] = p; saveGP(); renderFlessen(); gpShare(); });
+function b64e(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function b64d(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
+function myCode() {
+  const g = [], sc = [];
+  for (let k = 1; k <= GP.n; k++) { g.push(GP.g[k] ?? -1); sc.push(GP.s[k] || 0); }
+  return 'BG1-' + b64e(JSON.stringify({n: GP.naam || 'Speler', b: GP.n, m: GP.mine, d: GP.d, w: GP.w, g, s: sc}));
+}
+function gpShare() {
+  const code = myCode();
+  const text = `Mijn scores voor Blind geproefd (groepsspel). Plak deze code in de app bij Uitslag: ${code}`;
+  $('gp-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  $('gp-wa').dataset.text = text;
+  const todo = [];
+  if (!GP.naam) todo.push('je naam');
+  if (GP.d < 0) todo.push('de druif van je eigen fles');
+  const missing = Array.from({length: GP.n}, (_, i) => i + 1).filter(k => k !== GP.mine && !GP.s[k]);
+  if (missing.length) todo.push('punten voor fles ' + missing.join(', '));
+  $('gp-share-msg').textContent = todo.length ? 'Nog niet ingevuld: ' + todo.join('; ') + '. Je kunt al delen, maar dan telt dat niet mee.' : 'Alles is ingevuld. Deel je code in de groep.';
+}
+$('gp-wa').addEventListener('click', e => { if (window.Android && window.Android.shareText) { e.preventDefault(); window.Android.shareText($('gp-wa').dataset.text); } });
+$('gp-copy').onclick = async () => {
+  const text = $('gp-wa').dataset.text;
+  try { if (window.Android && window.Android.copy) window.Android.copy(text); else await navigator.clipboard.writeText(text); $('gp-share-msg').textContent = 'Je code is gekopieerd. Plak hem in de WhatsApp-groep.'; }
+  catch (e) { $('gp-share-msg').textContent = text; }
+};
+function leesCodes(txt) {
+  const out = {};
+  for (const m of txt.matchAll(/BG1-([A-Za-z0-9_-]{10,})/g)) {
+    try {
+      const o = JSON.parse(b64d(m[1]));
+      if (!o || typeof o !== 'object' || !Array.isArray(o.g) || !Array.isArray(o.s)) continue;
+      const naam = String(o.n || 'Speler').slice(0, 24);
+      out[naam.toLowerCase()] = {naam, b: Math.min(12, Math.max(2, +o.b || 2)), m: +o.m || 0, d: Number.isInteger(o.d) ? o.d : -1, w: String(o.w || '').slice(0, 60), g: o.g.slice(0, 12).map(Number), s: o.s.slice(0, 12).map(x => Math.min(10, Math.max(0, +x || 0)))};
+    } catch (e) {}
+  }
+  return out;
+}
+function maakUitslag() {
+  GP.codes = $('gp-in').value; saveGP();
+  const spelers = leesCodes(GP.codes);
+  const ik = leesCodes(myCode());
+  Object.assign(spelers, ik);
+  const lijst = Object.values(spelers);
+  if (lijst.length < 2) { $('gp-res-msg').textContent = lijst.length ? 'Ik vond alleen jouw eigen scores. Plak de codes van de anderen.' : 'Geen codes gevonden.'; $('gp-res').innerHTML = ''; return; }
+  const n = Math.max(...lijst.map(p => p.b));
+  const eigenaar = {};
+  lijst.forEach(p => { if (p.m >= 1 && p.m <= n) eigenaar[p.m] = p; });
+  const flessen = Array.from({length: n}, (_, i) => i + 1).map(k => {
+    const pts = lijst.filter(p => p.m !== k && p.s[k - 1] > 0).map(p => p.s[k - 1]);
+    const o = eigenaar[k];
+    return {k, gem: pts.length ? pts.reduce((a, b) => a + b, 0) / pts.length : 0, stemmen: pts.length, door: o ? o.naam : '?', druif: o && o.d >= 0 ? GRAPES[o.d] || '?' : 'onbekend', wijn: o ? o.w : ''};
+  }).sort((a, b) => b.gem - a.gem || b.stemmen - a.stemmen);
+  const proevers = lijst.map(p => {
+    let juist = 0, kans = 0;
+    for (let k = 1; k <= n; k++) {
+      const o = eigenaar[k];
+      if (k === p.m || !o || o.d < 0 || o.d === BLEND) continue;
+      kans++;
+      if (p.g[k - 1] === o.d) juist++;
+    }
+    return {naam: p.naam, juist, kans};
+  }).sort((a, b) => b.juist - a.juist || a.naam.localeCompare(b.naam, 'nl'));
+  const fmt = x => x.toFixed(1).replace('.', ',');
+  const geenEig = Array.from({length: n}, (_, i) => i + 1).filter(k => !eigenaar[k]);
+  $('gp-res-msg').textContent = `Scores van ${lijst.length} spelers: ${lijst.map(p => p.naam).join(', ')}.` + (geenEig.length ? ` Van fles ${geenEig.join(', ')} ontbreekt de code van wie ze meebracht.` : '');
+  if (!GP.tel) { GP.tel = true; saveGP(); telRonde(); badge('groep'); }
+  $('gp-res').innerHTML = `<h3 style="font-size:22px;color:var(--rood);margin:10px 0 4px">Beste van de test</h3>
+<table class="gp-rank"><thead><tr><th></th><th>Wijn</th><th>Punten</th></tr></thead><tbody>${flessen.map((f, i) => { const r = flessen.findIndex(x => x.gem === f.gem) + 1; return `<tr class="${r === 1 && f.stemmen ? 'top1' : ''}"><td class="nr">${r}</td><td><b>Fles ${f.k}</b>: ${esc(f.druif)}${f.wijn ? `<br><span style="color:var(--mut)">${esc(f.wijn)}</span>` : ''}<br><span style="color:var(--mut);font-size:13.5px">meegebracht door ${esc(f.door)}</span></td><td><b>${f.stemmen ? fmt(f.gem) : '–'}</b><br><span style="color:var(--mut);font-size:13.5px">${f.stemmen} stem${f.stemmen === 1 ? '' : 'men'}</span></td></tr>`; }).join('')}</tbody></table>
+<h3 style="font-size:22px;color:var(--rood);margin:16px 0 4px">Beste proever</h3>
+<table class="gp-rank"><thead><tr><th></th><th>Speler</th><th>Druiven juist</th></tr></thead><tbody>${proevers.map((p, i) => { const r = proevers.findIndex(x => x.juist === p.juist) + 1; return `<tr class="${r === 1 && p.juist ? 'top1' : ''}"><td class="nr">${r}</td><td>${esc(p.naam)}</td><td><b>${p.juist}</b> van ${p.kans}</td></tr>`; }).join('')}</tbody></table>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a class="btn" id="gp-res-wa" href="#" target="_blank" rel="noopener">Deel de uitslag</a></div>
+<p class="gp-msg" style="margin-top:8px">Blends tellen mee voor de beste wijn, maar niet om te raden.</p>`;
+  const tekst = `🍷 Uitslag Blind geproefd\nBeste van de test:\n${flessen.filter(f => f.stemmen).slice(0, 3).map(f => `${flessen.findIndex(x => x.gem === f.gem) + 1}. Fles ${f.k} (${f.druif}${f.wijn ? ', ' + f.wijn : ''}) van ${f.door}: ${fmt(f.gem)}/10`).join('\n')}\nBeste proever:\n${proevers.slice(0, 3).map(p => `${proevers.findIndex(x => x.juist === p.juist) + 1}. ${p.naam}: ${p.juist} van ${p.kans} juist`).join('\n')}\nAlcohol schaadt de gezondheid.`;
+  const a = $('gp-res-wa');
+  a.href = 'https://wa.me/?text=' + encodeURIComponent(tekst);
+  a.onclick = e => { if (window.Android && window.Android.shareText) { e.preventDefault(); window.Android.shareText(tekst); } };
+}
+$('gp-go').onclick = maakUitslag;
+$('gp-reset').onclick = () => { $('gp-reset-ask').style.display = 'inline-flex'; };
+$('gp-reset-no').onclick = () => { $('gp-reset-ask').style.display = 'none'; };
+$('gp-reset-yes').onclick = () => { GP = {naam: GP.naam, n: GP.n, mine: 1, d: -1, w: '', g: {}, s: {}, codes: ''}; saveGP(); $('gp-reset-ask').style.display = 'none'; $('gp-res').innerHTML = ''; $('gp-res-msg').textContent = ''; renderGroep(); window.scrollTo(0, 0); };
+
+/* ---------- online bijwerken (Android-app) ---------- */
+const SITE = 'https://blindgeproefd.github.io/';
+function toonUpd(tekst, link) {
+  $('upd-t').textContent = tekst;
+  $('upd-a').hidden = !link; if (link) $('upd-a').href = link;
+  $('upd').hidden = false;
+  if (!link) setTimeout(() => { $('upd').hidden = true; }, 6000);
+}
+$('upd-x').onclick = () => { $('upd').hidden = true; };
+$('upd-a').addEventListener('click', e => { $('upd').hidden = true; });
+function zetKoop(k) {
+  if (!k || typeof k !== 'object' || !k.koop) return false;
+  let n = 0;
+  for (const g of [...BASE.rood, ...BASE.wit, ...EXTALL]) {
+    const nieuw = k.koop[g.naam];
+    if (nieuw && typeof nieuw === 'object') { g.koop = nieuw; n++; }
+  }
+  if (k.datum && $('koop-datum')) $('koop-datum').textContent = String(k.datum).slice(0, 40);
+  return n > 0;
+}
+(function () {
+  if (!window.BG_APK && !window.BG_WEB) return;
+  let bewaard = null;
+  try { bewaard = JSON.parse(localStorage.getItem('blindgeproefd-kooptips') || 'null'); } catch (e) {}
+  if (bewaard && zetKoop(bewaard)) renderDruiven();
+  const t = Date.now();
+  fetch(SITE + 'kooptips.json?t=' + t, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(k => {
+    if (!k || !k.koop) return;
+    const oud = bewaard ? bewaard.datum : ($('koop-datum') ? $('koop-datum').textContent : '');
+    if (zetKoop(k)) {
+      try { localStorage.setItem('blindgeproefd-kooptips', JSON.stringify(k)); } catch (e) {}
+      renderDruiven();
+      if (k.datum && k.datum !== oud) toonUpd('Nieuwe kooptips geladen (' + k.datum + ').');
+    }
+  }).catch(() => {});
+  fetch(SITE + 'versie.json?t=' + t, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(v => {
+    if (!v || !window.BG_APK || !(+v.apk > window.BG_APK)) return;
+    const url = /^https:\/\//.test(v.url || '') ? v.url : SITE + 'download/Blind%20geproefd.apk';
+    setTimeout(() => toonUpd('Er is een nieuwe versie van de app (' + String(v.versie || '').slice(0, 10) + ').', url), 2500);
+  }).catch(() => {});
+})();
+
+/* ---------- spelleider ---------- */
+let LD = {};
+try { LD = JSON.parse(localStorage.getItem('blindgeproefd-leider') || '{}') || {}; } catch (e) {}
+LD = Object.assign({k: 'rood', n: 1, st: 'edit', A: {}, B: {}, lok: []}, LD, window.claude?.hot?.data?.LD || {});
+function saveLD() { try { localStorage.setItem('blindgeproefd-leider', JSON.stringify(LD)); } catch (e) {} }
+const FIELDS = [['g', 'Druif'], ['naam', 'Naam van de wijn'], ['streek', 'Land of streek'], ['alc', 'Alcohol (%)'], ['prijs', 'Prijs'], ['noot', 'Notitie']];
+function announce() {
+  const a = LD.A.g, b = LD.B.g;
+  if (!a) return '<p style="margin:6px 0 0;color:var(--mut)">Kies eerst de druif van wijn A (en van wijn B als je met twee flessen speelt).</p>';
+  if (LD.n === 3) return `<p style="margin:6px 0 0">Expert: alle 8 ${LD.k === 'rood' ? 'rode' : 'witte'} druiven doen mee. Je hoeft niets aan te kondigen.</p>`;
+  const een = !b, nLok = een ? LD.n + 1 : (LD.n === 2 ? 2 : 0);
+  let list = een ? [a] : [a, b];
+  if (nLok) {
+    const rest = D[LD.k].map(g => g.naam).filter(n => n !== a && n !== b);
+    if (!LD.lok || LD.lok.length !== nLok || LD.lok.some(x => !rest.includes(x))) { LD.lok = rest.sort(() => Math.random() - .5).slice(0, nLok); saveLD(); }
+    list = list.concat(LD.lok);
+  }
+  list = list.slice().sort();
+  const txt = een ? `Eén fles: zeg deze ${list.length} druiven. Eén ervan is de juiste.` : (LD.n === 1 ? 'Instap: zeg welke twee druiven het zijn, niet welke welke is.' : 'Gevorderd: zeg deze vier druiven. Twee zijn lokvogels.');
+  return `<p style="margin:6px 0 0">${txt}</p><div class="ann">${list.map(n => `<span>${esc(n)}</span>`).join('')}</div>${nLok ? '<button class="btn ghost" type="button" id="ld-relok" style="margin-top:10px;min-height:40px">Andere lokvogels</button>' : ''}`;
+}
+function renderLeider() {
+  $('ld-edit').style.display = LD.st === 'edit' ? '' : 'none';
+  $('ld-locked').style.display = LD.st === 'locked' ? '' : 'none';
+  $('ld-reveal').style.display = LD.st === 'reveal' ? '' : 'none';
+  seg('ld-rood', 'ld-wit', LD.k === 'rood' ? 0 : 1);
+  ['ld-n1', 'ld-n2', 'ld-n3'].forEach((id, i) => { $(id).classList.toggle('on', LD.n === i + 1); $(id).setAttribute('aria-pressed', LD.n === i + 1); });
+  if (LD.st === 'edit' && !$('ld-forms').contains(document.activeElement)) {
+    $('ld-forms').innerHTML = ['A', 'B'].map(x => `<div class="lw"><h2>Wijn ${x}</h2><div class="dec" style="margin:0">${FIELDS.map(([f, l]) => f === 'g'
+      ? `<label class="full">${l}<select id="ld-${x}-g" data-x="${x}" data-f="g"><option value="">Kies een druif</option>${D[LD.k].map(g => `<option ${LD[x].g === g.naam ? 'selected' : ''}>${g.naam}</option>`).join('')}</select></label>`
+      : `<label class="${f === 'naam' || f === 'noot' ? 'full' : ''}">${l}<input id="ld-${x}-${f}" data-x="${x}" data-f="${f}" type="text" autocomplete="off" ${f === 'alc' || f === 'prijs' ? 'inputmode="decimal"' : ''} value="${esc(LD[x][f])}"></label>`).join('')}</div></div>`).join('');
+  }
+  $('ld-ann').innerHTML = announce();
+  $('ld-ann2').innerHTML = announce();
+  if (LD.st === 'reveal') {
+    const col = LD.k === 'rood' ? '#7a1f33' : '#7a5c0e';
+    $('ld-rv').innerHTML = ['A', 'B'].filter(x => x === 'A' || LD[x].g).map(x => { const w = LD[x]; return `<div style="background:${col}"><b class="l">${x}</b><h3>${esc(w.g || 'Geen druif ingegeven')}</h3>${w.naam ? `<p style="color:#fff;font-weight:600;font-size:18px">${esc(w.naam)}</p>` : ''}${w.streek ? `<p>Streek: ${esc(w.streek)}</p>` : ''}${w.alc ? `<p>Alcohol: ${esc(w.alc)} %</p>` : ''}${w.prijs ? `<p>Prijs: ${esc(w.prijs)}</p>` : ''}${w.noot ? `<p>${esc(w.noot)}</p>` : ''}</div>`; }).join('');
+  }
+}
+$('ld-forms').addEventListener('input', e => { const t = e.target; if (!t.dataset.f) return; LD[t.dataset.x][t.dataset.f] = t.value; saveLD(); if (t.dataset.f === 'g') { LD.lok = []; $('ld-ann').innerHTML = announce(); } });
+$('ld-forms').addEventListener('change', e => { const t = e.target; if (t.dataset.f !== 'g') return; LD[t.dataset.x].g = t.value; LD.lok = []; saveLD(); $('ld-ann').innerHTML = announce(); });
+document.addEventListener('click', e => { if (e.target.id === 'ld-relok') { LD.lok = []; saveLD(); renderLeider(); } });
+$('ld-rood').onclick = () => { if (LD.k !== 'rood') { LD.k = 'rood'; LD.A.g = ''; LD.B.g = ''; LD.lok = []; saveLD(); renderLeider(); } };
+$('ld-wit').onclick = () => { if (LD.k !== 'wit') { LD.k = 'wit'; LD.A.g = ''; LD.B.g = ''; LD.lok = []; saveLD(); renderLeider(); } };
+[1, 2, 3].forEach(n => $('ld-n' + n).onclick = () => { LD.n = n; saveLD(); renderLeider(); });
+$('ld-lock').onclick = () => { LD.st = 'locked'; saveLD(); renderLeider(); window.scrollTo(0, 0); };
+$('ld-unlock').onclick = () => { LD.st = 'edit'; saveLD(); renderLeider(); };
+$('ld-show').onclick = () => { LD.st = 'reveal'; if (!LD.tel && (LD.A.g || LD.B.g)) { LD.tel = true; telRonde(); badge('leider'); } saveLD(); renderLeider(); window.scrollTo(0, 0); };
+$('ld-hide').onclick = () => { LD.st = 'locked'; saveLD(); renderLeider(); };
+$('ld-new').onclick = () => { $('ld-new-ask').style.display = 'inline-flex'; };
+$('ld-new-no').onclick = () => { $('ld-new-ask').style.display = 'none'; };
+$('ld-new-yes').onclick = () => { LD = {k: LD.k, n: LD.n, st: 'edit', A: {}, B: {}, lok: []}; saveLD(); $('ld-new-ask').style.display = 'none'; renderLeider(); };
+
+
+/* ---------- scorebladen mailen ---------- */
+{
+  const APP = 'https://blindgeproefd.github.io/';
+  const pdf = 'https://blindgeproefd.github.io/scorebladen.pdf';
+  const body = `Hallo,\n\nHier zijn de scorebladen van het wijnspel Blind geproefd.\n\nScorebladen (rood en wit), groepsblad en teltabel (PDF) om af te drukken:\n${pdf}\n\nDe app zelf (voor Android) download je hier:\n${APP}\n\nSanté!`;
+  $('sc-mail').href = 'mailto:?subject=' + encodeURIComponent('Blind geproefd: scorebladen') + '&body=' + encodeURIComponent(body);
+  $('sc-copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(APP); $('sc-copy-out').textContent = 'Link naar de app gekopieerd. Plak hem in een mail of bericht.'; }
+    catch (e) { $('sc-copy-out').textContent = 'Kopiëren lukte niet. De link is: ' + APP; }
+  };
+}
+
+/* ---------- start ---------- */
+renderDeck(); renderBoom(); renderDruiven(); renderRegels(); renderScore(); renderLeider();
+(function () {
+  let ok = false;
+  try { ok = localStorage.getItem('blindgeproefd-18') === '1'; } catch (e) {}
+  const g = $('gate');
+  if (ok) return;
+  g.hidden = false; $('app').setAttribute('aria-hidden', 'true'); $('gate-ja').focus();
+  $('gate-ja').onclick = () => { try { localStorage.setItem('blindgeproefd-18', '1'); } catch (e) {} g.hidden = true; $('app').removeAttribute('aria-hidden'); };
+  $('gate-nee').onclick = () => { $('gate-q').textContent = 'Dan is deze app niet voor jou. Blind geproefd is alleen voor volwassenen.'; $('gate-btns').hidden = true; };
+})();
+route();
+
+/* ---------- uitbreidingen: teller en weergave ---------- */
+function telRonde() {
+  RONDES++;
+  try { localStorage.setItem('blindgeproefd-rondes', String(RONDES)); } catch (e) {}
+  const p = EXT.find(x => x.rondes === RONDES);
+  if (p) {
+    addPack(p);
+    renderDruiven(); renderScore(); if (location.hash === '#groep') renderGroep();
+    if ($('boom-ext')) $('boom-ext').hidden = false;
+    toonUnlock(p);
+  }
+  if (RONDES >= 1) badge('eerste');
+  if (RONDES >= 10) badge('tien');
+  if (RONDES >= 25) badge('kenner');
+  if (EXT.length && extLevel() === EXT.length) badge('wereld');
+  renderUitbr();
+}
+function toonUnlock(p) {
+  $('unl-t').textContent = 'Nieuwe druiven vrijgespeeld: ' + p.naam + '!';
+  $('unl-d').textContent = p.druiven.map(g => g.naam).join(', ') + '. Je vindt ze nu bij Druiven en op het scoreblad in de app.';
+  $('unl').hidden = false; $('unl-ok').focus();
+}
+$('unl-ok').onclick = () => { $('unl').hidden = true; };
+$('unl-zie').onclick = () => { $('unl').hidden = true; };
+function renderUitbr() {
+  const lv = extLevel(), next = EXT[lv];
+  const max = EXT.length ? EXT[EXT.length - 1].rondes : 0;
+  const rows = EXT.map(p => {
+    const open = RONDES >= p.rondes;
+    return `<li class="${open ? 'open' : ''}"><b>${esc(p.naam)}</b><span>${open ? p.druiven.map(g => esc(g.naam)).join(', ') : `na ${p.rondes} rondes (nog ${p.rondes - RONDES})`}</span></li>`;
+  }).join('');
+  $('uitbr').innerHTML = `<h2>Uitbreidingen</h2>
+<p>${next ? `Speel nog <b>${next.rondes - RONDES}</b> ronde${next.rondes - RONDES === 1 ? '' : 's'} en speel de druiven van <b>${esc(next.naam)}</b> vrij.` : 'Je hebt alle uitbreidingen vrijgespeeld. Proficiat, echte proever!'}</p>
+<div class="ubar" role="progressbar" aria-label="Gespeelde rondes" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.min(RONDES, max)}"><i style="width:${max ? Math.min(100, RONDES / max * 100) : 0}%"></i></div>
+<p class="note" style="margin:0">Gespeelde rondes: <b>${RONDES}</b>. Een ronde telt als je bij Score de echte druif invult, als de spelleider de wijnen onthult of als je in groep de uitslag maakt.</p>
+<ul class="ulist">${rows}</ul>
+${lv ? `<div class="sbuild"><h3>Druivenkaarten om te printen</h3>
+<p style="margin:0">Print de kaarten van de druiven die je vrijspeelde (8 per A4). Knip ze uit en leg ze bij de andere druivenkaarten.</p>
+<a class="btn" href="${SITE}druivenkaarten/druivenkaarten-uitbreiding-${lv}.pdf" target="_blank" rel="noopener">Open de druivenkaarten (PDF)</a></div>` : ''}
+${lv ? `<div class="sbuild"><h3>Scoreblad op papier samenstellen</h3>
+<p style="margin:0">Op het scoreblad in de app staan de nieuwe druiven er al bij. Wil je op papier spelen? Kies wat er op je scoreblad moet staan.</p>
+<label class="sbo"><input type="checkbox" data-sb="basis"${SB.base ? ' checked' : ''}><span><b>De 8 gewone druiven</b><br><small>Samen met maximaal 2 landen op één blad.</small></span></label>
+${EXT.map(p => { const open = RONDES >= p.rondes; return `<label class="sbo${open ? '' : ' dis'}"><input type="checkbox" data-sb="${p.id}"${open ? '' : ' disabled'}${open && SB.sel.includes(p.id) ? ' checked' : ''}><span><b>${esc(p.naam)}</b><br><small>${open ? p.druiven.map(g => esc(g.naam)).join(', ') : `Nog niet vrijgespeeld (nog ${p.rondes - RONDES} rondes)`}</small></span></label>`; }).join('')}
+<a class="btn" id="sb-open" href="#" target="_blank" rel="noopener">Open het scoreblad (PDF)</a>
+<p id="sb-msg" class="note" role="status" style="margin:0"></p></div>` : ''}`;
+  sbLink();
+}
+const SB = {base: false, sel: []};
+function sbLink() {
+  const a = $('sb-open'); if (!a) return;
+  const sel = EXT.filter(p => RONDES >= p.rondes && SB.sel.includes(p.id)).map(p => p.id);
+  let msg = '';
+  if (!sel.length) msg = 'Kies minstens één land.';
+  else if (SB.base && sel.length > 2) msg = 'Met de 8 gewone druiven erbij passen maximaal 2 landen op één blad. Haal een land weg, of maak een apart blad zonder de gewone druiven.';
+  $('sb-msg').textContent = msg || (SB.base ? 'Eén blad met de gewone druiven en de gekozen landen (rood en wit).' : 'Een extra blad naast je gewone scoreblad (rood en wit).');
+  if (msg) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+  else { a.href = `${SITE}scorebladen/scoreblad-${SB.base ? 'basis-' : ''}${sel.join('-')}.pdf`; a.removeAttribute('aria-disabled'); }
+}
+$('uitbr').addEventListener('change', e => {
+  const id = e.target.dataset.sb; if (!id) return;
+  if (id === 'basis') SB.base = e.target.checked;
+  else { SB.sel = SB.sel.filter(x => x !== id); if (e.target.checked) SB.sel.push(id); }
+  sbLink();
+});
+renderUitbr();
+{
+  const boomNote = $('boom-ext');
+  if (boomNote) boomNote.hidden = !extLevel();
+}
+
+/* ---------- badges ---------- */
+const BADGES = [
+  ['eerste', '🍷', 'Eerste slok', 'Speel je eerste ronde.'],
+  ['tien', '🏅', 'Volhouder', 'Speel 10 rondes.'],
+  ['kenner', '🎓', 'Kenner', 'Speel 25 rondes.'],
+  ['neus', '👃', 'Fijne neus', 'Raad in één ronde beide druiven juist.'],
+  ['perfect', '💎', 'Perfecte ronde', 'Alles juist: druiven, streek en alcohol.'],
+  ['leider', '🎩', 'Gastheer', 'Onthul als spelleider de wijnen.'],
+  ['groep', '🥂', 'Groepsproever', 'Maak een groepsuitslag.'],
+  ['quiz', '🧠', 'Slimmerik', 'Haal 7 of meer op de wijnquiz.'],
+  ['fav', '❤️', 'Verzamelaar', 'Bewaar 5 favoriete wijnen.'],
+  ['wereld', '🌍', 'Wereldreiziger', 'Speel alle uitbreidingen vrij.'],
+  ['avond', '🏆', 'Avondwinnaar', 'Sluit een avond af met een klassement.'],
+  ['streek', '🗺️', 'Waar komt hij vandaan?', 'Raad de streek van beide wijnen.']
+];
+let BDG = {};
+try { BDG = JSON.parse(localStorage.getItem('blindgeproefd-badges') || '{}') || {}; } catch (e) {}
+let toastT;
+function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 3500); }
+function badge(id) {
+  if (BDG[id]) return;
+  const b = BADGES.find(x => x[0] === id); if (!b) return;
+  BDG[id] = Date.now();
+  try { localStorage.setItem('blindgeproefd-badges', JSON.stringify(BDG)); } catch (e) {}
+  toast(`${b[1]} Badge verdiend: ${b[2]}!`);
+  renderBadges();
+}
+function renderBadges() {
+  const n = BADGES.filter(b => BDG[b[0]]).length;
+  $('badges').innerHTML = `<h2>Badges</h2><p style="margin:0">Je hebt er <b>${n}</b> van de ${BADGES.length}.</p>
+<div class="bdg">${BADGES.map(b => `<div class="${BDG[b[0]] ? 'on' : ''}"><span aria-hidden="true">${b[1]}</span><b>${b[2]}</b>${b[3]}</div>`).join('')}</div>`;
+}
+renderBadges();
+$('sc-real').addEventListener('change', () => { const r = SC[SC.k].real || {}; if (r.sA && r.sB) badge('streek'); });
+setInterval(() => { if (FV.list && FV.list.length >= 5) badge('fav'); }, 4000);
+
+/* ---------- wijnquiz ---------- */
+const VAST = [
+  ['Welke wijn schenk je het koelst?', 'Witte wijn', ['Rode wijn', 'Allebei even koel', 'Rode wijn op kamertemperatuur']],
+  ['Hoe heet het stroeve, droge gevoel dat rode wijn in je mond geeft?', 'Tannine', ['Zuur', 'Body', 'Alcohol']],
+  ['Wat is een blend?', 'Een wijn van meerdere druiven', ['Een wijn van één druif', 'Een wijn zonder alcohol', 'Een zoete dessertwijn']],
+  ['Waar vertellen de tranen in het glas iets over?', 'Alcohol en suiker', ['De leeftijd van de wijn', 'De druif', 'De prijs']],
+  ['Waarom proef je wit voor rood?', 'Witte wijn is meestal lichter', ['Rode wijn wordt warm', 'Dat is een oude traditie zonder reden', 'Witte wijn is duurder']],
+  ['Waaraan herken je wijn die op eikenhout rijpte?', 'Vanille, toast of boter', ['Citrus en groene appel', 'Rozen en lychee', 'Een zoute smaak']],
+  ['Wat zie je aan de rand van een oude rode wijn?', 'Een bruine of baksteenkleur', ['Een paarse rand', 'Een groene rand', 'Belletjes']]
+];
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function maakQuiz() {
+  const qs = shuf(VAST).slice(0, 3).map(([q, a, f]) => ({q, a, o: shuf([a, ...f])}));
+  const types = shuf(['streek', 'aroma', 'aroma', 'streek', 'max', 'tip']).slice(0, 5);
+  for (const t of types) {
+    const k = Math.random() < .5 ? 'rood' : 'wit', L = BASE[k];
+    if (t === 'max') {
+      const idx = k === 'rood' ? 2 : 1, lab = k === 'rood' ? 'de meeste tannine' : 'het meeste zuur';
+      let pick, tries = 0;
+      do { pick = shuf(L).slice(0, 4); tries++; } while (tries < 30 && pick.filter(g => g.v[idx] === Math.max(...pick.map(x => x.v[idx]))).length > 1);
+      const best = pick.reduce((a, b) => b.v[idx] > a.v[idx] ? b : a);
+      qs.push({q: `Welke van deze ${k === 'rood' ? 'rode' : 'witte'} druiven heeft ${lab}?`, a: best.naam, o: shuf(pick.map(g => g.naam))});
+      continue;
+    }
+    const g = L[Math.floor(Math.random() * L.length)];
+    const o = shuf([g.naam, ...shuf(L.filter(x => x !== g)).slice(0, 3).map(x => x.naam)]);
+    const txt = t === 'streek' ? `Welke druif vind je vooral in: <i>${esc(g.streek)}</i>?` : t === 'aroma' ? `Welke ${k === 'rood' ? 'rode' : 'witte'} druif ruikt vaak naar <i>${esc(g.aroma)}</i>?` : `Over welke druif gaat het? <i>${esc(g.tip.replace(new RegExp(g.naam.split(' /')[0], 'gi'), '…'))}</i>`;
+    qs.push({q: txt, a: g.naam, o});
+  }
+  return {qs: shuf(qs), i: 0, ok: [], keuze: null};
+}
+let QZ = null;
+function niveau(n) {
+  if (n <= 3) return ['Instap', 'Je weet welke twee druiven in het spel zitten en raadt welke A is en welke B. Ideaal om te leren proeven.'];
+  if (n <= 5) return ['Gevorderd', 'Je kiest uit 4 druiven: de 2 juiste en 2 lokvogels.'];
+  if (n <= 7) return ['Expert', 'Alle 8 druiven van de kleur doen mee.'];
+  return [extLevel() ? 'Meester' : 'Expert', extLevel() ? 'Alle druiven doen mee, ook die je vrijspeelde.' : 'Alle 8 druiven van de kleur doen mee. Speel uitbreidingen vrij voor het niveau Meester.'];
+}
+window.renderQuiz = function () {
+  if (!QZ) QZ = maakQuiz();
+  const n = QZ.qs.length, dots = QZ.qs.map((_, j) => `<i class="${j < QZ.ok.length ? (QZ.ok[j] ? 'ok' : 'nok') : j === QZ.i ? 'cur' : ''}"></i>`).join('');
+  if (QZ.i >= n) {
+    const sc = QZ.ok.filter(Boolean).length, [lv, uit] = niveau(sc);
+    if (sc >= 7) badge('quiz');
+    $('qz').innerHTML = `<div class="qz-dots">${dots}</div><p style="margin:14px 0 0">Je score</p><div class="qz-big">${sc}/${n}</div>
+<h2 style="color:var(--rood);margin:14px 0 4px">Aanbevolen niveau: ${lv}</h2><p>${uit}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><a class="btn" href="#regels">Naar de spelregels</a><a class="btn ghost" href="#spelen">Start een ronde</a><button class="btn ghost" type="button" id="qz-opn">Nog eens</button></div>
+<p class="note" style="margin-top:14px">Laat iedereen aan tafel de quiz doen. Kies het niveau van de minst ervaren speler, zo blijft het voor iedereen leuk.</p>`;
+    $('qz-opn').onclick = () => { QZ = null; renderQuiz(); };
+    return;
+  }
+  const q = QZ.qs[QZ.i];
+  $('qz').innerHTML = `<div class="qz-dots">${dots}</div><p style="margin:10px 0 0;color:var(--mut)">Vraag ${QZ.i + 1} van ${n}</p><div class="qz-q">${q.q}</div>
+<div class="qz-o">${q.o.map(o => `<button type="button" data-o="${esc(o)}" class="${QZ.keuze ? (o === q.a ? 'ok' : o === QZ.keuze ? 'nok' : '') : ''}"${QZ.keuze ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+${QZ.keuze ? `<p style="margin:12px 0 8px"><b>${QZ.keuze === q.a ? 'Juist!' : 'Helaas, het is ' + esc(q.a) + '.'}</b></p><button class="btn" type="button" id="qz-next">${QZ.i + 1 < n ? 'Volgende vraag' : 'Bekijk je niveau'}</button>` : ''}`;
+};
+$('qz').addEventListener('click', e => {
+  const b = e.target.closest('button[data-o]');
+  if (b && !QZ.keuze) { QZ.keuze = b.dataset.o; QZ.ok.push(QZ.keuze === QZ.qs[QZ.i].a); renderQuiz(); return; }
+  if (e.target.id === 'qz-next') { QZ.i++; QZ.keuze = null; renderQuiz(); window.scrollTo(0, 0); }
+});
+
+/* ---------- klassement van de avond ---------- */
+let AV = {sp: [], r: 0};
+try { AV = JSON.parse(localStorage.getItem('blindgeproefd-avond') || 'null') || AV; } catch (e) {}
+const saveAV = () => { try { localStorage.setItem('blindgeproefd-avond', JSON.stringify(AV)); } catch (e) {} };
+let AVopen = false, AVreset = false;
+function renderAvond() {
+  const el = $('avond');
+  if (!AV.sp.length) {
+    el.innerHTML = `<h2>Klassement van de avond</h2><p style="margin:0">Speel je meerdere rondes? Eén telefoon houdt de punten bij voor iedereen.</p>
+<label style="display:flex;flex-direction:column;gap:4px;margin-top:8px">Namen van de spelers, gescheiden door een komma<input id="av-namen" type="text" placeholder="Bv. Greet, Tom, Lies" autocomplete="off"></label>
+<div class="av-row"><button class="btn" type="button" id="av-start">Start het klassement</button></div>`;
+    return;
+  }
+  const tot = p => p.p.reduce((a, b) => a + b, 0);
+  const rank = AV.sp.map((p, i) => ({...p, i, t: tot(p)})).sort((a, b) => b.t - a.t || a.n.localeCompare(b.n, 'nl'));
+  el.innerHTML = `<h2>Klassement van de avond</h2><p style="margin:0">${AV.r ? `Na <b>${AV.r}</b> ronde${AV.r === 1 ? '' : 's'}.` : 'Nog geen rondes gespeeld.'}</p>
+<table class="av-t"><thead><tr><th></th><th>Speler</th><th>Punten</th></tr></thead><tbody>${rank.map(p => { const r = rank.findIndex(x => x.t === p.t) + 1; return `<tr><td>${AV.r && r === 1 ? '🏆' : r}</td><td>${esc(p.n)}</td><td><b>${p.t}</b></td></tr>`; }).join('')}</tbody></table>
+${AVopen ? `<h3 style="margin:14px 0 2px">Punten van ronde ${AV.r + 1}</h3><p class="note" style="margin:0">Iedereen ziet zijn punten bij Score, onderaan.</p>
+<table class="av-t"><tbody>${AV.sp.map((p, i) => `<tr><td>${esc(p.n)}</td><td><input type="number" inputmode="numeric" min="0" max="10" data-av="${i}" aria-label="Punten van ${esc(p.n)}" placeholder="0"></td></tr>`).join('')}</tbody></table>
+<div class="av-row"><button class="btn" type="button" id="av-save">Ronde opslaan</button><button class="btn ghost" type="button" id="av-cancel">Annuleer</button></div>`
+ : `<div class="av-row"><button class="btn" type="button" id="av-ronde">Punten van ronde ${AV.r + 1} invullen</button>${AV.r ? '<a class="btn ghost" id="av-wa" href="#" target="_blank" rel="noopener">Deel het klassement</a>' : ''}</div>
+<div class="av-row">${AVreset ? '<span style="align-self:center">Klassement wissen?</span><button class="btn" type="button" id="av-ja">Ja, nieuwe avond</button><button class="btn ghost" type="button" id="av-nee">Nee</button>' : `${AV.r ? '<button class="btn ghost" type="button" id="av-undo">Laatste ronde wissen</button>' : ''}<button class="btn ghost" type="button" id="av-nieuw">Nieuwe avond</button>`}</div>`}`;
+  const wa = $('av-wa');
+  if (wa) {
+    const tekst = `🍷 Klassement Blind geproefd na ${AV.r} ronde${AV.r === 1 ? '' : 's'}:\n` + rank.map(p => `${rank.findIndex(x => x.t === p.t) + 1}. ${p.n}: ${p.t} punten`).join('\n') + '\nAlcohol schaadt de gezondheid.';
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(tekst);
+    wa.onclick = e => { if (window.Android && window.Android.shareText) { e.preventDefault(); window.Android.shareText(tekst); } };
+  }
+}
+$('avond').addEventListener('click', e => {
+  const id = e.target.id;
+  if (id === 'av-start') {
+    const n = $('av-namen').value.split(/[,;\n]/).map(x => x.trim()).filter(Boolean).slice(0, 20);
+    if (n.length < 2) { toast('Geef minstens twee namen in.'); return; }
+    AV = {sp: n.map(x => ({n: x, p: []})), r: 0};
+  } else if (id === 'av-ronde') AVopen = true;
+  else if (id === 'av-cancel') AVopen = false;
+  else if (id === 'av-save') {
+    document.querySelectorAll('[data-av]').forEach(inp => { AV.sp[+inp.dataset.av].p.push(Math.max(0, Math.min(10, parseInt(inp.value, 10) || 0))); });
+    AV.r++; AVopen = false;
+    if (AV.r >= 3) badge('avond');
+  } else if (id === 'av-undo') { AV.sp.forEach(p => p.p.pop()); AV.r = Math.max(0, AV.r - 1); }
+  else if (id === 'av-nieuw') AVreset = true;
+  else if (id === 'av-nee') AVreset = false;
+  else if (id === 'av-ja') { AV = {sp: [], r: 0}; AVreset = false; }
+  else return;
+  saveAV(); renderAvond();
+});
+renderAvond();
+}
+
+</script>
+</body>
+</html>
