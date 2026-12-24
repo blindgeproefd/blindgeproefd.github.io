@@ -4,53 +4,367 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="rating" content="adult">
-<title>Blind geproefd</title>
+<title>Blind geproefd · het wijnspel waarbij je de druif raadt</title>
+<meta name="description" content="Blind geproefd is een wijnspel voor 1 tot 10 spelers. Proef wijn zonder etiket en raad de druif, het land en het alcoholpercentage. Met kaarten en een gratis app.">
+<link rel="icon" href="img/icoon.png">
+<link rel="apple-touch-icon" href="img/icoon.png">
+<meta property="og:title" content="Blind geproefd">
+<meta property="og:description" content="Lekkere wijn, geen etiket! Een wijnspel voor 1 tot 10 spelers.">
+<meta property="og:image" content="img/app-start.png">
 <style>
-:root{--wine:#6e1a2f;--ink:#241a1d;--mut:#6b5e62;--soft:#f6eef0}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
-header{background:var(--wine);color:#fff;padding:48px 20px 40px}
-header h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,9vw,60px);margin:0}
-header p{margin:8px 0 0;color:#f3dfe3;font-size:18px;max-width:34em}
-main{max-width:720px;margin:0 auto;padding:24px 20px 48px}
-h2{font-family:Georgia,serif;font-weight:400;color:var(--wine);font-size:26px;margin:28px 0 8px}
-.note{background:var(--soft);border-radius:12px;padding:12px 14px}
-.dl{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 22px;border-radius:12px;margin:6px 0 4px}
-.dl small{display:block;font-weight:400;font-size:14px;color:#f3dfe3}
-ol li{margin:4px 0}
-footer{max-width:720px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:14px}
-a{color:var(--wine)}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/inter-400i.woff2) format("woff2")}
+@font-face{font-family:"DM Serif Display";font-weight:400;font-display:swap;src:url(fonts/dmserif-400.woff2) format("woff2")}
+
+:root{
+  --bordeaux:#5E1627;
+  --wijn:#7A1F33;
+  --goud:#A8802A;
+  --inkt:#1F1A17;
+  --grijs:#5E5650;
+  --roze:#F6EBEE;
+  --lijn:#E6D9DC;
+  --serif:"DM Serif Display",Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--inkt);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--wijn)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--goud);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(34px,5vw,52px);color:var(--wijn);letter-spacing:-.01em}
+h3{font-size:26px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--grijs);max-width:36em}
+
+/* navigatie */
+.nav{position:sticky;top:0;z-index:20;background:var(--bordeaux);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:58px}
+.nav .merk{font-family:var(--serif);font-size:23px;color:#fff;text-decoration:none;margin-right:auto}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+.nav ul a{color:#f1d9df;text-decoration:none;font-size:15px;font-weight:600}
+.nav ul a:hover{color:#fff;text-decoration:underline}
+.nav .knop-klein{background:#fff;color:var(--bordeaux);font-weight:700;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{background:var(--bordeaux);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:end;padding-top:56px}
+.hero h1{font-size:clamp(64px,11vw,148px);letter-spacing:-.02em;line-height:.92}
+.hero .slogan{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);color:#f6dfe5;margin:18px 0 12px;line-height:1.15}
+.hero p.intro{font-size:19px;color:#ecd3d9;max-width:30em;margin-bottom:28px}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.knop{display:inline-flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 22px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none;line-height:1.25}
+.knop small{font-weight:400;font-size:14px;opacity:.85}
+.knop.wit{background:#fff;color:var(--bordeaux)}
+.knop.rand{border:2px solid rgba(255,255,255,.7);color:#fff}
+.knop.wijn{background:var(--wijn);color:#fff}
+.knop.lijn{border:2px solid var(--wijn);color:var(--wijn)}
+.knop:hover{filter:brightness(1.06)}
+.hero .klein{font-size:14px;color:#d9b9c1;margin:0 0 48px}
+.fles{justify-self:center;width:min(100%,330px);margin-bottom:-6px}
+.fles svg{width:100%;height:auto;overflow:visible}
+.hanger{transform-origin:50% 6%;animation:zwaai 3.2s ease-in-out 0.4s 1 both}
+@keyframes zwaai{0%{transform:rotate(-9deg)}35%{transform:rotate(6deg)}65%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.fles{width:220px}.hero .klein{margin-bottom:28px}}
+
+/* secties */
+section{padding:88px 0}
+section.roze{background:var(--roze)}
+.kop{margin-bottom:36px}
+.kop p{margin-top:14px}
+
+/* het spel */
+.spel{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.zintuigen{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--lijn)}
+.zintuigen li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--lijn)}
+.zintuigen b{font-family:var(--serif);font-weight:400;font-size:25px;color:var(--wijn);line-height:1.2}
+.tafel{position:relative;min-height:520px}
+.tafel img{position:absolute;width:74%;height:auto;border-radius:10px;box-shadow:0 2px 3px rgba(60,20,30,.12),0 18px 40px -18px rgba(60,20,30,.45);background:#fff}
+.tafel img:nth-child(1){left:0;top:0;transform:rotate(-4deg)}
+.tafel img:nth-child(2){right:0;top:165px;transform:rotate(3deg)}
+.tafel img:nth-child(3){left:8%;top:330px;transform:rotate(-1.5deg)}
+@media (max-width:860px){.spel{grid-template-columns:1fr}.tafel{min-height:0;display:grid;gap:14px}.tafel img{position:static;width:100%;transform:none!important}}
+
+/* aantal spelers */
+.spelers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--wijn)}
+.spelers article{padding:22px 22px 8px 0;border-right:1px solid var(--lijn);margin-right:22px}
+.spelers article:last-child{border-right:0;margin-right:0}
+.spelers .getal{font-family:var(--serif);font-size:72px;line-height:1;color:var(--wijn)}
+.spelers h3{font-size:24px;margin:6px 0 10px}
+.spelers p{font-size:16px;color:var(--grijs)}
+@media (max-width:900px){.spelers{grid-template-columns:1fr 1fr}.spelers article{border-right:0;margin-right:0;border-bottom:1px solid var(--lijn);padding-right:16px}}
+@media (max-width:520px){.spelers{grid-template-columns:1fr}}
+.noot{font-size:15px;color:var(--grijs);margin-top:22px}
+
+/* app */
+.app{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.telefoons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.telefoon{margin:0;border-radius:28px;padding:8px;background:var(--inkt);box-shadow:0 20px 40px -22px rgba(40,10,20,.6)}
+.telefoon img{border-radius:21px;width:100%;height:auto}
+.telefoon figcaption{color:#e9dde0;font-size:13px;text-align:center;padding:8px 4px 2px}
+.telefoons .telefoon:nth-child(2){margin-top:36px}
+.extra{list-style:none;margin:0;padding:0}
+.extra li{padding:14px 0;border-bottom:1px solid var(--lijn)}
+.extra li:first-child{padding-top:0}
+.extra b{display:block;font-size:18px}
+.extra span{color:var(--grijs);font-size:16px}
+@media (max-width:900px){.app{grid-template-columns:1fr}}
+
+/* download */
+.download{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.download article{border:1.5px solid var(--lijn);border-radius:18px;padding:28px}
+.download h3{color:var(--wijn);margin-bottom:6px}
+.download ol{margin:18px 0 0;padding-left:22px}
+.download li{margin:6px 0}
+.download .knop{margin-top:10px}
+@media (max-width:820px){.download{grid-template-columns:1fr}}
+.papier{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:22px 0;border-top:1px solid var(--lijn)}
+.papier p{margin:0;max-width:40em}
+
+/* uitbreidingen */
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:14px;right:14px;top:14px;height:2px;background:var(--wijn)}
+.route li{position:relative;padding:44px 18px 0 0}
+.route li::before{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--wijn)}
+.route .rondes{font-size:14px;font-weight:700;color:var(--wijn)}
+.route h3{font-size:25px;margin:4px 0 8px}
+.route p{font-size:15.5px;color:var(--grijs)}
+@media (max-width:820px){
+  .route{grid-template-columns:1fr}
+  .route::before{left:14px;right:auto;top:14px;bottom:14px;width:2px;height:auto}
+  .route li{padding:0 0 26px 48px}
+}
+
+/* wijnwinkels */
+.winkels{background:var(--bordeaux);color:#fff}
+.winkels h2{color:#fff}
+.winkels .inhoud{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.winkels p{color:#ecd3d9}
+.winkels ul{margin:0;padding-left:20px;color:#f4e3e7}
+.winkels li{margin:8px 0}
+.winkels .knop{margin-top:18px}
+@media (max-width:820px){.winkels .inhoud{grid-template-columns:1fr}}
+
+footer{padding:40px 0 56px;font-size:15px;color:var(--grijs)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer .achttien{display:flex;gap:12px;align-items:center}
+footer .rond{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--wijn);color:var(--wijn);font-weight:700;display:grid;place-items:center;font-size:15px}
 </style>
 </head>
 <body>
-<header><h1>Blind geproefd</h1><p>Een wijnspel voor 1 tot 10 spelers: proef zonder etiket en raad welke druif het is.</p></header>
+
+<nav class="nav" aria-label="Hoofdmenu">
+  <div class="wrap">
+    <a class="merk" href="#top">Blind geproefd</a>
+    <ul>
+      <li><a href="#spel">Het spel</a></li>
+      <li><a href="#spelers">Spelvormen</a></li>
+      <li><a href="#app">De app</a></li>
+      <li><a href="#uitbreidingen">Uitbreidingen</a></li>
+      <li><a href="#winkels">Voor wijnwinkels</a></li>
+    </ul>
+    <a class="knop-klein" href="#download">Download</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Blind geproefd</h1>
+      <p class="slogan">Lekkere wijn, geen etiket!</p>
+      <p class="intro">Kan jij de druif, het land van herkomst en het alcoholpercentage achterhalen? Kijk, ruik en proef je weg naar het juiste antwoord. Een wijnspel voor 1 tot 10 spelers.</p>
+      <div class="knoppen">
+        <a class="knop wit" href="speel/">Speel in je browser<small>iPhone, Android en computer</small></a>
+        <a class="knop rand" href="#download">Download voor Android<small>Gratis app</small></a>
+      </div>
+      <p class="klein">Alleen voor volwassenen. Proef met mate en spuug gerust.</p>
+    </div>
+    <div class="fles" aria-hidden="true">
+      <svg viewBox="0 0 300 560" role="img">
+        <!-- fles -->
+        <path d="M128 18h44v120c0 22 46 40 46 92v300c0 14-10 24-24 24H106c-14 0-24-10-24-24V230c0-52 46-70 46-92z" fill="#2a0d15"/>
+        <rect x="124" y="6" width="52" height="26" rx="4" fill="#3c121e"/>
+        <!-- papieren zak -->
+        <path d="M70 250c0-8 6-14 14-14h132c8 0 14 6 14 14v296c0 8-6 14-14 14H84c-8 0-14-6-14-14z" fill="#c9a37b"/>
+        <path d="M70 250l22-26 18 26 20-26 20 26 20-26 20 26 20-26 18 26" fill="#c9a37b" stroke="#b28c64" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100 300v240M200 300v240" stroke="#b28c64" stroke-width="2" stroke-dasharray="4 8" opacity=".7"/>
+        <!-- flessenhanger -->
+        <g class="hanger">
+          <path d="M108 70h84a10 10 0 0 1 10 10v226a10 10 0 0 1-10 10h-84a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10z" fill="#fff"/>
+          <circle cx="150" cy="112" r="27" fill="#2a0d15"/>
+          <circle cx="150" cy="112" r="27" fill="none" stroke="#e7d6da" stroke-width="2"/>
+          <text x="150" y="252" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="118" fill="#7A1F33">?</text>
+          <text x="150" y="292" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#5E5650" letter-spacing="1">BLIND GEPROEFD</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
 <main>
-<h2>Het spel</h2>
-<p>Met vragenkaarten, een beslisboom en een scoreblad zoek je stap voor stap uit welke druif in het glas zit. Je speelt met een spelleider, met z'n tweeën, met één fles of in groep, waarbij iedereen een eigen fles meebrengt.</p>
-<p>Je hebt geen voorkennis nodig, geen account en geen internet tijdens het spelen.</p>
-<p class="note"><b>Alleen voor volwassenen (18+).</b> Proef met verstand. Alcohol schaadt de gezondheid.</p>
-<h2>Download de app</h2>
-<p><a class="dl" href="download/Blind%20geproefd.apk" download>Download voor Android<small>Versie 1.19 &middot; apk-bestand</small></a></p>
-<p>De app werkt op Android-telefoons. Heb je een iPhone? Gebruik dan de webversie hieronder.</p>
-<ol>
-<li>Tik op <b>Download voor Android</b> op je telefoon.</li>
-<li>Open het gedownloade bestand <b>Blind geproefd.apk</b>.</li>
-<li>Je telefoon vraagt of je apps uit deze bron mag installeren: zet dat aan.</li>
-<li>Waarschuwt Google Play Protect dat de app onbekend is? Kies <b>Toch installeren</b>. De app komt (nog) niet uit de Play Store.</li>
-</ol>
-<p>Heb je de app al? Dan meldt ze zelf wanneer er een nieuwe versie is.</p>
-<h2>Op iPhone (of in je browser)</h2>
-<p><a class="dl" href="speel/">Speel in je browser<small>Werkt op iPhone, Android en computer</small></a></p>
-<ol>
-<li>Open deze link in <b>Safari</b> op je iPhone.</li>
-<li>Tik op de knop <b>Deel</b> (het vierkantje met de pijl omhoog).</li>
-<li>Kies <b>Zet op beginscherm</b>. Dan staat Blind geproefd tussen je apps en werkt het ook zonder internet.</li>
-</ol>
-<h2>Scorebladen om af te drukken</h2>
-<p>Speel je met de app, dan heb je per speler een scoreblad op papier nodig. Speel je in groep, dan krijgt elke speler een groepsblad en vult één persoon de teltabel in: <a href="scorebladen.pdf">Download de scorebladen, het groepsblad en de teltabel (PDF)</a>.</p>
-<p>Heb je in de app nieuwe druiven vrijgespeeld? Dan vind je de druivenkaarten en scorebladen om te printen in de app, op het startscherm bij Uitbreidingen.</p>
-<h2>Meer informatie</h2>
-<p><a href="privacy.html">Privacybeleid</a></p>
+
+<section id="spel">
+  <div class="wrap spel">
+    <div>
+      <h2>Wat zit er in het glas?</h2>
+      <p class="lead" style="margin-top:14px">De flessen zijn verpakt, het etiket is weg. Met 16 vragenkaarten zoek je stap voor stap uit welke druif je proeft. Een scoreblad telt mee, een beslisboom helpt bij twijfel.</p>
+      <ul class="zintuigen">
+        <li><b>Kijk</b><span>Hoe diep is de kleur? Welke tint heeft de rand? Hoe lopen de tranen in het glas?</span></li>
+        <li><b>Ruik</b><span>Rood fruit of zwart fruit? Citrus of perzik? Ruik je hout, kruiden of bloemen?</span></li>
+        <li><b>Proef</b><span>Hoe fris, hoe vol en hoe stroef is de wijn? Hoe lang blijft de smaak hangen?</span></li>
+      </ul>
+      <p class="noot">Je hebt geen voorkennis nodig. Elke druif heeft een eigen kaart met haar profiel en een tip om haar te herkennen.</p>
+    </div>
+    <div class="tafel">
+      <img src="img/kaart-vraag.png" alt="Vragenkaart 1: Hoe diep is de kleur? Met drie antwoorden en de druiven die erbij passen." width="698" height="506" loading="lazy">
+      <img src="img/kaart-merlot.png" alt="Druivenkaart van Merlot met streek, profiel en een tip om de druif te herkennen." width="698" height="506" loading="lazy">
+      <img src="img/kaart-chardonnay.png" alt="Druivenkaart van Chardonnay." width="698" height="506" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="spelers" class="roze">
+  <div class="wrap">
+    <div class="kop">
+      <h2>Met hoeveel speel je?</h2>
+      <p class="lead">Alleen, met twee of met de hele tafel: er is een spelvorm voor elk gezelschap. Reken op 30 tot 45 minuten per ronde.</p>
+    </div>
+    <div class="spelers">
+      <article>
+        <div class="getal">1</div>
+        <h3>Alleen</h3>
+        <p>Kreeg je een fles cadeau of vond je een kelderrestje? Kijk nog niet naar het etiket. Gebruik eerst je zintuigen en laat je verrassen.</p>
+      </article>
+      <article>
+        <div class="getal">2</div>
+        <h3>Met z'n tweeën</h3>
+        <p>Jullie kopen elk in het geheim een fles en raden elkaars druif. Een spelleider is niet nodig.</p>
+      </article>
+      <article>
+        <div class="getal">3+</div>
+        <h3>Met een spelleider</h3>
+        <p>Eén persoon kiest twee flessen en verpakt ze. De anderen raden welke druif wijn A is en welke wijn B.</p>
+      </article>
+      <article>
+        <div class="getal">3–10</div>
+        <h3>In groep</h3>
+        <p>Iedereen brengt een fles mee. Jullie kiezen samen de beste wijn van de avond en de beste proever.</p>
+      </article>
+    </div>
+    <p class="noot">Hoe meer flessen, hoe langer het duurt en hoe meer glazen je nodig hebt. Reken in groep ongeveer 10 minuten per fles.</p>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap">
+    <div class="kop">
+      <h2>De app speelt mee</h2>
+      <p class="lead">Je kunt helemaal op papier spelen, maar met de gratis app gaat het vlotter. Ze werkt zonder account en zonder internet tijdens het spel.</p>
+    </div>
+    <div class="app">
+      <div class="telefoons">
+        <figure class="telefoon"><img src="img/app-start.png" alt="Startscherm van de app Blind geproefd" width="780" height="1688" loading="lazy"><figcaption>Startscherm</figcaption></figure>
+        <figure class="telefoon"><img src="img/app-quiz.png" alt="De wijnquiz in de app, met een vraag en vier antwoorden" width="780" height="1688" loading="lazy"><figcaption>Wijnquiz</figcaption></figure>
+        <figure class="telefoon"><img src="img/app-nab.png" alt="De nabespreking na een ronde: waar zat je fout en waarom" width="780" height="1688" loading="lazy"><figcaption>Nabespreking</figcaption></figure>
+      </div>
+      <ul class="extra">
+        <li><b>Wijnquiz voor je begint</b><span>Acht snelle vragen peilen je voorkennis. De app raadt je een niveau aan.</span></li>
+        <li><b>Het scoreblad telt voor je</b><span>Duid je antwoorden aan en zie meteen welke druif het best past.</span></li>
+        <li><b>Nabespreking na elke ronde</b><span>Waar zat je fout, is de verwarring begrijpelijk en waar let je de volgende keer op?</span></li>
+        <li><b>Klassement van de avond</b><span>Speel meerdere rondes en hou de punten van iedereen bij op één telefoon.</span></li>
+        <li><b>Badges en extra druiven</b><span>Hoe meer je speelt, hoe meer je vrijspeelt.</span></li>
+        <li><b>Je favoriete wijnen</b><span>Bewaar wat je lekker vond, met een foto van het etiket, je score en kooptips per winkel.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="roze">
+  <div class="wrap">
+    <div class="kop"><h2>Download de app</h2></div>
+    <div class="download">
+      <article>
+        <h3>Op Android</h3>
+        <p>Installeer de app rechtstreeks op je telefoon.</p>
+        <a class="knop wijn" href="download/Blind%20geproefd.apk" download>Download voor Android<small>Versie 1.19, apk-bestand</small></a>
+        <ol>
+          <li>Tik op de knop en open het bestand <b>Blind geproefd.apk</b>.</li>
+          <li>Je telefoon vraagt of je apps uit deze bron mag installeren. Zet dat aan.</li>
+          <li>Waarschuwt Google Play Protect dat de app onbekend is? Kies <b>Toch installeren</b>.</li>
+        </ol>
+        <p class="noot">Heb je de app al? Dan meldt ze zelf wanneer er een nieuwe versie is.</p>
+      </article>
+      <article>
+        <h3>Op iPhone of computer</h3>
+        <p>Speel in je browser en zet de app op je beginscherm.</p>
+        <a class="knop lijn" href="speel/">Speel in je browser<small>Werkt ook zonder internet</small></a>
+        <ol>
+          <li>Open de link in <b>Safari</b> op je iPhone.</li>
+          <li>Tik op <b>Deel</b>, het vierkantje met de pijl omhoog.</li>
+          <li>Kies <b>Zet op beginscherm</b>. Nu staat Blind geproefd tussen je apps.</li>
+        </ol>
+      </article>
+    </div>
+    <div class="papier">
+      <p><b>Scorebladen om af te drukken.</b> Elke speler heeft een scoreblad nodig. In groep krijgt iedereen een groepsblad en vult één persoon de teltabel in.</p>
+      <a class="knop lijn" href="scorebladen.pdf">Download de scorebladen<small>PDF, A4</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="uitbreidingen">
+  <div class="wrap">
+    <div class="kop">
+      <h2>Speel nieuwe druiven vrij</h2>
+      <p class="lead">Het spel begint met 8 rode en 8 witte druiven. Wie blijft spelen, opent in de app telkens een nieuw pakket. De druivenkaarten en scorebladen ervan druk je zelf af.</p>
+    </div>
+    <ol class="route">
+      <li><span class="rondes">Na 5 rondes</span><h3>Spanje</h3><p>Monastrell, Mencía, Verdejo en Godello.</p></li>
+      <li><span class="rondes">Na 10 rondes</span><h3>Italië</h3><p>Primitivo, Montepulciano, Vermentino en Garganega.</p></li>
+      <li><span class="rondes">Na 15 rondes</span><h3>Frankrijk extra</h3><p>Gamay, Cabernet Franc, Melon en Picpoul.</p></li>
+      <li><span class="rondes">Na 20 rondes</span><h3>Wereldtour</h3><p>Carménère, Pinotage, Torrontés en Grüner Veltliner.</p></li>
+    </ol>
+    <p class="noot">Met alle druiven samen speel je op het niveau Meester.</p>
+  </div>
+</section>
+
+<section id="winkels" class="winkels">
+  <div class="wrap">
+    <div class="inhoud">
+      <div>
+        <h2>Voor wijnwinkels</h2>
+        <p class="lead" style="color:#ecd3d9;margin-top:14px">Blind geproefd brengt mensen aan het proeven, en wie proeft, gaat op zoek naar een nieuwe fles. De app toont bij elke druif kooptips per winkel.</p>
+      </div>
+      <div>
+        <p>Samenwerken kan op verschillende manieren:</p>
+        <ul>
+          <li>je flessen als kooptip bij de druiven die je verkoopt</li>
+          <li>een QR-code in je winkel die rechtstreeks naar het spel leidt</li>
+          <li>een kortingscode voor spelers</li>
+          <li>een wijnpakket per uitbreiding, met de juiste flessen om mee te spelen</li>
+        </ul>
+        <!-- CONTACTKNOP: <a class="knop wit" href="mailto:ADRES">Neem contact op<small>We bekijken samen wat past</small></a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer>&copy; 2026 Greet De Wulf. Alle rechten voorbehouden. Blind geproefd heeft geen band met de winkels die in de app vermeld worden.</footer>
+
+<footer>
+  <div class="wrap">
+    <div class="achttien"><span class="rond">18+</span><span>Blind geproefd is alleen voor volwassenen.<br>Alcohol schaadt de gezondheid.</span></div>
+    <div><a href="privacy.html">Privacybeleid</a><br>&copy; 2026 Greet De Wulf</div>
+    <div style="max-width:26em">Blind geproefd heeft geen band met de winkels die in de app vermeld worden, tenzij dat er uitdrukkelijk bij staat.</div>
+  </div>
+</footer>
+
 </body>
 </html>
