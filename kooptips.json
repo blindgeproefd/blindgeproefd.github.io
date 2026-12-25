@@ -1,5 +1,5 @@
 {
- "datum": "23 december 2026",
+ "datum": "25 december 2026",
  "koop": {
   "Cabernet Sauvignon": {
    "Aldi": [
@@ -991,9 +991,118 @@
     }
    ]
   },
-  "Carménère": {},
-  "Pinotage": {},
-  "Torrontés": {},
-  "Grüner Veltliner": {}
+  "Carménère": {
+   "Colruyt": [
+    {
+     "n": "Alpaca Carmenère (Chili)",
+     "p": "3,99",
+     "u": "https://www.colruyt.be/nl/producten/15558"
+    },
+    {
+     "n": "Casa Mayor Carmenere Old Vines (Chili)",
+     "p": "5,95",
+     "u": "https://www.colruyt.be/nl/producten/17217"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Santa Tierra Reserva Carmenere (Chili)",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Chili/Reserva-Carmenere/p/S2019021300210300010"
+    },
+    {
+     "n": "Casillero del Diablo Carmenere",
+     "p": "6,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Chili/Carmenere/p/S2014041500223120013"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Santa Carolina Estelar Carménère (Chili)",
+     "p": "7,20",
+     "u": "https://stokerijdemoor.be/santa-carolina-estelar-carmenere/"
+    },
+    {
+     "n": "Santa Carolina Carménère Reserva (Chili)",
+     "p": "8,90",
+     "u": "https://stokerijdemoor.be/santa-carolina-carmenere-reserva/"
+    }
+   ]
+  },
+  "Pinotage": {
+   "Delhaize": [
+    {
+     "n": "Baie Cap Pinotage (Zuid-Afrika)",
+     "p": "4,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Zuid-Afrika/Pinotage/p/S2022072500008530000"
+    },
+    {
+     "n": "Stellenbosch Pinotage (Zuid-Afrika)",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Zuid-Afrika/Pinotage/p/S2019062500266160000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Kleine Kaap Pinotage (Zuid-Afrika)",
+     "p": "6,25",
+     "u": "https://stokerijdemoor.be/kleine-kaap-pinotage/"
+    },
+    {
+     "n": "Rijk's Touch Pinotage (Zuid-Afrika)",
+     "p": "15,90",
+     "u": "https://stokerijdemoor.be/rijks-touch-pinotage/"
+    }
+   ]
+  },
+  "Torrontés": {
+   "Colruyt": [
+    {
+     "n": "Torino Torrontés (Argentinië)",
+     "p": "5,15",
+     "u": "https://www.colruyt.be/nl/producten/17207"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Dominio del Plata Crios Torrontés (Argentinië)",
+     "p": "9,10",
+     "u": "https://stokerijdemoor.be/dominio-del-plata-crios-torrontes/"
+    }
+   ]
+  },
+  "Grüner Veltliner": {
+   "Colruyt": [
+    {
+     "n": "Winzer Krems Grüner Veltliner (Oostenrijk)",
+     "p": "5,85",
+     "u": "https://www.colruyt.be/nl/producten/17773"
+    }
+   ],
+   "Delhaize": [
+    {
+     "n": "Pfaffl Weinviertel DAC Grüner Veltliner",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Andere/Weinviertel-D-A-C-Gruner-Veltliner-Wit/p/S2026042000958000000"
+    },
+    {
+     "n": "Nittnaus Selection Grüner Veltliner 2023",
+     "p": "8,99",
+     "u": "https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Witte-wijn/Andere/Selection-Gruner-Veltliner-2023/p/S2024030800757320000"
+    }
+   ],
+   "De Moor": [
+    {
+     "n": "Weinrieder Grüner Veltliner (Weinviertel)",
+     "p": "14,10",
+     "u": "https://stokerijdemoor.be/weinrieder-gruner-veltliner/"
+    },
+    {
+     "n": "Weixelbaum Strass Grüner Veltliner (Kamptal)",
+     "p": "15,60",
+     "u": "https://stokerijdemoor.be/weixelbaum-strass-gruner-veltliner/"
+    }
+   ]
+  }
  }
 }
