@@ -227,6 +227,12 @@ nav.tabs a.on{color:var(--rood)}
 .twijfel{margin-top:12px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft)}
 .twijfel h3{font-size:18px;margin:0 0 4px}
 .twijfel ul{margin:0;padding-left:20px}
+.kk{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px 8px;margin:10px 0}
+.kk div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.kk svg{width:100%;max-width:96px;height:auto}
+.kk b{font-size:14px;line-height:1.2;margin-top:4px}
+.kk span{font-size:12.5px;color:var(--mut);line-height:1.25}
+.qc .kk-link{align-self:flex-start;min-height:40px;font-size:15px}
 .qc .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .nav2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
 .nav2 .dots{grid-column:1/-1;grid-row:1;margin-bottom:4px}
@@ -448,6 +454,14 @@ nav.tabs a.on{color:var(--rood)}
 <input id="zw-web" type="url" placeholder="Website (mag leeg blijven)" autocomplete="off" inputmode="url">
 <div class="zw-row"><button class="btn" id="zw-add" type="button">Voeg toe</button><span id="zw-msg" class="zw-msg" role="status"></span></div>
 <ul id="zw-list" class="zw-list"></ul>
+</div>
+</details>
+<details class="zw" id="dr-kleur">
+<summary>Kleurenkaart: alle druiven naast elkaar</summary>
+<div class="zw-in">
+<p>Zo ziet de wijn er ongeveer uit in het glas, van licht naar donker. Hoe minder je de lijntjes achter de wijn ziet, hoe dieper de kleur. Houd je eigen glas ernaast, tegen een wit blad.</p>
+<div class="kk" id="dr-kk"></div>
+<p style="font-size:13.5px;color:var(--mut);margin:0">Een richtlijn: jonge wijn is paarser, oudere wijn krijgt een baksteenrand, en een witte wijn met hout is goudkleuriger.</p>
 </div>
 </details>
 <div class="gl" id="dr-list"></div>
@@ -875,6 +889,60 @@ function twijfel(k, ww) {
   return `<div class="twijfel"><h3>Wijn ${ww}: twijfel tussen ${esc(n1)} en ${esc(n2)}?</h3><p style="margin:0 0 6px">Controleer nog eens, zonder te ruiken:</p><ul>${qs.map(q => `<li><b>${QNAME[q]}</b> (kaart ${q}): ${esc(n1)} <b>${esc(z[q][i1].replace(/\*/g, ''))}</b>, ${esc(n2)} <b>${esc(z[q][i2].replace(/\*/g, ''))}</b></li>`).join('')}</ul>${tip ? `<p style="margin:6px 0 0">${tip}</p>` : ''}</div>`;
 }
 
+
+/* ---------- kleurenkaart ---------- */
+const KLEUR = [
+  // naam-begin, diepte, rand, kleur boven, kleur onder, dekking
+  ['Gamay', 'Licht', 'paars', '#cf4f75', '#8d1d45', .62],
+  ['Pinot Noir', 'Licht', 'robijn', '#d2414c', '#901a2a', .64],
+  ['Grenache', 'Licht', 'robijn tot baksteen', '#d0553f', '#95232b', .66],
+  ['Sangiovese', 'Middel', 'robijn tot baksteen', '#bd3c3a', '#7a1620', .8],
+  ['Tempranillo', 'Middel', 'robijn tot baksteen', '#ad3039', '#6a1020', .83],
+  ['Cabernet Franc', 'Middel', 'robijn', '#a62645', '#5f0d24', .84],
+  ['Mencía', 'Middel', 'robijn tot paars', '#a2244d', '#5a0c2a', .85],
+  ['Merlot', 'Middel', 'robijn', '#9c2236', '#560b1c', .87],
+  ['Primitivo', 'Diep', 'robijn', '#881c38', '#460818', .94],
+  ['Cabernet Sauvignon', 'Diep', 'robijn tot paars', '#7f1836', '#3d0617', .96],
+  ['Pinotage', 'Diep', 'paars', '#791b44', '#38061d', .96],
+  ['Montepulciano', 'Diep', 'paars', '#731946', '#33061e', .97],
+  ['Carménère', 'Diep', 'paars', '#6f1848', '#30061f', .97],
+  ['Syrah', 'Diep', 'paars', '#6a174b', '#2c0520', .98],
+  ['Monastrell', 'Diep', 'paars', '#641643', '#2a051c', .98],
+  ['Malbec', 'Diep', 'paars (inktkleur)', '#631655', '#26041f', .99],
+  ['Melon', 'Bleek', 'groenig', '#f7f7dc', '#eaedbb', .9],
+  ['Picpoul', 'Bleek', 'groenig', '#f6f6d5', '#e8ecb3', .9],
+  ['Pinot Grigio', 'Bleek', 'groenig', '#f5f4d0', '#e7eaaf', .9],
+  ['Albariño', 'Bleek', 'groenig', '#f4f3ca', '#e4e9a7', .9],
+  ['Grüner Veltliner', 'Bleek', 'groenig', '#f2f3c6', '#e0e79f', .9],
+  ['Sauvignon Blanc', 'Bleek', 'groenig', '#f3f2c2', '#e2e49a', .9],
+  ['Riesling', 'Bleek', 'groenig', '#f5f0be', '#e7e093', .9],
+  ['Vermentino', 'Bleek', 'groenig', '#f5efbc', '#e6dd90', .9],
+  ['Verdejo', 'Licht', 'groenig tot strogeel', '#f5ebb0', '#e6d883', .92],
+  ['Chenin', 'Licht', 'strogeel', '#f4e6a4', '#e5cf74', .93],
+  ['Garganega', 'Licht', 'strogeel', '#f4e4a0', '#e4cb6e', .93],
+  ['Godello', 'Licht', 'strogeel', '#f3e19a', '#e3c766', .93],
+  ['Torrontés', 'Licht', 'strogeel', '#f3e098', '#e2c562', .93],
+  ['Chardonnay', 'Middel', 'strogeel tot goudgeel', '#f1d788', '#ddb64c', .95],
+  ['Viognier', 'Middel', 'goudgeel', '#efd078', '#d9aa3f', .95],
+  ['Gewürztraminer', 'Middel', 'goudgeel', '#eecb72', '#d5a338', .95]
+];
+function kleurVan(naam) { return KLEUR.find(x => naam.startsWith(x[0])); }
+function glasSvg(boven, onder, op) {
+  const id = 'kk' + boven.slice(1) + onder.slice(1);
+  const kom = 'M24 8C21 52 23 86 50 95C77 86 79 52 76 8';
+  return `<svg viewBox="0 0 100 150" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${boven}"/><stop offset="1" stop-color="${onder}"/></linearGradient><clipPath id="c${id}"><path d="${kom}Z"/></clipPath></defs><path d="${kom}" fill="#fcfaf9" stroke="#d6cdc8" stroke-width="1.6"/><g clip-path="url(#c${id})"><g stroke="#8d8d8d" stroke-width="2.6" stroke-linecap="round"><path d="M33 64h34M36 74h28M40 84h20"/></g><rect x="0" y="52" width="100" height="50" fill="url(#${id})" fill-opacity="${op}"/><ellipse cx="50" cy="52" rx="27" ry="3.2" fill="${boven}" fill-opacity="${Math.min(1, op + .05)}"/></g><path d="${kom}" fill="none" stroke="#cfc5c0" stroke-width="1.6"/><path d="M31 16C29 40 30 58 33 70" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/><path d="M50 95V134" stroke="#d6cdc8" stroke-width="2.6"/><ellipse cx="50" cy="136" rx="20" ry="4" fill="#ede7e4" stroke="#d6cdc8" stroke-width="1.4"/></svg>`;
+}
+function renderKleur() {
+  const el = $('dr-kk'); if (!el) return;
+  const l = D[S.drK].map(g => [g, kleurVan(g.naam)]).filter(x => x[1]).sort((a, b) => KLEUR.indexOf(a[1]) - KLEUR.indexOf(b[1]));
+  el.innerHTML = l.map(([g, k]) => `<div>${glasSvg(k[3], k[4], k[5])}<b>${esc(g.naam.split(' /')[0])}</b><span>${k[1]} · ${k[2]}</span></div>`).join('');
+}
+function naarKleurenkaart(k) {
+  S.drK = k; save();
+  location.hash = '#druiven';
+  setTimeout(() => { renderDruiven(); const d = $('dr-kleur'); if (d) { d.open = true; d.scrollIntoView({block: 'start'}); } }, 200);
+}
+
 /* ---------- vragenkaarten ---------- */
 const deck = $('deck');
 deck.style.position = 'relative';
@@ -887,7 +955,7 @@ function renderDeck() {
 <article class="qc" aria-label="Kaart ${q.n}">
 <div class="hd"><span class="pill" style="background:${PILL[q.kleur]}">${q.cat} · ${q.kleur.toLowerCase()}</span><span class="nr" style="color:${q.kleur === 'Wit' ? 'var(--wit)' : 'var(--rood)'}">${q.n}</span></div>
 <h2>${q.vraag}</h2>
-<p class="ui">${q.uitleg}${REF[q.n] ? ' Vergelijk met de tekeningen.' : ''}${GEUR[q.n] ? ' Twijfel je? Ruik ter vergelijking aan een geurbakje.' : ''}</p>
+<p class="ui">${q.uitleg}${REF[q.n] ? ' Vergelijk met de tekeningen.' : ''}${GEUR[q.n] ? ' Twijfel je? Ruik ter vergelijking aan een geurbakje.' : ''}</p>${q.n <= 3 ? `<button type="button" class="btn ghost kk-link" data-kk="${q.kleur === 'Wit' ? 'wit' : 'rood'}">Bekijk de kleurenkaart van alle druiven</button>` : ''}
 <ol>${q.opts.map((o, j) => REF[q.n] ? `<li class="rf">${REF[q.n][j]}<div><b>${o.l}</b><span>→ ${o.g}</span></div></li>` : `<li><b>${o.l}</b><span>→ ${o.g}</span>${GEUR[q.n] && GEUR[q.n][j] ? `<span class="ruik">Ruik aan: ${GEUR[q.n][j]}</span>` : ''}</li>`).join('')}</ol>
 ${q.n === 16 ? `<div class="acts"><a class="btn" href="#score">Naar mijn scoreblad</a><a class="btn ghost" href="#boom">Beslisboom</a><a class="btn ghost" href="#druiven">Druiven</a></div>` : ''}
 </article>`).join('');
@@ -924,6 +992,7 @@ deck.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); goCard(S.idx + 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); goCard(S.idx - 1); }
 });
+deck.addEventListener('click', e => { const b = e.target.closest('.kk-link'); if (b) naarKleurenkaart(b.dataset.kk); });
 $('sp-prev').onclick = () => goCard(S.idx - 1);
 $('sp-next').onclick = () => goCard(S.idx + 1);
 $('sp-rood').onclick = () => { SC.k = 'rood'; saveSC(); renderScore(); if (S.kleur !== 'rood') { S.kleur = 'rood'; S.idx = 0; renderDeck(); goCard(0, false); } };
@@ -975,6 +1044,7 @@ function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 function meter(v, c) { let s = ''; for (let i = 1; i <= 5; i++) s += `<i style="${i <= v ? 'background:' + c : ''}"></i>`; return `<span aria-label="${v} op 5">${s}</span>`; }
 function renderDruiven() {
   seg('dr-rood', 'dr-wit', S.drK === 'rood' ? 0 : 1);
+  renderKleur();
   const c = KCOL[S.drK];
   $('dr-list').innerHTML = D[S.drK].map((g, i) => `
 <article class="gc${S.hl === slug(g.naam) ? ' hl' : ''}" id="g-${slug(g.naam)}">
