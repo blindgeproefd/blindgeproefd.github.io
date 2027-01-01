@@ -474,8 +474,9 @@ nav.tabs a.on{color:var(--rood)}
 .qz-q{font-family:"DM Serif Display",Georgia,serif;font-size:25px;line-height:1.2;margin:6px 0 12px}
 .qz-o{display:flex;flex-direction:column;gap:8px}
 .qz-o button{text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:16.5px;color:var(--ink);min-height:48px}
-.qz-o button.ok{border-color:#2f6b3a;background:#e6f2e6}
-.qz-o button.nok{border-color:var(--rood);background:#f7e4e8}
+.qz-o button:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:currentColor}
+.qz-o button.ok,.qz-o button.ok:disabled{border:2px solid #2f6b3a;background:#e6f2e6;color:#15381c;font-weight:700}
+.qz-o button.nok,.qz-o button.nok:disabled{border:2px solid var(--rood);background:#f7e4e8;color:#5a1020;font-weight:700}
 .qz-dots{display:flex;gap:5px;margin:4px 0}
 .qz-dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .qz-dots i.ok{background:#2f6b3a}.qz-dots i.nok{background:var(--rood)}.qz-dots i.cur{background:var(--ink)}
@@ -1886,7 +1887,9 @@ function maakQuiz() {
     const txt = t === 'streek' ? `Welke druif vind je vooral in: <i>${esc(g.streek)}</i>?` : t === 'aroma' ? `Welke ${k === 'rood' ? 'rode' : 'witte'} druif ruikt vaak naar <i>${esc(g.aroma)}</i>?` : `Over welke druif gaat het? <i>${esc(g.tip.replace(new RegExp(g.naam.split(' /')[0], 'gi'), '…'))}</i>`;
     qs.push({q: txt, a: g.naam, o});
   }
-  return {qs: shuf(qs), i: 0, ok: [], keuze: null};
+  const lijst = shuf(qs), plek = shuf(lijst.map((_, i) => i % 4));
+  lijst.forEach((q, i) => { const rest = shuf(q.o.filter(x => x !== q.a)); rest.splice(Math.min(plek[i], rest.length), 0, q.a); q.o = rest; });
+  return {qs: lijst, i: 0, ok: [], keuze: null};
 }
 let QZ = null;
 function niveau(n) {
@@ -1910,7 +1913,7 @@ window.renderQuiz = function () {
   }
   const q = QZ.qs[QZ.i];
   $('qz').innerHTML = `<div class="qz-dots">${dots}</div><p style="margin:10px 0 0;color:var(--mut)">Vraag ${QZ.i + 1} van ${n}</p><div class="qz-q">${q.q}</div>
-<div class="qz-o">${q.o.map(o => `<button type="button" data-o="${esc(o)}" class="${QZ.keuze ? (o === q.a ? 'ok' : o === QZ.keuze ? 'nok' : '') : ''}"${QZ.keuze ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+<div class="qz-o">${q.o.map(o => `<button type="button" data-o="${esc(o)}" class="${QZ.keuze ? (o === q.a ? 'ok' : o === QZ.keuze ? 'nok' : '') : ''}"${QZ.keuze ? ' disabled' : ''}>${QZ.keuze && o === q.a ? '✓ ' : QZ.keuze && o === QZ.keuze ? '✗ ' : ''}${esc(o)}</button>`).join('')}</div>
 ${QZ.keuze ? `<p style="margin:12px 0 8px"><b>${QZ.keuze === q.a ? 'Juist!' : 'Helaas, het is ' + esc(q.a) + '.'}</b></p><button class="btn" type="button" id="qz-next">${QZ.i + 1 < n ? 'Volgende vraag' : 'Bekijk je niveau'}</button>` : ''}`;
 };
 $('qz').addEventListener('click', e => {
