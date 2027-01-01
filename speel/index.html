@@ -219,6 +219,10 @@ nav.tabs a.on{color:var(--rood)}
 .qc li{border-radius:12px;background:var(--soft);padding:12px 14px}
 .qc li b{display:block;font-size:17px}
 .qc li span{display:block;color:var(--mut);font-size:15px;margin-top:2px}
+.qc li.rf{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px}
+.qc li.rf svg{width:64px;height:64px;display:block}
+.ch button.rf{display:inline-flex;align-items:center;gap:8px;padding-left:6px}
+.ch button.rf svg{width:32px;height:32px;flex:none}
 .qc .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .nav2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
 .nav2 .dots{grid-column:1/-1;grid-row:1;margin-bottom:4px}
@@ -823,6 +827,30 @@ addEventListener('hashchange', route);
 
 function seg(a, b, on) { $(a).classList.toggle('on', on === 0); $(b).classList.toggle('on', on === 1); $(a).setAttribute('aria-pressed', on === 0); $(b).setAttribute('aria-pressed', on === 1); }
 
+
+/* ---------- voorbeeldtekeningen bij kijkvragen ---------- */
+const REF = (() => {
+  const W = (inner, bg) => `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="1" y="1" width="62" height="62" rx="12" fill="${bg || '#fff'}" stroke="#e3d9d4"/>${inner}</svg>`;
+  const lijn = '<g stroke="#8d8d8d" stroke-width="2.4" stroke-linecap="round"><path d="M13 24h38M13 32h32M13 40h36"/></g>';
+  const diep = (c, op) => W(`${lijn}<ellipse cx="32" cy="32" rx="26" ry="17" fill="${c}" fill-opacity="${op}"/>`);
+  const rand = rim => { const id = 'rg' + rim.slice(1); return W(`<defs><radialGradient id="${id}"><stop offset="0" stop-color="#3a0613"/><stop offset=".5" stop-color="#4c0b1d"/><stop offset=".8" stop-color="${rim}"/><stop offset=".93" stop-color="${rim}" stop-opacity=".75"/><stop offset="1" stop-color="${rim}" stop-opacity=".25"/></radialGradient></defs><ellipse cx="32" cy="32" rx="28" ry="19" fill="url(#${id})"/>`); };
+  const wit = (c, e) => W(`<ellipse cx="32" cy="32" rx="26" ry="17" fill="${c}" stroke="${e}" stroke-width="2.5"/>`);
+  const traan = (n, w, r, len) => {
+    let p = '';
+    for (let i = 0; i < n; i++) {
+      const x = (12 + 40 / (n - 1) * i).toFixed(1), l = len * (.78 + .44 * ((i * 7) % 5) / 4);
+      p += `<path d="M${x} 11v${l.toFixed(1)}" stroke="#a63a50" stroke-opacity=".5" stroke-width="${w}" stroke-linecap="round"/><circle cx="${x}" cy="${(11 + l).toFixed(1)}" r="${r}" fill="#a63a50" fill-opacity=".8"/>`;
+    }
+    return W(`<rect x="5" y="5" width="54" height="7" rx="3" fill="#a63a50" fill-opacity=".22"/>${p}<path d="M2 51q30 5 60 0v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#a63a50" fill-opacity=".55"/>`, '#fbf6f4');
+  };
+  return {
+    1: [diep('#c2424f', .38), diep('#801a2d', .78), diep('#38060f', 1)],
+    2: [rand('#7b3e93'), rand('#c8233f'), rand('#c46a33')],
+    3: [wit('#f3f5d3', '#cfdd8e'), wit('#f4e196', '#dfc463'), wit('#e8b848', '#c4942a')],
+    4: [traan(9, 1, 1.3, 13), traan(6, 2.4, 2.4, 21), traan(4, 4.6, 3.8, 29)]
+  };
+})();
+
 /* ---------- vragenkaarten ---------- */
 const deck = $('deck');
 deck.style.position = 'relative';
@@ -835,8 +863,8 @@ function renderDeck() {
 <article class="qc" aria-label="Kaart ${q.n}">
 <div class="hd"><span class="pill" style="background:${PILL[q.kleur]}">${q.cat} · ${q.kleur.toLowerCase()}</span><span class="nr" style="color:${q.kleur === 'Wit' ? 'var(--wit)' : 'var(--rood)'}">${q.n}</span></div>
 <h2>${q.vraag}</h2>
-<p class="ui">${q.uitleg}</p>
-<ol>${q.opts.map(o => `<li><b>${o.l}</b><span>→ ${o.g}</span></li>`).join('')}</ol>
+<p class="ui">${q.uitleg}${REF[q.n] ? ' Vergelijk met de tekeningen.' : ''}</p>
+<ol>${q.opts.map((o, j) => REF[q.n] ? `<li class="rf">${REF[q.n][j]}<div><b>${o.l}</b><span>→ ${o.g}</span></div></li>` : `<li><b>${o.l}</b><span>→ ${o.g}</span></li>`).join('')}</ol>
 ${q.n === 16 ? `<div class="acts"><a class="btn" href="#score">Naar mijn scoreblad</a><a class="btn ghost" href="#boom">Beslisboom</a><a class="btn ghost" href="#druiven">Druiven</a></div>` : ''}
 </article>`).join('');
   $('sp-dots').innerHTML = cs.map(() => '<i></i>').join('');
@@ -1119,7 +1147,7 @@ function renderScore() {
   seg('sc-A', 'sc-B', w === 'A' ? 0 : 1);
   if (document.activeElement !== $('sc-name')) $('sc-name').value = SC.naam;
   const ans = SC[k][w];
-  $('sc-rows').innerHTML = Object.keys(z).map(q => `<div class="qrow"><div class="t"><b>${q}</b>${QTXT[q]}</div><div class="ch">${OPTW[q].map(o => `<button type="button" data-q="${q}" data-o="${o}" class="${ans[q] === o ? 'on' : ''}" aria-pressed="${ans[q] === o}">${o}</button>`).join('')}</div></div>`).join('');
+  $('sc-rows').innerHTML = Object.keys(z).map(q => `<div class="qrow"><div class="t"><b>${q}</b>${QTXT[q]}</div><div class="ch">${OPTW[q].map((o, j) => `<button type="button" data-q="${q}" data-o="${o}" class="${ans[q] === o ? 'on' : ''}${REF[q] ? ' rf' : ''}" aria-pressed="${ans[q] === o}">${REF[q] ? REF[q][j] : ''}${o}</button>`).join('')}</div></div>`).join('');
   const c = counts(k, w), mx = Math.max(...c), n = Object.keys(ans).length;
   $('sc-tally-h').textContent = `Telling wijn ${w} (${n} van ${Object.keys(z).length} vragen)`;
   $('sc-tally').innerHTML = names.map((nm, i) => `<div class="${c[i] === mx && mx > 0 ? 'hi' : ''}"><span>${i + 1} ${nm}</span><i style="width:${mx ? Math.max(4, c[i] / Object.keys(z).length * 100) : 4}%;${c[i] === mx && mx > 0 ? 'background:' + col : ''}"></i><span>${c[i]}</span></div>`).join('');
