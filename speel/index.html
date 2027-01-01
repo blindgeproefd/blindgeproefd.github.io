@@ -943,6 +943,7 @@ function naarKleurenkaart(k) {
   setTimeout(() => { renderDruiven(); const d = $('dr-kleur'); if (d) { d.open = true; d.scrollIntoView({block: 'start'}); } }, 200);
 }
 
+const uniqRef = (svg, sfx) => svg.replace(/(id="|url\(#)(rg[0-9a-f]+)/g, '$1$2' + sfx);
 /* ---------- vragenkaarten ---------- */
 const deck = $('deck');
 deck.style.position = 'relative';
@@ -956,7 +957,7 @@ function renderDeck() {
 <div class="hd"><span class="pill" style="background:${PILL[q.kleur]}">${q.cat} · ${q.kleur.toLowerCase()}</span><span class="nr" style="color:${q.kleur === 'Wit' ? 'var(--wit)' : 'var(--rood)'}">${q.n}</span></div>
 <h2>${q.vraag}</h2>
 <p class="ui">${q.uitleg}${REF[q.n] ? ' Vergelijk met de tekeningen.' : ''}${GEUR[q.n] ? ' Twijfel je? Ruik ter vergelijking aan een geurbakje.' : ''}</p>${q.n <= 3 ? `<button type="button" class="btn ghost kk-link" data-kk="${q.kleur === 'Wit' ? 'wit' : 'rood'}">Bekijk de kleurenkaart van alle druiven</button>` : ''}
-<ol>${q.opts.map((o, j) => REF[q.n] ? `<li class="rf">${REF[q.n][j]}<div><b>${o.l}</b><span>→ ${o.g}</span></div></li>` : `<li><b>${o.l}</b><span>→ ${o.g}</span>${GEUR[q.n] && GEUR[q.n][j] ? `<span class="ruik">Ruik aan: ${GEUR[q.n][j]}</span>` : ''}</li>`).join('')}</ol>
+<ol>${q.opts.map((o, j) => REF[q.n] ? `<li class="rf">${uniqRef(REF[q.n][j], 'd')}<div><b>${o.l}</b><span>→ ${o.g}</span></div></li>` : `<li><b>${o.l}</b><span>→ ${o.g}</span>${GEUR[q.n] && GEUR[q.n][j] ? `<span class="ruik">Ruik aan: ${GEUR[q.n][j]}</span>` : ''}</li>`).join('')}</ol>
 ${q.n === 16 ? `<div class="acts"><a class="btn" href="#score">Naar mijn scoreblad</a><a class="btn ghost" href="#boom">Beslisboom</a><a class="btn ghost" href="#druiven">Druiven</a></div>` : ''}
 </article>`).join('');
   $('sp-dots').innerHTML = cs.map(() => '<i></i>').join('');
@@ -1241,7 +1242,7 @@ function renderScore() {
   seg('sc-A', 'sc-B', w === 'A' ? 0 : 1);
   if (document.activeElement !== $('sc-name')) $('sc-name').value = SC.naam;
   const ans = SC[k][w];
-  $('sc-rows').innerHTML = Object.keys(z).map(q => `<div class="qrow"><div class="t"><b>${q}</b>${QTXT[q]}</div><div class="ch">${OPTW[q].map((o, j) => `<button type="button" data-q="${q}" data-o="${o}" class="${ans[q] === o ? 'on' : ''}${REF[q] ? ' rf' : ''}" aria-pressed="${ans[q] === o}">${REF[q] ? REF[q][j] : ''}${o}</button>`).join('')}</div></div>`).join('');
+  $('sc-rows').innerHTML = Object.keys(z).map(q => `<div class="qrow"><div class="t"><b>${q}</b>${QTXT[q]}</div><div class="ch">${OPTW[q].map((o, j) => `<button type="button" data-q="${q}" data-o="${o}" class="${ans[q] === o ? 'on' : ''}${REF[q] ? ' rf' : ''}" aria-pressed="${ans[q] === o}">${REF[q] ? uniqRef(REF[q][j], 's') : ''}${o}</button>`).join('')}</div></div>`).join('');
   const c = counts(k, w), mx = Math.max(...c), n = Object.keys(ans).length;
   $('sc-tally-h').textContent = `Telling wijn ${w} (${n} van ${Object.keys(z).length} vragen)`;
   $('sc-tally').innerHTML = names.map((nm, i) => `<div class="${c[i] === mx && mx > 0 ? 'hi' : ''}"><span>${i + 1} ${nm}</span><i style="width:${mx ? Math.max(4, c[i] / Object.keys(z).length * 100) : 4}%;${c[i] === mx && mx > 0 ? 'background:' + col : ''}"></i><span>${c[i]}</span></div>`).join('');
