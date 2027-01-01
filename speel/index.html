@@ -934,7 +934,7 @@ function glasSvg(boven, onder, op) {
 }
 function renderKleur() {
   const el = $('dr-kk'); if (!el) return;
-  $('dr-kk-tip').textContent = S.drK === 'rood' ? 'Een richtlijn voor rode wijn: dikke schillen (Syrah, Malbec) geven een diepe kleur, dunne schillen (Pinot Noir, Grenache) een lichte. Jonge rode wijn heeft een paarse rand. Hoe ouder de wijn, hoe meer de rand naar baksteen of oranje kleurt.' : 'Een richtlijn voor witte wijn: jonge, frisse wijn is bleek met een groene schijn. Rijping op eikenhout of een warm klimaat maakt de kleur goudgeler. Neigt een witte wijn naar bruin of amber, dan is hij vaak al wat oud.';
+  $('dr-kk-tip').textContent = S.drK === 'rood' ? 'Een richtlijn voor rode wijn: de kleur komt uit de schil van de druif, want het sap zelf is kleurloos. Druiven met een dikke schil (Syrah, Malbec) geven een diepe kleur, druiven met een dunne schil (Pinot Noir, Grenache) een lichte. Jonge rode wijn heeft een paarse rand. Hoe ouder de wijn, hoe meer de rand naar baksteen of oranje kleurt.' : 'Een richtlijn voor witte wijn: jonge, frisse wijn is bleek met een groene schijn. Rijping op eikenhout of een warm klimaat maakt de kleur goudgeler. Neigt een witte wijn naar bruin of amber, dan is hij vaak al wat oud.';
   const l = D[S.drK].map(g => [g, kleurVan(g.naam)]).filter(x => x[1]).sort((a, b) => KLEUR.indexOf(a[1]) - KLEUR.indexOf(b[1]));
   el.innerHTML = l.map(([g, k]) => `<div>${glasSvg(k[3], k[4], k[5])}<b>${esc(g.naam.split(' /')[0])}</b><span>${k[1]} · ${k[2]}</span></div>`).join('');
 }
