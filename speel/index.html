@@ -223,6 +223,10 @@ nav.tabs a.on{color:var(--rood)}
 .qc li.rf svg{width:64px;height:64px;display:block}
 .ch button.rf{display:inline-flex;align-items:center;gap:8px;padding-left:6px}
 .ch button.rf svg{width:32px;height:32px;flex:none}
+.qc li span.ruik{color:var(--ink);font-size:14px;font-style:italic;margin-top:6px}
+.twijfel{margin-top:12px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft)}
+.twijfel h3{font-size:18px;margin:0 0 4px}
+.twijfel ul{margin:0;padding-left:20px}
 .qc .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .nav2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
 .nav2 .dots{grid-column:1/-1;grid-row:1;margin-bottom:4px}
@@ -642,6 +646,7 @@ nav.tabs a.on{color:var(--rood)}
 <p><b>Vanaf 3 spelers.</b> Eén persoon kiest twee wijnen, de anderen raden de druif.</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px"><a class="btn" href="#leider">Naar de spelleider</a><a class="btn ghost" href="#quiz">Eerst de wijnquiz</a></div>
 <p><b>Je hebt nodig:</b> 2 flessen van dezelfde kleur, elk van een andere druif (wijn van één druif, dat staat op het etiket), per speler een glas per wijn en deze app.</p>
+<p><b>Handig voor de geurvragen:</b> zet een paar bakjes klaar om aan te ruiken, zoals vers gemalen zwarte peper, een gedroogde pruim, bramen- en aardbeienconfituur en vanillesuiker. Bij witte wijn: citroen, perzik en ananas. Zo heb je een referentiepunt als je twijfelt over een geur.</p>
 <ol>
 <li>De spelleider kiest twee druiven, bedekt de etiketten, noemt de wijnen <b>A</b> en <b>B</b> en geeft ze vooraf in bij <a href="#leider" style="color:inherit;font-weight:700">Spelleider</a>.</li>
 <li>Kies samen een niveau: <b>Instap</b> (je weet welke 2 druiven), <b>Gevorderd</b> (4 druiven), <b>Expert</b> (alle 8) of <b>Meester</b> (ook de vrijgespeelde druiven).</li>
@@ -851,6 +856,25 @@ const REF = (() => {
   };
 })();
 
+
+const GEUR = {
+  5: ['aardbeien- of frambozenconfituur', 'bramen- of cassisconfituur', 'een gedroogde pruim'],
+  6: ['een schijfje citroen of een stukje groene appel', 'een stukje perzik of abrikoos (uit blik mag ook)', 'een stukje ananas of mango'],
+  7: ['een reepje groene paprika', 'een roos of een viooltjessnoepje', 'vers gemalen zwarte peper'],
+  8: ['vanillesuiker of een geroosterde boterham']
+};
+function twijfel(k, ww) {
+  const z = D.zt[k], names = D.names[k], cc = counts(k, ww);
+  const ord = names.map((_, i) => i).sort((a, b) => cc[b] - cc[a]);
+  const [i1, i2] = ord;
+  if (!(cc[i1] > 0) || cc[i1] - cc[i2] > 2 || Object.keys(SC[k][ww]).length < 5) return '';
+  const n1 = names[i1], n2 = names[i2];
+  const qs = [1, 2, 3, 10, 11, 12, 13].filter(q => z[q] && z[q][i1] && z[q][i2] && z[q][i1] !== '–' && z[q][i2] !== '–' && !parts(z[q][i1]).some(p => parts(z[q][i2]).includes(p))).slice(0, 4);
+  if (!qs.length) return '';
+  const tip = VERW[[n1, n2].sort().join('|')];
+  return `<div class="twijfel"><h3>Wijn ${ww}: twijfel tussen ${esc(n1)} en ${esc(n2)}?</h3><p style="margin:0 0 6px">Controleer nog eens, zonder te ruiken:</p><ul>${qs.map(q => `<li><b>${QNAME[q]}</b> (kaart ${q}): ${esc(n1)} <b>${esc(z[q][i1].replace(/\*/g, ''))}</b>, ${esc(n2)} <b>${esc(z[q][i2].replace(/\*/g, ''))}</b></li>`).join('')}</ul>${tip ? `<p style="margin:6px 0 0">${tip}</p>` : ''}</div>`;
+}
+
 /* ---------- vragenkaarten ---------- */
 const deck = $('deck');
 deck.style.position = 'relative';
@@ -863,8 +887,8 @@ function renderDeck() {
 <article class="qc" aria-label="Kaart ${q.n}">
 <div class="hd"><span class="pill" style="background:${PILL[q.kleur]}">${q.cat} · ${q.kleur.toLowerCase()}</span><span class="nr" style="color:${q.kleur === 'Wit' ? 'var(--wit)' : 'var(--rood)'}">${q.n}</span></div>
 <h2>${q.vraag}</h2>
-<p class="ui">${q.uitleg}${REF[q.n] ? ' Vergelijk met de tekeningen.' : ''}</p>
-<ol>${q.opts.map((o, j) => REF[q.n] ? `<li class="rf">${REF[q.n][j]}<div><b>${o.l}</b><span>→ ${o.g}</span></div></li>` : `<li><b>${o.l}</b><span>→ ${o.g}</span></li>`).join('')}</ol>
+<p class="ui">${q.uitleg}${REF[q.n] ? ' Vergelijk met de tekeningen.' : ''}${GEUR[q.n] ? ' Twijfel je? Ruik ter vergelijking aan een geurbakje.' : ''}</p>
+<ol>${q.opts.map((o, j) => REF[q.n] ? `<li class="rf">${REF[q.n][j]}<div><b>${o.l}</b><span>→ ${o.g}</span></div></li>` : `<li><b>${o.l}</b><span>→ ${o.g}</span>${GEUR[q.n] && GEUR[q.n][j] ? `<span class="ruik">Ruik aan: ${GEUR[q.n][j]}</span>` : ''}</li>`).join('')}</ol>
 ${q.n === 16 ? `<div class="acts"><a class="btn" href="#score">Naar mijn scoreblad</a><a class="btn ghost" href="#boom">Beslisboom</a><a class="btn ghost" href="#druiven">Druiven</a></div>` : ''}
 </article>`).join('');
   $('sp-dots').innerHTML = cs.map(() => '<i></i>').join('');
@@ -1156,7 +1180,7 @@ function renderScore() {
 <tfoot><tr><td>Aantal</td>${c.map(x => `<td>${x}</td>`).join('')}</tr></tfoot>`;
   const best = (ww) => { const cc = counts(k, ww), m = Math.max(...cc); return m > 0 ? names.filter((_, i) => cc[i] === m).join(' of ') : ''; };
   const bA = best('A'), bB = best('B');
-  $('sc-res').innerHTML = (bA || bB) ? `<div class="res2" style="background:${k === 'rood' ? '#7a1f33' : '#7a5c0e'}"><span style="font-weight:600;color:#f3dfe3">Beste gok volgens de telling</span>${bA ? `<h3>A: ${bA}</h3>` : ''}${bB ? `<h3>B: ${bB}</h3>` : ''}<p style="margin:4px 0 0">Controleer met de beslisboom en lees bij twijfel "Herken hem aan" bij Druiven.</p></div>` : '';
+  $('sc-res').innerHTML = (bA || bB) ? `<div class="res2" style="background:${k === 'rood' ? '#7a1f33' : '#7a5c0e'}"><span style="font-weight:600;color:#f3dfe3">Beste gok volgens de telling</span>${bA ? `<h3>A: ${bA}</h3>` : ''}${bB ? `<h3>B: ${bB}</h3>` : ''}<p style="margin:4px 0 0">Controleer met de beslisboom en lees bij twijfel "Herken hem aan" bij Druiven.</p></div>${twijfel(k, 'A')}${twijfel(k, 'B')}` : '';
   const dec = SC[k].dec;
   const opts = sel => `<option value="">Kies een druif</option>` + D[k].map(g => `<option ${sel === g.naam ? 'selected' : ''}>${g.naam}</option>`).join('');
   if (!$('sc-dec').contains(document.activeElement)) $('sc-dec').innerHTML = ['A', 'B'].map(x => `
@@ -1185,6 +1209,7 @@ $('sc-clear-yes').onclick = () => { SC[SC.k] = {A: {}, B: {}, dec: {}, real: {}}
 
 /* ---------- nabespreking na de onthulling ---------- */
 const VERW = {
+  'Merlot|Syrah / Shiraz': 'Allebei donker en fruitig, en een zachte Shiraz uit een warm land lijkt sterk op Merlot. Let vooral op wat je ziet en voelt: Syrah heeft een paarse rand, voelt steviger en stroever en laat een warm gevoel achter in je keel. Merlot is robijnrood, zacht en rond. Ruik je zwarte peper, gerookt vlees of bosbes? Dan is het Syrah.',
   'Chardonnay|Pinot Grigio': 'Een Chardonnay zonder hout is vrij neutraal (appel, peer, citrus), net als Pinot Grigio. De boter-, vanille- en toastgeuren die Chardonnay verraden, komen van het hout. Het verschil zit dan vooral in je mond: Chardonnay is voller en ronder, Pinot Grigio is licht en heeft vaak een bittertje (amandel) in de afdronk.',
   'Albariño|Sauvignon Blanc': 'Allebei fris en citrusachtig. Sauvignon Blanc ruikt groener (gras, buxus, groene paprika), Albariño eerder naar perzik en heeft iets zilts.',
   'Gewürztraminer|Viognier': 'Allebei geurig, vol en met weinig zuur. Gewürztraminer ruikt naar lychee en rozen, Viognier naar abrikoos en perzik.',
