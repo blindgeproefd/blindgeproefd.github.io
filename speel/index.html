@@ -156,6 +156,8 @@ nav.tabs a.on{color:var(--rood)}
 <div class="go">
 <a class="big hoe" href="#regels"><b>Hoe speel je?</b><span>Alleen, met z'n tweeën, met spelleider of in groep tot 10 spelers.</span></a>
 <a class="wide" href="#quiz"><b>Test je wijnkennis</b><span>8 snelle vragen. De app raadt je een niveau aan.</span></a>
+<a href="#geur"><b>Geurtraining</b><span>Train je neus met peper, pruim en vanille uit je keuken.</span></a>
+<a href="#stats"><b>Mijn statistiek</b><span>Welke druiven herken je, en welke verwar je?</span></a>
 <a class="big" href="#spelen"><b>Start een ronde</b><span>Kies rood of wit en veeg door de vragenkaarten.</span></a>
 <a class="big" href="#leider"><b>Spelleider</b><span>Geef de wijnen vooraf in en onthul ze op het einde.</span></a>
 <a class="wide" href="#regels-vind"><b>Zo vind je de druif</b><span>Uitleg met voorbeeld.</span></a>
@@ -484,6 +486,45 @@ nav.tabs a.on{color:var(--rood)}
 </style>
 <div class="top"><div class="wrap"><h1>Wijnquiz</h1><p>Test je voorkennis voor je begint. De app raadt je een niveau aan.</p></div></div>
 <div class="wrap" id="qz" aria-live="polite"></div>
+</section>
+
+<style>
+.st-big{display:flex;gap:10px;margin:14px 0 6px}
+.st-big div{flex:1;background:var(--soft);border-radius:14px;padding:12px;text-align:center}
+.st-big b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:34px;color:var(--rood);line-height:1.1}
+.st-big span{font-size:14px;color:var(--mut)}
+.st-list{display:flex;flex-direction:column;gap:7px}
+.st-list div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:15px}
+.st-list i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.st-list u{display:block;height:100%;border-radius:7px}
+.st-n{font-weight:700}.st-c{text-align:right;color:var(--mut)}
+.st-v{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;background:var(--card)}
+.st-v p{margin:4px 0}
+#st h2,#gt h2{margin:20px 0 8px;font-size:24px}
+.gt-l{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}
+.gt-l label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.gt-l input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none}
+.gt-l b{display:block}.gt-l small{display:block;color:var(--mut);font-size:14px}
+.gt-n{font-size:18px;line-height:1.8}
+.gt-r{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px}
+.gt-r label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.gt-u{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.gt-u li{padding:10px 12px;border-radius:12px;border:2px solid var(--line)}
+.gt-u li.ok{border-color:#2f6b3a;background:#e6f2e6;color:#15381c}
+.gt-u li.nok{border-color:var(--rood);background:#f7e4e8;color:#5a1020}
+.gt-u small{display:block;margin-top:4px;font-size:14px}
+.weetje{margin-top:12px;border-radius:14px;padding:12px 14px;background:#fbf1d6;border:1.5px solid #e8d29a}
+.weetje h3{font-size:17px;margin:0 0 4px}
+.weetje p{margin:4px 0}
+</style>
+<section class="view" id="v-stats">
+<div class="top"><div class="wrap"><h1>Mijn proefstatistiek</h1><p>Welke druiven herken je goed, en welke verwar je?</p></div></div>
+<div class="wrap" id="st"></div>
+</section>
+
+<section class="view" id="v-geur">
+<div class="top"><div class="wrap"><h1>Geurtraining</h1><p>Train je neus met dingen uit je keuken.</p></div></div>
+<div class="wrap" id="gt"></div>
 </section>
 
 <section class="view" id="v-groep">
@@ -821,7 +862,7 @@ function save() {
 window.claude?.hot?.snapshot?.(() => Object.assign({}, S, {SC, LD}));
 
 /* ---------- routing ---------- */
-const VIEWS = ['start', 'spelen', 'score', 'leider', 'boom', 'druiven', 'regels', 'fav', 'quiz', 'groep'];
+const VIEWS = ['start', 'spelen', 'score', 'leider', 'boom', 'druiven', 'regels', 'fav', 'quiz', 'groep', 'stats', 'geur'];
 function route() {
   let h = location.hash.slice(1) || 'start';
   let anchor = '';
@@ -831,6 +872,8 @@ function route() {
   if (h === 'hoe') h = 'regels';
   if (h === 'quiz' && window.renderQuiz) renderQuiz();
   if (h === 'groep') renderGroep();
+  if (h === 'stats' && window.renderStats) renderStats();
+  if (h === 'geur' && window.renderGeur) renderGeur();
   if (!VIEWS.includes(h)) h = 'start';
   for (const v of VIEWS) $('v-' + v).classList.toggle('on', v === h);
   document.querySelectorAll('nav.tabs a').forEach(a => {
@@ -1357,7 +1400,8 @@ function renderReal() {
     if (r['a' + x]) { pts += 1; lines.push(`Alcohol ${x} juist, +1`); }
   }
   shareState(k, pts, lines.length ? [['A', dec.gA, r.gA], ['B', dec.gB, r.gB]] : null);
-  $('sc-nab').innerHTML = nabespreking(k, dec, r);
+  const wj = [...new Set([r.gA, r.gB].filter(Boolean))].filter(n => window.WEETJE && WEETJE[n]);
+  $('sc-nab').innerHTML = nabespreking(k, dec, r) + (wj.length ? `<div class="weetje"><h3>Wist je dat?</h3>${wj.map(n => `<p><b>${esc(n.split(' /')[0])}:</b> ${WEETJE[n]}</p>`).join('')}</div>` : '') + (lines.length ? '<p style="margin-top:10px"><a href="#stats" style="color:inherit;font-weight:700">Bekijk je proefstatistiek</a></p>' : '');
   $('sc-pts').innerHTML = lines.length ? `${lines.join('<br>')}<br><b style="font-size:20px">Punten deze ronde: ${pts}</b>` : 'Kies bij "Mijn besluit" je gok en hierboven de echte druif, dan verschijnen je punten.';
 }
 $('sc-real').addEventListener('change', e => {
@@ -1366,6 +1410,7 @@ $('sc-real').addEventListener('change', e => {
   r[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
   const dec = SC[SC.k].dec;
   if (!SC[SC.k].tel && ((r.gA && dec.gA) || (r.gB && dec.gB))) { SC[SC.k].tel = true; saveSC(); telRonde(); }
+  if (window.histRec) histRec(SC.k, r, dec);
   if (r.gA && r.gB && dec.gA === r.gA && dec.gB === r.gB) badge('neus');
   if (r.gA && r.gB && dec.gA === r.gA && dec.gB === r.gB && r.sA && r.sB && r.aA && r.aB) badge('perfect');
   saveSC(); renderReal();
@@ -1473,14 +1518,14 @@ function favVanSpel(naam, kleur) { location.hash = 'fav'; favOpen({druif: naam, 
 favLoad();
 
 /* ---------- score delen ---------- */
-const APP_URL = 'https://blindgeproefd.github.io/';
+const APP_URL = 'https://www.blindgeproefd.com/';
 const SH = {};
 function shareState(k, pts, rows) {
   const box = $('sc-share');
   if (!rows) { box.hidden = true; return; }
   const juist = rows.filter(r => r[1] && r[2] && r[1] === r[2]).length, tot = rows.filter(r => r[2]).length;
-  Object.assign(SH, {k, pts, juist, tot, naam: (SC.naam || '').trim()});
-  SH.text = `🍷 Ik speelde Blind geproefd: ${pts} punt${pts === 1 ? '' : 'en'}${tot ? ` en ${juist} van de ${tot} druiven juist geraden` : ''}! Proef jij beter, zonder etiket? Speel mee (18+):`;
+  Object.assign(SH, {k, pts, juist, tot, naam: (SC.naam || '').trim(), raak: rows.filter(r => r[1] && r[1] === r[2]).map(r => r[2].split(' /')[0])});
+  SH.text = `🍷 Ik speelde Blind geproefd: ${pts} punt${pts === 1 ? '' : 'en'}${tot ? ` en ${juist} van de ${tot} druiven juist geraden` : ''}${SH.raak.length ? ` (${SH.raak.join(' en ')} herkend!)` : ''}! Proef jij beter, zonder etiket? Speel mee (18+):`;
   $('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(SH.text + ' ' + APP_URL);
   $('sh-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(APP_URL);
   $('sh-favs').innerHTML = rows.filter(r => r[2]).map(r => `<button class="btn ghost" type="button" data-fvg="${esc(r[2])}">Lekker? Bewaar wijn ${r[0]} bij favorieten</button>`).join('');
@@ -1497,9 +1542,11 @@ async function scoreBeeld() {
   x.font = '600 40px Inter, Arial, sans-serif'; x.fillText(SH.naam ? SH.naam + ' scoorde' : 'Mijn score', 540, 330);
   x.fillStyle = '#fff'; x.font = '260px "DM Serif Display", Georgia, serif'; x.fillText(String(SH.pts), 540, 590);
   x.fillStyle = '#f3dfe3'; x.font = '600 44px Inter, Arial, sans-serif'; x.fillText(SH.pts === 1 ? 'punt' : 'punten', 540, 660);
-  if (SH.tot) { x.font = '40px Inter, Arial, sans-serif'; x.fillText(`${SH.juist} van de ${SH.tot} druiven juist geraden`, 540, 740); }
-  x.font = '600 40px Inter, Arial, sans-serif'; x.fillText('Proef jij beter, zonder etiket?', 540, 840);
-  x.fillStyle = '#fff'; x.font = '700 32px Inter, Arial, sans-serif'; x.fillText('Alcohol schaadt de gezondheid · 18+', 540, 1000);
+  if (SH.tot) { x.font = '40px Inter, Arial, sans-serif'; x.fillText(`${SH.juist} van de ${SH.tot} druiven juist geraden`, 540, 730); }
+  if (SH.raak && SH.raak.length) { x.fillStyle = '#fff'; x.font = 'italic 44px "DM Serif Display", Georgia, serif'; x.fillText('Herkend: ' + SH.raak.join(' en '), 540, 790); x.fillStyle = '#f3dfe3'; }
+  x.font = '600 40px Inter, Arial, sans-serif'; x.fillText('Proef jij beter, zonder etiket?', 540, 860);
+  x.fillStyle = '#fff'; x.font = '600 34px Inter, Arial, sans-serif'; x.fillText('www.blindgeproefd.com', 540, 950); x.fillStyle = '#f3dfe3';
+  x.fillStyle = '#fff'; x.font = '700 30px Inter, Arial, sans-serif'; x.fillText('Alcohol schaadt de gezondheid · 18+', 540, 1020);
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
 $('sh-go').onclick = async () => {
@@ -1835,7 +1882,8 @@ const BADGES = [
   ['fav', '❤️', 'Verzamelaar', 'Bewaar 5 favoriete wijnen.'],
   ['wereld', '🌍', 'Wereldreiziger', 'Speel alle uitbreidingen vrij.'],
   ['avond', '🏆', 'Avondwinnaar', 'Sluit een avond af met een klassement.'],
-  ['streek', '🗺️', 'Waar komt hij vandaan?', 'Raad de streek van beide wijnen.']
+  ['streek', '🗺️', 'Waar komt hij vandaan?', 'Raad de streek van beide wijnen.'],
+  ['neusje', '👃', 'Speurneus', 'Ruik bij de geurtraining 5 of meer bakjes allemaal juist.']
 ];
 let BDG = {};
 try { BDG = JSON.parse(localStorage.getItem('blindgeproefd-badges') || '{}') || {}; } catch (e) {}
@@ -1921,6 +1969,103 @@ $('qz').addEventListener('click', e => {
   if (b && !QZ.keuze) { QZ.keuze = b.dataset.o; QZ.ok.push(QZ.keuze === QZ.qs[QZ.i].a); renderQuiz(); return; }
   if (e.target.id === 'qz-next') { QZ.i++; QZ.keuze = null; renderQuiz(); window.scrollTo(0, 0); }
 });
+
+const WEETJE = {"Cabernet Sauvignon": "Cabernet Sauvignon is een kind van twee andere druiven: Cabernet Franc en Sauvignon Blanc. Dat ontdekten onderzoekers pas in 1996, met een DNA-test.", "Merlot": "Merlot is de meest aangeplante druif van Bordeaux. De naam komt waarschijnlijk van \"merle\", de merel, die graag van de rijpe druiven snoept.", "Pinot Noir": "Pinot Noir heeft een dunne schil en is lastig te telen. Toch is ze overal gewild: ze maakt de rode Bourgogne en zit ook in veel champagne.", "Syrah / Shiraz": "In Frankrijk heet ze Syrah, in Australië Shiraz. Het verhaal dat ze uit de Perzische stad Shiraz komt, klopt niet: DNA toont dat ze uit de Rhônevallei komt.", "Grenache / Garnacha": "Grenache maakt veel suiker aan in de zon, en dus veel alcohol. Ze is de hoofddruif van de beroemde Châteauneuf-du-Pape.", "Tempranillo": "De naam komt van het Spaanse \"temprano\", vroeg: Tempranillo rijpt weken eerder dan andere Spaanse druiven.", "Sangiovese": "Sangiovese komt misschien van het Latijnse \"sanguis Jovis\", het bloed van Jupiter. Ze is de druif van de Chianti.", "Malbec": "Malbec komt uit Cahors in Frankrijk, maar werd wereldberoemd in Argentinië. Op 17 april is het Malbec World Day.", "Chardonnay": "Chardonnay is genoemd naar een dorpje in de Bourgogne. Chablis, een bekende witte wijn, is altijd 100 % Chardonnay.", "Sauvignon Blanc": "De naam komt van \"sauvage\", wild. Sancerre en Pouilly-Fumé uit de Loire zijn allebei Sauvignon Blanc.", "Riesling": "Een goede Riesling kan tientallen jaren rijpen. Oude Riesling ruikt soms een beetje naar petroleum, en kenners vinden dat net lekker.", "Pinot Grigio / Gris": "Pinot Grigio en Pinot Gris zijn dezelfde druif: Grigio in Italië, Gris in Frankrijk. De schil is grijsroze, vandaar de naam.", "Chenin Blanc": "Chenin Blanc komt uit de Loire, maar er staat nergens zoveel van als in Zuid-Afrika, waar ze vroeger \"Steen\" heette.", "Gewürztraminer": "\"Gewürz\" is Duits voor kruid. De druif is heel herkenbaar door haar geur van lychee en rozen, en is de trots van de Elzas.", "Viognier": "In de jaren zestig was Viognier bijna uitgestorven: er bleef maar een paar hectare over in Condrieu. Nu groeit ze wereldwijd.", "Albariño": "Albariño groeit in Galicië, vlak bij de Atlantische Oceaan. Ze heeft een dikke schil tegen het vochtige weer en past perfect bij zeevruchten.", "Monastrell": "In Frankrijk heet Monastrell Mourvèdre. Ze houdt van hitte en droogte, zoals in Jumilla in Spanje.", "Mencía": "Mencía komt uit Bierzo in Noord-Spanje. Over de grens in Portugal heet dezelfde druif Jaen.", "Verdejo": "In Rueda oogsten wijnboeren Verdejo vaak 's nachts, als het koel is. Zo blijven de druiven fris en geurig.", "Godello": "In de jaren zeventig was Godello bijna verdwenen. Een paar wijnboeren in Valdeorras redden de druif, en nu is ze weer in trek.", "Primitivo": "Primitivo is genetisch dezelfde druif als de Zinfandel uit Californië. Allebei stammen ze af van een oude Kroatische druif.", "Montepulciano": "Montepulciano is een van de meest aangeplante rode druiven van Italië, vooral in de Abruzzen, aan de Adriatische kust.", "Vermentino": "Vermentino groeit op Sardinië en langs de Italiaanse kust. In de Provence heet dezelfde druif Rolle.", "Garganega": "Garganega is de hoofddruif van de Soave, een witte wijn uit de buurt van Verona.", "Gamay": "Gamay is de druif van de Beaujolais. De Beaujolais Nouveau komt elk jaar op de derde donderdag van november op de markt.", "Cabernet Franc": "Cabernet Franc is de ouder van twee beroemde druiven: Cabernet Sauvignon en Merlot.", "Melon (Muscadet)": "Muscadet rijpt vaak \"sur lie\": de wijn blijft maanden op de gistresten liggen. Dat geeft hem een fijne, frisse tinteling.", "Picpoul": "Picpoul betekent \"steekt op de lip\", door het frisse zuur. Picpoul de Pinet drinken ze bij Sète graag bij verse oesters.", "Carménère": "Carménère werd in Bordeaux vergeten. In 1994 ontdekte men dat veel \"Merlot\" in Chili eigenlijk Carménère was.", "Pinotage": "Pinotage werd in 1925 in Zuid-Afrika gekweekt uit Pinot Noir en Cinsault, die daar toen Hermitage heette. Vandaar de naam.", "Torrontés": "Torrontés komt uit Argentinië. Ze ruikt zoet, naar bloemen en druiven, maar de wijn is meestal droog.", "Grüner Veltliner": "Grüner Veltliner is de belangrijkste druif van Oostenrijk. Kenners ruiken er vaak een beetje witte peper in."};
+
+/* ---------- proefstatistiek ---------- */
+let HIST = [];
+try { HIST = JSON.parse(localStorage.getItem('blindgeproefd-historie') || '[]') || []; } catch (e) {}
+if (!Array.isArray(HIST)) HIST = [];
+const saveHIST = () => { try { localStorage.setItem('blindgeproefd-historie', JSON.stringify(HIST.slice(-500))); } catch (e) {} };
+function histRec(k, r, dec) {
+  const sk = SC[k];
+  sk.rid = sk.rid || ('r' + Date.now());
+  for (const x of ['A', 'B']) {
+    const id = sk.rid + x;
+    HIST = HIST.filter(h => h.id !== id);
+    if (r['g' + x] && dec['g' + x]) HIST.push({id, t: Date.now(), k, real: r['g' + x], mine: dec['g' + x]});
+  }
+  saveHIST();
+}
+const kort = n => n.split(' /')[0].split(' (')[0];
+function renderStats() {
+  const el = $('st'); if (!el) return;
+  if (!HIST.length) {
+    el.innerHTML = `<div class="note" style="margin-top:14px"><b>Nog geen rondes.</b> Speel een ronde en vul op het scoreblad bij "Mijn besluit" je gok in en na de onthulling de echte druif. Dan houdt de app hier bij welke druiven je goed herkent en welke je verwart.</div><div style="margin-top:14px"><a class="btn" href="#spelen">Start een ronde</a></div>`;
+    return;
+  }
+  const juist = HIST.filter(h => h.real === h.mine).length, pct = Math.round(juist / HIST.length * 100);
+  const per = {};
+  for (const h of HIST) { const p = per[h.real] || (per[h.real] = {n: 0, ok: 0, k: h.k}); p.n++; if (h.real === h.mine) p.ok++; }
+  const rij = Object.entries(per).sort((a, b) => b[1].ok / b[1].n - a[1].ok / a[1].n || b[1].n - a[1].n);
+  const verw = {};
+  for (const h of HIST) if (h.real !== h.mine) { const key = h.real + '|' + h.mine; verw[key] = (verw[key] || 0) + 1; }
+  const top = Object.entries(verw).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const kc = k => k === 'wit' ? 'var(--wit)' : 'var(--rood)';
+  el.innerHTML = `<div class="st-big"><div><b>${HIST.length}</b><span>wijnen geraden</span></div><div><b>${juist}</b><span>juist</span></div><div><b>${pct} %</b><span>score</span></div></div>
+<h2>Per druif</h2>
+<div class="st-list">${rij.map(([n, p]) => `<div><span class="st-n" style="color:${kc(p.k)}">${esc(kort(n))}</span><i><u style="width:${Math.round(p.ok / p.n * 100)}%;background:${kc(p.k)}"></u></i><span class="st-c">${p.ok}/${p.n}</span></div>`).join('')}</div>
+<h2>Vaak verward</h2>
+${top.length ? top.map(([key, c]) => { const [a, b] = key.split('|'); const tip = VERW[[a, b].sort().join('|')]; return `<div class="st-v"><p><b>${esc(kort(a))}</b> hield je ${c} keer voor <b>${esc(kort(b))}</b>.</p>${tip ? `<p>${tip}</p>` : ''}<p><b>Oefening:</b> proef eens ${esc(kort(a))} en ${esc(kort(b))} naast elkaar op het niveau Instap. Zo leer je het verschil het snelst.</p></div>`; }).join('') : '<p>Je hebt nog geen druiven verward. Knap!</p>'}
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><a class="btn" href="#spelen">Speel een ronde</a><a class="btn ghost" href="#geur">Train je neus</a><button class="btn ghost" type="button" id="st-wis">Wis mijn statistiek</button></div>`;
+  $('st-wis').onclick = () => { if ($('st-wis').dataset.zeker) { HIST = []; saveHIST(); renderStats(); } else { $('st-wis').dataset.zeker = '1'; $('st-wis').textContent = 'Zeker? Tik nog eens'; } };
+}
+
+/* ---------- geurtraining ---------- */
+const GEURBAK = [
+  ['Vers gemalen zwarte peper', 'Syrah, Grüner Veltliner'],
+  ['Gedroogde pruim', 'Merlot, Malbec'],
+  ['Bramen- of cassisconfituur', 'Cabernet Sauvignon, Syrah, Malbec'],
+  ['Aardbeien- of frambozenconfituur', 'Pinot Noir, Grenache'],
+  ['Kersen (of kersenconfituur)', 'Sangiovese, Merlot'],
+  ['Vanillesuiker', 'wijn die op eikenhout rijpte, zoals Tempranillo en Chardonnay'],
+  ['Kruidnagel', 'Merlot, wijn met hout'],
+  ['Groene paprika', 'Cabernet Sauvignon, Sauvignon Blanc'],
+  ['Gemaaid gras of verse kruiden', 'Sauvignon Blanc'],
+  ['Citroen of limoen', 'Sauvignon Blanc, Riesling, Albariño'],
+  ['Groene appel', 'Pinot Grigio, Chardonnay zonder hout'],
+  ['Perzik of abrikoos', 'Viognier, Riesling, Chenin Blanc'],
+  ['Ananas of mango', 'Chardonnay uit een warm land'],
+  ['Lychee (uit blik)', 'Gewürztraminer'],
+  ['Een geurende roos', 'Gewürztraminer, Pinot Noir']
+];
+let GT = {st: 'kies', sel: [], nr: [], ant: {}};
+try { GT = Object.assign(GT, JSON.parse(localStorage.getItem('blindgeproefd-geur') || '{}')); } catch (e) {}
+const saveGT = () => { try { localStorage.setItem('blindgeproefd-geur', JSON.stringify(GT)); } catch (e) {} };
+function renderGeur() {
+  const el = $('gt'); if (!el) return;
+  if (GT.st === 'kies') {
+    el.innerHTML = `<p>Train je neus met dingen uit je keuken, zonder wijn. Iemand anders, de helper, laat je blind ruiken en jij raadt wat het is.</p>
+<h2>1. Wat heb je in huis?</h2><p style="color:var(--mut);margin-top:0">Kies minstens 3 dingen. Zet ze elk in een bakje of glas.</p>
+<div class="gt-l">${GEURBAK.map((g, i) => `<label><input type="checkbox" data-gi="${i}" ${GT.sel.includes(i) ? 'checked' : ''}><span><b>${g[0]}</b><small>${g[1]}</small></span></label>`).join('')}</div>
+<button class="btn" type="button" id="gt-go" ${GT.sel.length < 3 ? 'disabled' : ''}>Volgende: de helper nummert de bakjes</button>`;
+    el.querySelectorAll('[data-gi]').forEach(c => c.onchange = () => { const i = +c.dataset.gi; GT.sel = c.checked ? [...new Set([...GT.sel, i])] : GT.sel.filter(x => x !== i); saveGT(); renderGeur(); });
+    $('gt-go').onclick = () => { GT.nr = shuf(GT.sel); GT.ant = {}; GT.st = 'helper'; saveGT(); renderGeur(); };
+  } else if (GT.st === 'helper') {
+    el.innerHTML = `<h2>2. Alleen voor de helper</h2><p>De proever kijkt even weg. Zet een nummer bij elk bakje, zo:</p>
+<ol class="gt-n">${GT.nr.map(i => `<li><b>${GEURBAK[i][0]}</b></li>`).join('')}</ol>
+<p>Laat de proever daarna de bakjes in willekeurige volgorde ruiken, met de ogen dicht.</p>
+<button class="btn" type="button" id="gt-go">Klaar: geef de telefoon aan de proever</button>`;
+    $('gt-go').onclick = () => { GT.st = 'raden'; saveGT(); renderGeur(); window.scrollTo(0, 0); };
+  } else if (GT.st === 'raden') {
+    const opts = sel => `<option value="">Wat ruik je?</option>` + GT.sel.map(i => `<option value="${i}" ${String(sel) === String(i) ? 'selected' : ''}>${GEURBAK[i][0]}</option>`).join('');
+    el.innerHTML = `<h2>3. Ruik en raad</h2><p>Ruik aan elk bakje en kies wat je denkt dat het is.</p>
+<div class="gt-r">${GT.nr.map((_, n) => `<label>Bakje ${n + 1}<select data-gn="${n}">${opts(GT.ant[n])}</select></label>`).join('')}</div>
+<button class="btn" type="button" id="gt-go">Bekijk de uitslag</button>`;
+    el.querySelectorAll('[data-gn]').forEach(s => s.onchange = () => { GT.ant[s.dataset.gn] = s.value; saveGT(); });
+    $('gt-go').onclick = () => { GT.st = 'uit'; saveGT(); renderGeur(); window.scrollTo(0, 0); };
+  } else {
+    const ok = GT.nr.filter((i, n) => String(GT.ant[n]) === String(i)).length;
+    if (GT.nr.length >= 5 && ok === GT.nr.length) badge('neusje');
+    el.innerHTML = `<div class="st-big"><div><b>${ok}/${GT.nr.length}</b><span>juist geroken</span></div></div>
+<ul class="gt-u">${GT.nr.map((i, n) => { const a = GT.ant[n]; const goed = String(a) === String(i); return `<li class="${goed ? 'ok' : 'nok'}"><b>Bakje ${n + 1}: ${GEURBAK[i][0]}</b>${goed ? ' ✓' : ` ✗ (jij dacht: ${a !== undefined && a !== '' ? GEURBAK[a][0] : 'niets gekozen'})`}<small>Deze geur vind je in: ${GEURBAK[i][1]}.</small></li>`; }).join('')}</ul>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="btn" type="button" id="gt-nog">Nog eens, andere volgorde</button><button class="btn ghost" type="button" id="gt-kies">Andere bakjes kiezen</button></div>`;
+    $('gt-nog').onclick = () => { GT.nr = shuf(GT.sel); GT.ant = {}; GT.st = 'helper'; saveGT(); renderGeur(); window.scrollTo(0, 0); };
+    $('gt-kies').onclick = () => { GT.st = 'kies'; saveGT(); renderGeur(); window.scrollTo(0, 0); };
+  }
+}
+
+window.renderStats = renderStats; window.renderGeur = renderGeur; window.histRec = histRec; window.WEETJE = WEETJE;
 
 /* ---------- klassement van de avond ---------- */
 let AV = {sp: [], r: 0};
